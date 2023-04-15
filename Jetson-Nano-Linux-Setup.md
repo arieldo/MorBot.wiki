@@ -49,7 +49,7 @@ Your Jetson Nano should now automatically connect to the WiFi at boot and displa
 4. Wait a bit for JetBot to boot
 5. Check the IP address of your robot on the *piOLED* display screen. 
 
-If the IP address appeared on the screen , Congratulations you are ready to connect to the robot remotely !!! 
+####If the IP address appeared on the screen , Congratulations you are ready to connect to the robot remotely !!! 
 
 <a name="VS"></a>
 ### Step 4 - Connect to JetBot remotely from VS Code 
