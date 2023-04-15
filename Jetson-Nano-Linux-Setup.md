@@ -1,6 +1,18 @@
 This page details the software setup required to run JetBot.
 
-### Step 1 - Flash JetBot image onto SD card
+## Table of Contents
+
+1. [SD card flash](#Flash_SD_card)
+2. [Booting the jetson](#Booting)
+3. [Connect JetBot to WiFi and Login](#WiFi)
+4. [Connect to JetBot from VS Code](#VS)
+5. [Configure power mode](#power_mode)
+
+## Prerequisites 
+1. [some linux](Linux-Tutorial-for-Beginners)
+
+<a name="Flash_SD_card"></a>
+## Step 1 - Flash JetBot image onto SD card
 
 1. Download the expandable JetBot SD card image [jetbot_image_v0p4p0.zip](https://drive.google.com/open?id=1G5nw0o3Q6E08xZM99ZfzQAe7-qAXxzHN)
     > The above image is based on JetPack 4.3.  The previous image based on JetPack 4.2 may be found here: [jetbot_image_v0p3p2.zip](https://drive.google.com/open?id=1GF2D814hkViwluZ5SgNKW56cQu_5Ekt5).
@@ -9,7 +21,8 @@ This page details the software setup required to run JetBot.
 3. Using [Etcher](https://www.balena.io/etcher/), select the ``jetbot_image_v0p4p0.zip`` image and flash it onto the SD card
 4. Remove the SD card from your desktop machine
 
-### Step 2 - Boot Jetson Nano
+<a name="Booting"></a>
+## Step 2 - Boot Jetson Nano
 
 1. Insert the SD card into your Jetson Nano (the micro SD card slot is located 
    under the module)
@@ -21,50 +34,36 @@ This page details the software setup required to run JetBot.
    > worrying about hardware issues.  After you've verified that it boots, reconnect the piOLED, 
    > double check your wiring, and boot again.
 
+<a name="WiFi"></a>
 ### Step 3 - Connect JetBot to WiFi
 
-1. Log in using the user ``jetbot`` and password ``jetbot``
+1. Log in using the user ``morbot`` and password ``morbot``
 
 2. Connect to a WiFi network using the Ubuntu desktop GUI
 
 Your Jetson Nano should now automatically connect to the WiFi at boot and display it's IP address on the piOLED display.
 
-### Step 4 - Connect to JetBot from web browser
-
-After your robot is connected to WiFi, you can connect to the robot from a web browser by performing the following steps
+#### prepare for first connection: 
 
 1. Shutdown JetBot using the Ubuntu GUI
-
 2. Unplug your HDMI monitor, USB keyboard, mouse and power supply from Jetson Nano
-3. Power the JetBot from the USB battery pack by plugging in the micro-USB cable
+3. Power the JetBot from the battery pack 
 4. Wait a bit for JetBot to boot
-2. Check the IP address of your robot on the *piOLED* display screen.  Enter this in place of ``<jetbot_ip_address>`` in the next command
-3. Navigate to ``http://<jetbot_ip_address>:8888`` from your desktop's web browser
+5. Check the IP address of your robot on the *piOLED* display screen. 
 
->  You shouldn't need to connect your robot to a monitor past this step! 
+If the IP address appeared on the screen , Congratulations you are ready to connect to the robot remotely !!! 
 
-### Step 5 - Install latest software (optional)
+<a name="VS"></a>
+### Step 4 - Connect to JetBot remotely from VS Code 
 
-The JetBot GitHub repository may contain software that is newer than that pre-installed
-on the SD card image.  To install the latest software:
+After your robot is connected to WiFi, you can easily connect to the robot from [VS code](Visual-Studio-SSH-Tutorial) remotely witout monitor, USB keyboard or mouse . 
 
-1. If you haven't already, connect to your robot by going to ``http://<jetbot_ip_address>:8888``
+Connecting a robot via SSH (Secure Shell) using Visual Studio Code (VS Code) is a seamless and enjoyable experience. This process enables you to interact with and control robots remotely, adding a new layer of excitement to robotics programming.
 
-2. Click the ``+`` icon to open the Jupyter Lab launcher
-3. Launch a new terminal
-2. Get and install the latest JetBot repository from GitHub by entering the following commands
-    ```bash
-    git clone https://github.com/NVIDIA-AI-IOT/jetbot
-    cd jetbot
-    sudo python3 setup.py install
-    ``` 
-3. Replace the old notebooks with the new notebooks by entering
-    ```bash
-    sudo apt-get install rsync
-    rsync jetbot/notebooks ~/Notebooks
-    ```
+#### Follow the [wiki](Visual-Studio-SSH-Tutorial) to install Visual Studio Code (VS Code) and  SSH (Secure Shell)
 
-### Step 6 - Configure power mode
+
+### Step 5 - Configure power mode
 
 To ensure that the Jetson Nano doesn't draw more current than the battery pack can supply,
 place the Jetson Nano in ``5W`` mode by calling the following command
@@ -83,9 +82,3 @@ place the Jetson Nano in ``5W`` mode by calling the following command
     sudo nvpmodel -q
     ```
 
-## Next
-
-Follow the [examples](examples).
-
-
-[![Analytics](https://ga-beacon.appspot.com/UA-135919510-1/jetbot/wiki/Software-Setup/?pixel)](https://github.com/igrigorik/ga-beacon)

@@ -1,4 +1,4 @@
-# Installing SSH Extension in Visual Studio Code and Basic Use of SSH for Beginners
+# Installing Visual Studio Code ,SSH Extension and Basic Use of SSH for robotics
 
 This is a short tutorial for beginners on installing the SSH extension in Visual Studio Code and getting started with basic SSH usage in the IDE.
 
