@@ -2,14 +2,12 @@ This page details the software setup required to run JetBot.
 
 ## Table of Contents
 
-1. [SD card flash](#Flash_SD_card)
-2. [Booting the jetson](#Booting)
-3. [Connect JetBot to WiFi and Login](#WiFi)
+1. [SD card flash](#Flash_SD_card) {IN WORK}
+2. [Booting the jetson](#Booting) {IN WORK} 
+3. [Connect JetBot to WiFi and Login](#WiFi) 
 4. [Connect to JetBot from VS Code](#VS)
-5. [Configure power mode](#power_mode)
-
-## Prerequisites 
-1. [some linux](Linux-Tutorial-for-Beginners)
+5. [Configure the environment](#environment)
+6. [Configure power mode](#power_mode)
 
 <a name="Flash_SD_card"></a>
 ## Step 1 - Flash JetBot image onto SD card
@@ -63,22 +61,32 @@ Connecting a robot via SSH (Secure Shell) using Visual Studio Code (VS Code) is 
 #### Follow the [wiki](Visual-Studio-SSH-Tutorial) to install Visual Studio Code (VS Code) and  SSH (Secure Shell)
 
 
-### Step 5 - Configure power mode
+<a name="environment"></a>
+### Setp 5 - Configure the environment:
+
+1. If you haven't already, connect to your robot .
+
+2. Launch a new terminal
+
+3. TODO !! add link to website and repo install requirements.txt (pip install -r requirements.txt) ro qiuckstart python
+
+<a name="power_mode"></a>
+### Step 6 - Configure power mode
 
 To ensure that the Jetson Nano doesn't draw more current than the battery pack can supply,
 place the Jetson Nano in ``5W`` mode by calling the following command
 
-1. If you haven't already, connect to your robot by going to ``http://<jetbot_ip_address>:8888``
+1. If you haven't already, connect to your robot .
 
-2. Click the ``+`` icon to open the Jupyter Lab launcher
-3. Launch a new terminal
-4. Select 5W power mode
+2. Launch a new terminal
+3. Select 5W power mode
 
     ```bash
     sudo nvpmodel -m1
     ```
-5. Verify the Jetson Nano is in 5W power mode
+4. Verify the Jetson Nano is in 5W power mode
     ```bash
     sudo nvpmodel -q
     ```
 
+## Now You Ready To Install [Ros](ros)

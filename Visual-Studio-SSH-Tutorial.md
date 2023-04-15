@@ -1,6 +1,5 @@
-# Installing Visual Studio Code ,SSH Extension and Basic Use of SSH for robotics
 
-This is a short tutorial for beginners on installing the SSH extension in Visual Studio Code and getting started with basic SSH usage in the IDE.
+This is a short tutorial on installing Visual Studio Code , SSH extension and getting started with basic SSH usage in the IDE.
 
 ## Table of Contents
 
@@ -43,7 +42,7 @@ To configure an SSH connection in Visual Studio Code, follow these steps:
 
 1. Open the Command Palette by pressing `Ctrl+Shift+P` or by selecting "View" > "Command Palette" from the main menu.
 2. Type "Remote-SSH" and select "Remote-SSH: Connect to Host..." from the list.
-3. Click "Add New SSH Host..." and enter the SSH connection details in the following format: `user@hostname_or_IP_address`.
+3. Click "Add New SSH Host..." and enter the SSH connection details in the following format: `user@hostname_or_IP_address` IP address is on the piOLED display.
 4. Press Enter and choose the SSH configuration file to update (typically `~/.ssh/config` for Linux and macOS, or `%USERPROFILE%\.ssh\config` for Windows).
 5. Save the configuration.
 
