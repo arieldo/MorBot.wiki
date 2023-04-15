@@ -54,7 +54,7 @@ Your Jetson Nano should now automatically connect to the WiFi at boot and displa
 <a name="VS"></a>
 ### Step 4 - Connect to JetBot remotely from VS Code 
 
-After your robot is connected to WiFi, you can easily connect to the robot from [VS code](Tutorial/Visual-Studio-SSH-Tutorial) remotely witout monitor, USB keyboard or mouse . 
+After your robot is connected to WiFi, you can easily connect to the robot from VS code remotely witout monitor, USB keyboard or mouse . 
 
 Connecting a robot via SSH (Secure Shell) using Visual Studio Code (VS Code) is a seamless and enjoyable experience. This process enables you to interact with and control robots remotely, adding a new layer of excitement to robotics programming.
 
@@ -63,11 +63,12 @@ Connecting a robot via SSH (Secure Shell) using Visual Studio Code (VS Code) is 
 
 <a name="environment"></a>
 ### Setp 5 - Configure the environment:
+> Important! Setp 5 and 6 will use some Linux Command Line Interface (CLI) commands .
+> So make sure you have basic knowledge of linux , IF not Check out [linux Tutorial wiki ](Linux-Tutorial-for-Beginners) to get started!
+
 
 1. If you haven't already, connect to your robot .
-
 2. Launch a new terminal
-
 3. TODO !! add link to website and repo install requirements.txt (pip install -r requirements.txt) ro qiuckstart python
 
 <a name="power_mode"></a>
@@ -77,7 +78,6 @@ To ensure that the Jetson Nano doesn't draw more current than the battery pack c
 place the Jetson Nano in ``5W`` mode by calling the following command
 
 1. If you haven't already, connect to your robot .
-
 2. Launch a new terminal
 3. Select 5W power mode
 
