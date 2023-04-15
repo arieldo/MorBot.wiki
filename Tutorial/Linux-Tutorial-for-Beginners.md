@@ -1,5 +1,3 @@
-# Linux Tutorial for Beginners
-
 This is a short Linux tutorial for beginners, which will help you learn some basic commands and concepts to get started with Linux.
 
 ## Table of Contents
