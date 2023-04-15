@@ -19,4 +19,4 @@ Follow these steps and you should be up and running with MorBot in no time!
 5. **run the MorBot package:** - Follow the instructions in the [MorBot repository](https://github.com/arieldo/MorBot) to run the MorBot package.
 6. **access the educational content:** - Follow the instructions in the [docs repository](https://github.com/arieldo/MorBot/tree/main/docs) to access the educational content.
 
-### Troubleshooting
+## Troubleshooting
