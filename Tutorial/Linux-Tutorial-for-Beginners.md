@@ -29,6 +29,7 @@ There are many distributions (also called "distros") of Linux, which are variati
 
 These are some basic Linux commands you should know as a beginner:
 
+- `sudo`: to run the commands as the root user (like administrator in windows)
 - `pwd`: Print the current working directory.
 - `ls`: List the contents of a directory.
 - `cd`: Change the current working directory.
@@ -50,6 +51,8 @@ Here are some examples of how to use the basic Linux commands to work with files
 - To copy 'file.txt' to 'copied_file.txt', run: `cp file.txt copied_file.txt`
 - To move 'old_file.txt' to 'new_file.txt', run: `mv old_file.txt new_file.txt`
 - To remove a file called 'file_to_remove.txt', run: `rm file_to_remove.txt`
+- To remove a directory called 'directory_to_remove', run: `rm -rf directory_to_remove`
+- To run as root the command ls as the root user, run: `sudo ls`
 
 <a name="permissions"></a>
 ## 5. File Permissions
@@ -58,6 +61,6 @@ In Linux, files and directories have permissions that determine who can read, wr
 
 To view the permissions of files and directories in the current directory, run: `ls -l`
 
-To change the permissions of a file or directory, use the `chmod` command followed by the permission mode and the file or directory name. For example, to give read, write, and execute permissions to the user for 'file.txt', run: `chmod u+rwx file.txt`
+To change the permissions of a file or directory, use the `chmod` command followed by the permission mode and the file or directory name. For example, to give read, write, and execute permissions to the user for 'file.txt', run: `sudo chmod u+rwx file.txt`
 
 That's it! This short tutorial should help you get started with Linux. There's a lot more to learn, so keep exploring and experimenting with different commands and concepts. Good luck!
