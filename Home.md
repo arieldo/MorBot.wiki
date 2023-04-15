@@ -1,7 +1,8 @@
 Welcome to the MorBot Wiki!  Here you can find everything you need to get up and running with MorBot.
 
-To get started with MorBot, simply follow the step-by-step instructions that are provided in this wiki .
-Once assembled,The educational content can be accessed through the MorBot wiki or repo , which includes a range of demos and challenges that are designed to help Pupils learn about STEM and robotics concepts.
+To get started with MorBot, simply follow the step-by-step instructions in this wiki .
+
+Once assembled,The educational content and docs can be accessed through the MorBot wiki or repo , which includes a range of demos and challenges that are designed to help Pupils learn about STEM and robotics concepts.
 
 If you run into any issues, please [let us know](mailto:dynamodex@gmail.com)
 
