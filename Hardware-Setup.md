@@ -236,6 +236,5 @@ Once finished, your JetBot should look similar to this.
 
 # Next step
 
-Follow the [software setup](software-setup).
+Follow the [Jetson Nano and Linux Setup](Jetson-Nano-Linux-Setup).
 
-[![Analytics](https://ga-beacon.appspot.com/UA-135919510-1/jetbot/wiki/Hardware-Setup/?pixel)](https://github.com/igrigorik/ga-beacon)

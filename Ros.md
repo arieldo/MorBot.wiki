@@ -7,7 +7,7 @@ Before we jump into ROS Melodic on Ubuntu 18.04 and Creating a ROS Workspace for
 
 Linux is an operating system (OS) that is used to control and manage computer hardware. It is similar to Windows and Mac OS, but it is different in many ways. Linux is free and open source, which means that anyone can use it, modify it, and share it with others. Linux is also very secure, which means that it is difficult for hackers to break into your computer and steal your personal information.
 
-So if you dont feel ready to conquer the ROS installation qvest yet please check [linux Tutorial wiki ](Linux-Tutorial-for-Beginners).
+So if you dont feel ready to conquer the ROS installation qvest yet please check [linux Tutorial wiki ](Tutorial/Linux-Tutorial-for-Beginners).
 
 
 ## Table of Contents

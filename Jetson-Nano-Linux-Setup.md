@@ -54,7 +54,7 @@ If the IP address appeared on the screen , Congratulations you are ready to conn
 <a name="VS"></a>
 ### Step 4 - Connect to JetBot remotely from VS Code 
 
-After your robot is connected to WiFi, you can easily connect to the robot from [VS code](Visual-Studio-SSH-Tutorial) remotely witout monitor, USB keyboard or mouse . 
+After your robot is connected to WiFi, you can easily connect to the robot from [VS code](Tutorial/Visual-Studio-SSH-Tutorial) remotely witout monitor, USB keyboard or mouse . 
 
 Connecting a robot via SSH (Secure Shell) using Visual Studio Code (VS Code) is a seamless and enjoyable experience. This process enables you to interact with and control robots remotely, adding a new layer of excitement to robotics programming.
 
@@ -89,4 +89,7 @@ place the Jetson Nano in ``5W`` mode by calling the following command
     sudo nvpmodel -q
     ```
 
-## Now You Ready To Install [Ros](ros)
+
+# Next step - ROS
+
+Follow To Install [ROS](ros)
