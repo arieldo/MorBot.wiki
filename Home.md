@@ -2,7 +2,7 @@ Welcome to the MorBot Wiki!  Here you can find everything you need to get up and
 
 To get started with MorBot, simply follow the step-by-step assembly instructions that are provided with the kit.
 Once assembled,The educational content can be accessed through the MorBot website or repo , which includes a range of lessons and challenges that are designed to help
-children learn about STEM concepts.
+Pupils learn about STEM concepts.
 
 If you run into any issues, please [let us know](mailto:dynamodex@gmail.com)
 
