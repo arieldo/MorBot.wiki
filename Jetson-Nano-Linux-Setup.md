@@ -10,7 +10,7 @@ This page details the software setup required to run JetBot.
 6. [Configure power mode](#power_mode)
 
 <a name="Flash_SD_card"></a>
-## Step 1 - Flash JetBot image onto SD card
+### Step 1 - Flash JetBot image onto SD card
 
 1. Download the expandable JetBot SD card image [jetbot_image_v0p4p0.zip](https://drive.google.com/open?id=1G5nw0o3Q6E08xZM99ZfzQAe7-qAXxzHN)
     > The above image is based on JetPack 4.3.  The previous image based on JetPack 4.2 may be found here: [jetbot_image_v0p3p2.zip](https://drive.google.com/open?id=1GF2D814hkViwluZ5SgNKW56cQu_5Ekt5).
@@ -20,7 +20,7 @@ This page details the software setup required to run JetBot.
 4. Remove the SD card from your desktop machine
 
 <a name="Booting"></a>
-## Step 2 - Boot Jetson Nano
+### Step 2 - Boot Jetson Nano
 
 1. Insert the SD card into your Jetson Nano (the micro SD card slot is located 
    under the module)
