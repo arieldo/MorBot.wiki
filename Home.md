@@ -1,36 +1,22 @@
-Welcome to the JetBot Wiki!  Here you can find everything you need to get up and running with JetBot.
+Welcome to the MorBot Wiki!  Here you can find everything you need to get up and running with MorBot.
 
-If you run into any issues, please [let us know](../issues)!
+To get started with MorBot, simply follow the step-by-step assembly instructions that are provided with the kit.
+Once assembled,The educational content can be accessed through the MorBot website or repo , which includes a range of lessons and challenges that are designed to help
+children learn about STEM concepts.
 
-Happy JetBotting :)
+If you run into any issues, please [let us know](mailto:dynamodex@gmail.com)
+
+Happy MorBotting :)
 
 ### Getting started
 
-> We recommend following the [Getting Started with Jetson Nano Developer Kit](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit) guide before moving on to the JetBot project.  This will make sure you are familiar with the Jetson Nano and standard operation.
+Follow these steps and you should be up and running with MorBot in no time!
 
-Follow these steps and you should be up and running with JetBot in no time!
+1. **build the MorBot:** - Follow the instructions in the [MorBot repository](hardware-setup) to build the robot.
+2. **set up the jetson nano:** - Follow the instructions in the [Jetson_nano repository](software-setup) to set up the Jetson Nano and Linux.
+3. **install ROS:** - Follow the instructions in the [ROS repository](ros) to install ROS. 
+4. **install the MorBot package:** - Follow the instructions in the [MorBot repository](https://github.com/arieldo/MorBot) to install the MorBot package.
+5. **run the MorBot package:** - Follow the instructions in the [MorBot repository](https://github.com/arieldo/MorBot) to run the MorBot package.
+6. **access the educational content:** - Follow the instructions in the [docs repository](https://github.com/arieldo/MorBot/tree/main/docs) to access the educational content.
 
-1. Get parts from the [bill of materials](bill-of-materials)
-2. Follow the [hardware setup](hardware-setup)
-3. Follow the [software setup](software-setup)
-4. Run through the [examples](examples)
-
-### Getting involved
-
-Ask a question, make a suggestion, share a project...
-
-<!--* Join the [chat server](https://discord.gg/Ady6NtF)-->
-* Create an [issue](../../issues)
-* Share your project on the [forum](https://devtalk.nvidia.com/default/board/139/jetson-embedded-systems/)
-
-### Useful stuff
-
-* [Third Party Kits](third-party-kits)
-* [Battery tips](battery-tips)
-* [3D printing](3D-printing)
-* [jetbot_ros - Robot Operating System (ROS) port](https://github.com/dusty-nv/jetbot_ros)
-* [AI for Makers Webinar](https://info.nvidia.com/ai-for-makers-learn-with-jetbot-reg-page.html?nvid=nv-int-84114)
-* [torch2trt - Easy PyTorch to TensorRT conversion](https://github.com/NVIDIA-AI-IOT/torch2trt)
-* [trt_pose - Fast human pose estimation](https://github.com/NVIDIA-AI-IOT/trt_pose)
-
-[![Analytics](https://ga-beacon.appspot.com/UA-135919510-1/jetbot/wiki/Home?pixel)](https://github.com/igrigorik/ga-beacon)
+### Troubleshooting
