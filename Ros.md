@@ -193,6 +193,7 @@ For geeks ONLY ,more information and tutorials on using ROS, check out the [ROS 
 
 
 
-# Next step - ROS
+# Next step - MorBot package and educational content
 
-Follow To Install [ROS](ros)
+Follow To Install [MorBot package](MorBot_package)
+Check out the [educational content](educational_content)
