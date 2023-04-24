@@ -4,7 +4,7 @@ To get started with MorBot, simply follow the step-by-step instructions in this 
 
 Once assembled,The educational content and docs can be accessed through the MorBot wiki or repo , which includes a range of demos and challenges that are designed to help Pupils learn about STEM and robotics concepts.
 
-If you run into any issues, please [let us know](mailto:dynamodex@gmail.com)
+If you run into any issues, please [let us know](https://github.com/arieldo/MorBot/issues)
 
 Happy MorBotting :)
 
