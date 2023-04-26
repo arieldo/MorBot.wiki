@@ -95,7 +95,7 @@ The script subscribes to the /cmd_vel topic, which provides linear and angular v
 The script uses the JetBot Python library to control the robot's motors. The library provides a Robot class that can be used to control the robot's motors. The Robot class has a set_motors() method that can be used to set the motor speeds. The set_motors() method takes two arguments: the left motor speed and the right motor speed. The motor speeds are specified as floating-point values between -1.0 and 1.0, where -1.0 is full speed backward, 0.0 is stopped, and 1.0 is full speed forward.
 
 
-    ```python
+```python
 #!/usr/bin/env python3
 
 import rospy
@@ -136,7 +136,7 @@ if __name__ == '__main__':
         # Handle the ROSInterruptException gracefully
         pass
 
-    ```
+```
 
 ### let's break down ``jetbot_control_node.py`` 
 
