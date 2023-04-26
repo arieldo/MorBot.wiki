@@ -30,7 +30,7 @@ To install Visual Studio Code, follow these steps:
 - SSH
 The Remote - SSH extension allows you to open any folder on a remote machine and take advantage of VS Code's full feature set. The extension uses the SSH protocol to communicate with remote hosts.
 
-* To install the Remote - SSH extension in Visual Studio Code, follow these steps:
+To install the Remote - SSH extension in Visual Studio Code, follow these steps:
 
 1. Open Visual Studio Code.
 2. Click on the "Extensions" icon in the Activity Bar on the side of the window or press `Ctrl+Shift+X`.
@@ -40,7 +40,7 @@ The Remote - SSH extension allows you to open any folder on a remote machine and
 - Jupyter
 Installing Jupyter extensions in VS Code provides a unified environment for working with Jupyter notebooks, offering advanced code editing, version control integration, and customizable workspaces. Additionally, it allows access to a large ecosystem of extensions, debugging capabilities, and multi-language support, ultimately enhancing productivity and efficiency when working with Jupyter notebooks.
 
-* To install the Jupyter extension in Visual Studio Code, follow these steps:
+To install the Jupyter extension in Visual Studio Code, follow these steps:
 
 1. Open Visual Studio Code.
 2. Click on the "Extensions" icon in the Activity Bar on the side of the window or press `Ctrl+Shift+X`.
@@ -51,7 +51,7 @@ Installing Jupyter extensions in VS Code provides a unified environment for work
 - Python
 The Python extension for Visual Studio Code provides rich support for the Python language (for all actively supported versions of the language: 2.7, 3.5, 3.6, 3.7, 3.8, 3.9), including features such as IntelliSense, linting, debugging, code navigation, code formatting, refactoring, variable explorer, test explorer, snippets, and more.
 
-* To install the Python extension in Visual Studio Code, follow these steps:
+To install the Python extension in Visual Studio Code, follow these steps:
 
 1. Open Visual Studio Code.
 2. Click on the "Extensions" icon in the Activity Bar on the side of the window or press `Ctrl+Shift+X`.
