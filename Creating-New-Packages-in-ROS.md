@@ -110,12 +110,8 @@ To add a new node to your package, follow these steps:
     cd src
     touch my_node.cpp
 ```
-
-<<<<<<< HEAD
-=======
 ### Both Python and CPP
 
->>>>>>> ad44deddd55fedc18bbd64ab6e511f4047e2dff2
 3. Open the source file and write the code for your node, following the ROS programming guidelines and using the appropriate ROS libraries.
 
 4. Modify the `CMakeLists.txt` file in your package directory to include the new node during the build process. For example, if you created a C++ node, add the following lines:
