@@ -286,7 +286,7 @@ To add a new launch file to your package, follow these steps:
     touch jetbot_controller.launch
 ```
 
-3. Open the launch file and write the XML code to configure the nodes and parameters you want to launch. For example, to launch the my_node you created earlier:
+3. Open the launch file and write the XML code to configure the nodes and parameters you want to launch:
 
 ```bash
    <launch>
