@@ -56,10 +56,10 @@ The jetbot_control_node package can be used in a lot of applications and there 
 
 1. Create a new package named `jetbot_control_node` inside your workspace directory (`~/morbot_ws/src`):
 
-    ```bash
+```bash
     cd ~/morbot_ws/src
     catkin_create_pkg jetbot_control_node rospy geometry_msgs
-    ```
+```
 
 2. Create a new directory named `scripts` inside your package directory (`~/morbot_ws/src/jetbot_control_node`):
 
