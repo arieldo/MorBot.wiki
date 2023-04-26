@@ -80,7 +80,7 @@ A ROS node is a fundamental component in the ROS framework, which is a flexible 
 To add a new node to your package, follow these steps:
 
 
-* Python nodes 
+### Python nodes 
 
 1. Add a new directory named `scripts` inside your package directory (`~/morbot_ws/src/your_package_name`):
 
@@ -96,7 +96,7 @@ To add a new node to your package, follow these steps:
     touch my_node.py
 ```
 
-* Cpp nodes 
+### Cpp nodes 
 
 1. Add a new directory named `src` inside your package directory (`~/morbot_ws/src/your_package_name`):
 
