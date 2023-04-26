@@ -17,8 +17,7 @@
 
     how to make new packeg 
 
-    if not know how - [howto](Ros-Make-New-Pkg)
-
+    if not know how - [howto](Creating-New-Packages-in-ROS)
     if know how  - 
 
     1. mkdir ~/morbot_ws/src/scenarios
