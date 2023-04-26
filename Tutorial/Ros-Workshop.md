@@ -73,19 +73,18 @@ The jetbot_control_node package can be used in a lot of applications and there 
     cd ~/resources/ROS/jetbot_control_node/scripts
     cp -r jetbot_control_node.py ~/morbot_ws/src/jetbot_control_node/scripts
     ```
+* OR Create a new source file inside the `scripts` directory. For example, create a Python file named `jetbot_control_node.py`:
+
+    ```bash
+    cd scripts
+    touch jetbot_control_node.py
+    ```
 
 Make the script executable:
 
     ```bash
     cd ~/morbot_ws/src/jetbot_control_node/scripts
     chmod +x jetbot_control_node.py
-    ```
- 
-* OR Create a new source file inside the `scripts` directory. For example, create a Python file named `jetbot_control_node.py`:
-
-    ```bash
-    cd scripts
-    touch jetbot_control_node.py
     ```
 
 4. understand the ``jetbot_control_node.py`` 
