@@ -1,4 +1,3 @@
-# Creating New Packages in ROS (Robot Operating System)
 
 This tutorial will guide you through the process of creating new packages in ROS (Robot Operating System), a flexible framework for writing robot software. The tutorial aims to provide a clear explanation of the steps required to create and manage ROS packages.
 
