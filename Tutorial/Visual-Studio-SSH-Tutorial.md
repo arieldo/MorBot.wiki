@@ -81,4 +81,4 @@ Now you can open files, edit code, and run commands on the remote host directly 
 That's it! This short tutorial should help you get started with installing the SSH extension in Visual Studio Code and using basic SSH features. As you gain experience, you can explore more advanced SSH functionalities and remote development features in Visual Studio Code. Good luck!
 
 ### Now you continu Configure the environment on the robot 
-[Configure the environment](2.%-Jetson-Nano-Linux-Setup#environment)
+[Configure the environment](2.%-Jetson-Nano-Linux-Setup)
