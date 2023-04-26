@@ -248,6 +248,8 @@ In this case, the handling of the exception is minimal, as it simply uses the ``
 8. Test the node by publishing a Twist message to the `/cmd_vel` topic:
     > Caution!!!! JetBot will physically move , make sure it has enough space to move around.
 
+* Launch a new terminal
+
     ```bash
     rostopic pub /cmd_vel geometry_msgs/Twist "linear:
       x: 0.1
