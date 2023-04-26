@@ -1,13 +1,12 @@
 
-This is a short tutorial on installing Visual Studio Code , SSH extension and getting started with basic SSH usage in the IDE.
+This is a short tutorial on installing Visual Studio Code , SSH ,python and Jupyter extensions and getting started with basic SSH and Jupyter usage in the IDE.
 
 ## Table of Contents
 
 1. [Introduction to SSH](#introduction)
 2. [Installing Visual Studio Code](#install_vscode)
-3. [Installing the Remote - SSH Extension](#install_ssh_extension)
-4. [Configuring SSH Connection](#configure_ssh)
-5. [Connecting to a Remote Host](#connect_remote_host)
+3. [Installing the VS Extension](#install_vs_extension)
+4. [Connecting to a Remote Host](#connect_remote_host)
 
 <a name="introduction"></a>
 ## 1. Introduction to SSH
@@ -25,37 +24,48 @@ To install Visual Studio Code, follow these steps:
 2. Download the installer for your operating system.
 3. Run the installer and follow the installation instructions.
 
-<a name="install_ssh_extension"></a>
-## 3. Installing the Remote - SSH Extension
+<a name="install_vs_extension"></a>
+## 3. Installing the VS Extension 
 
-To install the Remote - SSH extension in Visual Studio Code, follow these steps:
+- SSH
+The Remote - SSH extension allows you to open any folder on a remote machine and take advantage of VS Code's full feature set. The extension uses the SSH protocol to communicate with remote hosts.
+
+* To install the Remote - SSH extension in Visual Studio Code, follow these steps:
 
 1. Open Visual Studio Code.
 2. Click on the "Extensions" icon in the Activity Bar on the side of the window or press `Ctrl+Shift+X`.
-3. Search for "Remote - SSH" in the Extensions Marketplace.
+3. Search for "ms-vscode-remote.remote-ssh" in the Extensions Marketplace.
 4. Click "Install" to add the extension to Visual Studio Code.
 
-<a name="configure_ssh"></a>
-## 4. Configuring SSH Connection
+- Jupyter
+Installing Jupyter extensions in VS Code provides a unified environment for working with Jupyter notebooks, offering advanced code editing, version control integration, and customizable workspaces. Additionally, it allows access to a large ecosystem of extensions, debugging capabilities, and multi-language support, ultimately enhancing productivity and efficiency when working with Jupyter notebooks.
 
-To configure an SSH connection in Visual Studio Code, follow these steps:
+* To install the Jupyter extension in Visual Studio Code, follow these steps:
 
-1. Open the Command Palette by pressing `Ctrl+Shift+P` or by selecting "View" > "Command Palette" from the main menu.
-2. Type "Remote-SSH" and select "Remote-SSH: Connect to Host..." from the list.
-3. Click "Add New SSH Host..." and enter the SSH connection details in the following format: `user@hostname_or_IP_address` IP address is on the piOLED display.
-4. Press Enter and choose the SSH configuration file to update (typically `~/.ssh/config` for Linux and macOS, or `%USERPROFILE%\.ssh\config` for Windows).
-5. Save the configuration.
+1. Open Visual Studio Code.
+2. Click on the "Extensions" icon in the Activity Bar on the side of the window or press `Ctrl+Shift+X`.
+3. Search for "ms-toolsai.jupyter" in the Extensions Marketplace.
+4. Click "Install" to add the extension to Visual Studio Code.
+
+
+- Python
+The Python extension for Visual Studio Code provides rich support for the Python language (for all actively supported versions of the language: 2.7, 3.5, 3.6, 3.7, 3.8, 3.9), including features such as IntelliSense, linting, debugging, code navigation, code formatting, refactoring, variable explorer, test explorer, snippets, and more.
+
+* To install the Python extension in Visual Studio Code, follow these steps:
+
+1. Open Visual Studio Code.
+2. Click on the "Extensions" icon in the Activity Bar on the side of the window or press `Ctrl+Shift+X`.
+3. Search for "ms-python.python" in the Extensions Marketplace.
+4. Click "Install" to add the extension to Visual Studio Code.
 
 <a name="connect_remote_host"></a>
-## 5. Connecting to a Remote Host
+## 4. Connecting to a Remote Host
 
 To connect to a remote host using the SSH configuration in Visual Studio Code, follow these steps:
 
-1. Open the Command Palette by pressing `Ctrl+Shift+P` or by selecting "View" > "Command Palette" from the main menu.
-2. Type "Remote-SSH" and select "Remote-SSH: Connect to Host..." from the list.
-3. Choose the remote host you configured earlier from the dropdown menu.
-4. Visual Studio Code will establish the SSH connection and open a new window connected to the remote host.
+1.
 
 Now you can open files, edit code, and run commands on the remote host directly from Visual Studio Code.
 
 That's it! This short tutorial should help you get started with installing the SSH extension in Visual Studio Code and using basic SSH features. As you gain experience, you can explore more advanced SSH functionalities and remote development features in Visual Studio Code. Good luck!
+
