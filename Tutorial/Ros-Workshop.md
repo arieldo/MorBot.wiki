@@ -90,9 +90,9 @@ Make the script executable:
 4. understand the ``jetbot_control_node.py`` 
 
 This Python script for controlling a JetBot robot using the ROS framework. 
-The script subscribes to the /cmd_vel topic, which provides linear and angular velocity commands, and then sets the robot's motor speeds accordingly.
+The script subscribes to the ``/cmd_vel`` topic, which provides linear and angular velocity commands, and then sets the robot's motor speeds accordingly.
 
-The script uses the JetBot Python library to control the robot's motors. The library provides a Robot class that can be used to control the robot's motors. The Robot class has a set_motors() method that can be used to set the motor speeds. The set_motors() method takes two arguments: the left motor speed and the right motor speed. The motor speeds are specified as floating-point values between -1.0 and 1.0, where -1.0 is full speed backward, 0.0 is stopped, and 1.0 is full speed forward.
+The script uses the JetBot Python library to control the robot's motors. The library provides a Robot class that can be used to control the robot's motors. The Robot class has a ``set_motors()`` method that can be used to set the motor speeds. The ``set_motors()`` method takes two arguments: the left motor speed and the right motor speed. The motor speeds are specified as floating-point values between -1.0 and 1.0, where -1.0 is full speed backward, 0.0 is stopped, and 1.0 is full speed forward.
 
 
 ```python
