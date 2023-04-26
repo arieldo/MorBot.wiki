@@ -1,6 +1,6 @@
 ## How To Create a New ROS Package for JetBot Control Node
 
-In this workshop, you will learn how to create a new ROS package named jetbot_control_node in the morbot_ws workspace. 
+In this workshop, you will learn how to create a new ROS package named ``jetbot_control_node`` in the morbot_ws workspace. 
 
 This package implement ros ``cmd_vel geometry_msgs/Twist``  topics and JetBot Motion liberis . 
 
