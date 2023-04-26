@@ -112,6 +112,7 @@ To add a new node to your package, follow these steps:
     touch my_node.cpp
 ```
 
+### Both Python and CPP
 
 3. Open the source file and write the code for your node, following the ROS programming guidelines and using the appropriate ROS libraries.
 
