@@ -83,10 +83,10 @@ The jetbot_control_node package can be used in a lot of applications and there 
 
 Make the script executable:
 
-    ```bash
+```bash
     cd ~/morbot_ws/src/jetbot_control_node/scripts
     chmod +x jetbot_control_node.py
-    ```
+```
 
 4. understand the ``jetbot_control_node.py`` 
 
