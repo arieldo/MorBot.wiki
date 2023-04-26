@@ -337,9 +337,9 @@ To add a new launch file to your package, follow these steps:
 Now, you have successfully added nodes and launch files to your ROS package. You can continue to develop your package by adding more nodes, launch files, or other resources as needed. Remember to build your package and source the setup.bash file after making changes.
 
 
-### building the workshop scenario 
+## building the workshop scenario 
 
-# TODO add docs 
+### TODO add docs 
 
 ```bash
 cd ~/morbot_ws/src/scenarios/workshop
