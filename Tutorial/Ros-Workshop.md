@@ -6,7 +6,7 @@ This package implement ros ``cmd_vel geometry_msgs/Twist``  topics and JetBot Mo
 
 This package can be a good stepping stone to developing Ros and JetBot projects . 
 
-You will also copy From the MorBot git repository or create a ``jetbot_controller.py`` script in the package's scripts folder and install the necessary rospy and ``geometry_msgs`` dependencies.
+You will also copy From the MorBot git repository or create a ``jetbot_controller.py`` script in the package's scripts folder and install the necessary ``rospy`` and ``geometry_msgs`` dependencies.
 
 ### dependencies : 
 
