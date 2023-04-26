@@ -63,9 +63,18 @@ The Python extension for Visual Studio Code provides rich support for the Python
 
 To connect to a remote host using the SSH configuration in Visual Studio Code, follow these steps:
 
-1.
+1. Open Visual Studio Code.
+2. Prass the green "Open a Remote Window" button in the lower left corner of the VS
+<a href="images/vs_ssh.png"><img src="images/vs_ssh.png"></a>
+3. Select "Remote-SSH: Connect to Host..." from the menu.
+<a href="images/vs_ssh_2.png"><img src="images/vs_ssh_2.png"></a>
+4. Enter the IP address of your robot on the piOLED display screen to the input box.
+5. Enter the password "jetbot"
+6. Follow the instructions
 
 Now you can open files, edit code, and run commands on the remote host directly from Visual Studio Code.
 
 That's it! This short tutorial should help you get started with installing the SSH extension in Visual Studio Code and using basic SSH features. As you gain experience, you can explore more advanced SSH functionalities and remote development features in Visual Studio Code. Good luck!
 
+### Now you continu Configure the environment on the robot 
+[Configure the environment](2.%-Jetson-Nano-Linux-Setup#setp-5---configure-the-environment-on-the-robot)
