@@ -88,6 +88,13 @@ To add a new node to your package, follow these steps:
     mkdir scripts 
 ```
 
+For example, the package named `morbot_control` that we created earlier : 
+
+```bash
+    cd ~/morbot_ws/src/morbot_control
+    mkdir scripts 
+```
+
 2. Create a new source file (e.g., Python) inside the `scripts` directory. For example, create a Python file named `my_node.py`:
 
 ```bash
@@ -101,6 +108,13 @@ To add a new node to your package, follow these steps:
 
 ```bash
     cd ~/morbot_ws/src/your_package_name
+    mkdir src 
+```
+
+For example, the package named `morbot_control` that we created earlier : 
+
+```bash
+    cd ~/morbot_ws/src/morbot_control
     mkdir src 
 ```
 
@@ -145,6 +159,13 @@ To add a new launch file to your package, follow these steps:
 
 ```bash
     cd ~/morbot_ws/src/your_package_name
+    mkdir launch 
+```
+
+For example, the package named `morbot_control` that we created earlier : 
+
+```bash
+    cd ~/morbot_ws/src/morbot_control
     mkdir launch 
 ```
 
