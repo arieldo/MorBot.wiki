@@ -25,7 +25,6 @@ To create a new ROS package, follow these steps:
     cd ~/morbot_ws/src
 ```
 
-
 3. Use the `catkin_create_pkg` command to create a new package. Replace `your_package_name` with the desired name for your package, and `dependency_1`, `dependency_2`, ... with the required dependencies:
 
 ```bash
@@ -112,7 +111,6 @@ To add a new node to your package, follow these steps:
     touch my_node.cpp
 ```
 
-
 3. Open the source file and write the code for your node, following the ROS programming guidelines and using the appropriate ROS libraries.
 
 4. Modify the `CMakeLists.txt` file in your package directory to include the new node during the build process. For example, if you created a C++ node, add the following lines:
@@ -160,9 +158,11 @@ To add a new launch file to your package, follow these steps:
 
 ```bash
     <launch>
-    <node name="my_node" pkg="your_package_name" type="my_node" />
+    <node name="my_node" pkg="your_package_name" type="my_node"  output="screen" />
     </launch>
 ```
+
+Replace your_package_name with the name of your package. The name attribute specifies the name of the node, while the pkg attribute points to the package that contains the node. The type attribute indicates the executable name, which should match the name given in the CMakeLists.txt file.
 
 4. Save the launch file and close the editor.
 
