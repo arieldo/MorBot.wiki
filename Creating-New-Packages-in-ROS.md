@@ -194,6 +194,12 @@ For example, the package named `morbot_control` that we created earlier :
     roslaunch your_package_name my_launch_file.launch
 ```
 
+For example, the package named `morbot_control` that we created earlier : 
+
+```bash
+    roslaunch morbot_control my_launch_file.launch
+```
+
 Now, you have successfully added nodes and launch files to your ROS package. You can continue to develop your package by adding more nodes, launch files, or other resources as needed. Remember to build your package and source the setup.bash file after making changes.
 
 
