@@ -30,7 +30,20 @@
 
 5. run demo 
 
+    1. roscore
+    2. rosrun jetbot_control_node jetbot_control_node.py
+    3. rostopic pub /cmd_vel geometry_msgs/Twist "linear:
+      x: 0.1
+      y: 0.0
+      z: 0.0
+    angular:
+      x: 0.0
+      y: 0.0
+      z: 0.0"
 
+
+
+<!-- 
 ######################################################################################
 Here is the Python file with added in-line documentation:
 
@@ -166,4 +179,4 @@ Step 3: Add rospy dependencies to the package
 In the "jetbot_control_node" folder, open the "package.xml" file in your preferred text editor..
 
 ######################################################################################
-
+ -->
