@@ -1,4 +1,3 @@
-## How To Create a New ROS Package for JetBot Control Node
 
 In this workshop, you will learn how to create a new ROS package named ``jetbot_control_node`` in the morbot_ws workspace. 
 
@@ -7,6 +6,8 @@ This package implement ros ``cmd_vel geometry_msgs/Twist``  topics and JetBot Mo
 This package can be a good stepping stone to developing Ros and JetBot projects . 
 
 You will also copy From the MorBot git repository or create a ``jetbot_controller.py`` script in the package's scripts folder and install the necessary ``rospy`` and ``geometry_msgs`` dependencies.
+
+## Create a New ROS Package for JetBot Control Node
 
 ### dependencies : 
 
