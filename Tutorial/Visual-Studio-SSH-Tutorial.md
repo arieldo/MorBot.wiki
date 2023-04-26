@@ -71,7 +71,7 @@ To connect to a remote host using the SSH configuration in Visual Studio Code, f
 <a href="images/vs_ssh.png"><img src="images/vs_ssh.png"></a>
 3. Select "Remote-SSH: Connect to Host..." from the menu.
 <a href="images/vs_ssh_2.png"><img src="images/vs_ssh_2.png"></a>
-4. Enter ``jetbot@"IP-address"`` of your robot on the piOLED display screen to the input box.
+4. Enter ``jetbot@"IP-address"`` the IP-address of your robot is on the piOLED display screen to the input box.
 5. Enter the password ``jetbot ``
 6. Follow the instructions
 
