@@ -79,7 +79,7 @@ A ROS node is a fundamental component in the ROS framework, which is a flexible 
 To add a new node to your package, follow these steps:
 
 
-* Python nodes 
+### Python nodes 
 
 1. Add a new directory named `scripts` inside your package directory (`~/morbot_ws/src/your_package_name`):
 
@@ -95,7 +95,7 @@ To add a new node to your package, follow these steps:
     touch my_node.py
 ```
 
-* Cpp nodes 
+### Cpp nodes 
 
 1. Add a new directory named `src` inside your package directory (`~/morbot_ws/src/your_package_name`):
 
@@ -111,6 +111,11 @@ To add a new node to your package, follow these steps:
     touch my_node.cpp
 ```
 
+<<<<<<< HEAD
+=======
+### Both Python and CPP
+
+>>>>>>> ad44deddd55fedc18bbd64ab6e511f4047e2dff2
 3. Open the source file and write the code for your node, following the ROS programming guidelines and using the appropriate ROS libraries.
 
 4. Modify the `CMakeLists.txt` file in your package directory to include the new node during the build process. For example, if you created a C++ node, add the following lines:
