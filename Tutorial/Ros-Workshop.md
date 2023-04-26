@@ -143,20 +143,20 @@ if __name__ == '__main__':
 
 a. Import the necessary modules:
 
-    ```python
+```python
     #!/usr/bin/env python3
 
     import rospy 
     from geometry_msgs.msg import Twist 
     from jetbot import Robot 
-    ```
+```
    - ``rospy``: A Python library for ROS
    - ``geometry_msgs.msg``: A Python library for ROS messages
    - ``jetbot``: A Python library for controlling the JetBot robot 
 
 b. Create a class named `JetBotController`:
 
-    ```python
+```python
     class JetBotController:
         def __init__(self):
             # Initialize the ROS node
@@ -168,7 +168,7 @@ b. Create a class named `JetBotController`:
             # Subscribe to the '/cmd_vel' topic and define the callback function
             rospy.Subscriber('/cmd_vel', Twist, self.cmd_vel_callback)
             rospy.spin()
-    ```
+```
 
 Define the JetBotController class:
 
@@ -176,7 +176,7 @@ Define the JetBotController class:
 
 c. Create a callback function for the `/cmd_vel` topic:
 
-    ```python
+```python
     # Callback function for the '/cmd_vel' topic
     def cmd_vel_callback(self, msg):
         # Extract linear and angular velocity from the message
@@ -189,14 +189,14 @@ c. Create a callback function for the `/cmd_vel` topic:
 
         # Set motor speeds
         self.robot.set_motors(left_motor_speed, right_motor_speed)
-    ```
+```
 
 - ``cmd_vel_callback`` : A callback function that gets triggered when a new message is received on the ``/cmd_vel`` topic. 
 The function extracts linear and angular velocities from the message, calculates the motor speeds, and then sets the motor speeds for the JetBot robot.
 
 d. Create a `main()` function that creates a `JetBotController` object:
 
-    ```python
+```python
     if __name__ == '__main__':
         try:
             # Create a JetBotController object
@@ -204,7 +204,7 @@ d. Create a `main()` function that creates a `JetBotController` object:
         except rospy.ROSInterruptException:
             # Handle the ROSInterruptException gracefully
             pass
-    ```
+```
 
 - ``main()`` : The main function creates a JetBotController object.
 
@@ -218,40 +218,40 @@ In this case, the handling of the exception is minimal, as it simply uses the ``
 
 5. Modify the `CMakeLists.txt` file in your package directory to include the new node during the build process. For example, if you created a Python node, add the following lines:
 
-    ```bash
+```bash
     catkin_install_python(PROGRAMS
       scripts/jetbot_control_node.py
       DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
     )
-    ```
+```
 6. Build the package:
 
-    ```bash
+```bash
     cd ~/morbot_ws
     catkin_make
     source devel/setup.bash
-    ```
+```
 7. Try Running the node:
 
     1. Launch a new terminal
 
-    ```bash
+```bash
     cd ~/morbot_ws/src/jetbot_control_node/scripts
     roscore
-    ```
+```
 
     2. Launch a new terminal
 
-    ```bash
+```bash
     rosrun jetbot_control_node jetbot_control_node.py
-    ```
+```
 
 8. Test the node by publishing a Twist message to the `/cmd_vel` topic:
     > Caution!!!! JetBot will physically move , make sure it has enough space to move around.
 
 * Launch a new terminal
 
-    ```bash
+```bash
     rostopic pub /cmd_vel geometry_msgs/Twist "linear:
       x: 0.1
       y: 0.0
@@ -260,7 +260,7 @@ In this case, the handling of the exception is minimal, as it simply uses the ``
         x: 0.0
         y: 0.0
         z: 0.0"
-        ```
+```
 9. To stop the node, press `Ctrl+C` in the terminal where the node is running.
 
 Your `jetbot_control_node` package is now set up with the `jetbot_controller`.py `script` in the scripts folder and all necessary `rospy` and ``geometry_msgs`` dependencies.
