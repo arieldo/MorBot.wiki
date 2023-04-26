@@ -165,6 +165,14 @@ To add a new launch file to your package, follow these steps:
 
 Replace your_package_name with the name of your package. The name attribute specifies the name of the node, while the pkg attribute points to the package that contains the node. The type attribute indicates the executable name, which should match the name given in the CMakeLists.txt file.
 
+For example, the package named `morbot_control` that we created earlier : 
+
+```bash
+    <launch>
+    <node name="my_node" pkg="morbot_control" type="my_node"  output="screen" />
+    </launch>
+```
+
 4. Save the launch file and close the editor.
 
 5. Build your package again using the catkin_make command:
@@ -187,3 +195,7 @@ Replace your_package_name with the name of your package. The name attribute spec
 ```
 
 Now, you have successfully added nodes and launch files to your ROS package. You can continue to develop your package by adding more nodes, launch files, or other resources as needed. Remember to build your package and source the setup.bash file after making changes.
+
+
+
+morbot_control
