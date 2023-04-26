@@ -1,181 +1,342 @@
-## ros workshop 
+## How To Create a New ROS Package for JetBot Control Node
 
-1. Install ROS
+In this workshop, you will learn how to create a new ROS package named jetbot_control_node in the morbot_ws workspace. 
 
-2. in src mkdir scenarios 
+This package implement ros ``cmd_vel geometry_msgs/Twist``  topics and JetBot Motion liberis . 
 
-3. copy jetbot_control_node /MorBot/resources/ROS/jetbot_control_node to morbot_ws/src
+This package can be a good stepping stone to developing Ros and JetBot projects . 
 
-    bash 
-    '''
-    cd ~/resources/ROS 
-    cp -r jetbot_control_node ~/morbot_ws/src
-    catkin_make
-    '''
+You will also create a ``jetbot_controller.py`` script in the package's scripts folder and install the necessary rospy and ``geometry_msgs`` dependencies.
 
-4. make new packeg "workshop " in src/scenarios
+### dependencies : 
 
-    how to make new packeg 
+- rospy 
+    *  ``rospy`` is a Python library for the Robot Operating System (ROS) that enables Python programmers to easily interface with the ROS system. With rospy, you can create ROS nodes, subscribe and publish to topics, call and provide services, and interact with the ROS parameter server, among other things. It simplifies the process of developing Python-based ROS applications and helps to manage communication between various nodes in a distributed robot system.
 
-    if not know how - [howto](Creating-New-Packages-in-ROS)
-    if know how  - 
+- geometry_msgs
+    * ``geometry_msgs`` package contains messages for common geometric primitives such as points, vectors, and poses. These messages are used to interact with the ROS geometry library, which provides a variety of geometry-related functionality, including conversions between rotation matrices, quaternions, and Euler angles; a 2D transform library; and a 2D polygon library.
 
-    1. mkdir ~/morbot_ws/src/scenarios
-    2. cd ~/morbot_ws/src/scenarios
-    3. catkin_create_pkg workshop rospy add more
+### Prerequisites
+
+- JetBot environment set up [Jetson Nano and Linux Setup](2.%20Jetson-Nano-Linux-Setup)
+- ROS environment set up on your jetson and Basic knowledge of [ROS](3.%20ros)
+- Creating new [Packages in ROS](Creating-New-Packages-in-ROS)  
+- Basic knowledge of Python programming language 
+
+### scenarios
+
+One ros workspace can have many projects that utilize the same package but with different purposes 
+
+To better organize different projects we will Create the ``scenarios`` folder inside your workspace directory (`~/morbot_ws/src`): 
+
+```bash
+cd ~/morbot_ws/src
+mkdir scenarios
+``` 
+### workshop scenario
+
+The workshop scenario is a hands-on learning experience, The main goal of a workshop scenario is to provide practical experience and deepen the understanding of ROS concepts, ultimately enabling participants to apply the knowledge in real-world robotics applications.
+
+In this workshop, we will create a new package named `workshop` inside the `scenarios` folder.
+
+```bash
+cd ~/morbot_ws/src/scenarios
+catkin_create_pkg workshop rospy geometry_msgs
+```
+
+### jetbot control package 
+
+The jetbot_control_node package is a ROS package that implements the jetbot_control_node node. This node is responsible for controlling the JetBot robot. It subscribes to the `/cmd_vel` topic and publishes the appropriate motor speeds to the JetBot robot.
+
+`/cmd_vel` is a commonly used ROS topic name for sending velocity commands to a mobile robot. The topic is generally used with messages of the `geometry_msgs/Twist` type, which represent velocities in free space.
+
+The jetbot_control_node package can be used in a lot of applications and there for it will sit in src folder inside your workspace directory (`~/morbot_ws/src`)
+(And Not in a specific scenario)
+
+1. Create a new package named `jetbot_control_node` inside your workspace directory (`~/morbot_ws/src`):
+
+    ```bash
+    cd ~/morbot_ws/src
+    catkin_create_pkg jetbot_control_node rospy geometry_msgs
+    ```
+
+2. Create a new directory named `scripts` inside your package directory (`~/morbot_ws/src/jetbot_control_node`):
+
+    ```bash
+    cd ~/morbot_ws/src/jetbot_control_node
+    mkdir scripts 
+    ```
+
+3. Copy `jetbot_control_node.py` From the MorBot git repository (`/MorBot/resources/ROS/jetbot_control_node/scripts/jetbot_controller.py`) To the new `jetbot_control_node` package (`~/MorBot/morbot_ros/morbot_ws/src/jetbot_control_node/scripts`) 
+
+    ```bash
+    cd ~/resources/ROS/jetbot_control_node/scripts
+    cp -r jetbot_control_node.py ~/morbot_ws/src/jetbot_control_node/scripts
+    ```
+
+Make the script executable:
+
+    ```bash
+    cd ~/morbot_ws/src/jetbot_control_node/scripts
+    chmod +x jetbot_control_node.py
+    ```
+ 
+* OR Create a new source file inside the `scripts` directory. For example, create a Python file named `jetbot_control_node.py`:
+
+    ```bash
+    cd scripts
+    touch jetbot_control_node.py
+    ```
+
+4. understand the ``jetbot_control_node.py`` 
+
+This Python script for controlling a JetBot robot using the ROS framework. 
+The script subscribes to the /cmd_vel topic, which provides linear and angular velocity commands, and then sets the robot's motor speeds accordingly.
+
+The script uses the JetBot Python library to control the robot's motors. The library provides a Robot class that can be used to control the robot's motors. The Robot class has a set_motors() method that can be used to set the motor speeds. The set_motors() method takes two arguments: the left motor speed and the right motor speed. The motor speeds are specified as floating-point values between -1.0 and 1.0, where -1.0 is full speed backward, 0.0 is stopped, and 1.0 is full speed forward.
 
 
-    make lunch fils for jetbot_control_node 
-
-5. run demo 
-
-    1. roscore
-    2. rosrun jetbot_control_node jetbot_control_node.py
-    3. rostopic pub /cmd_vel geometry_msgs/Twist "linear:
-      x: 0.1
-      y: 0.0
-      z: 0.0
-    angular:
-      x: 0.0
-      y: 0.0
-      z: 0.0"
-
-
-
-<!-- 
-######################################################################################
-Here is the Python file with added in-line documentation:
-
+    ```python
 #!/usr/bin/env python3
 
 import rospy
 from geometry_msgs.msg import Twist
 from jetbot import Robot
 
-print("jetbot controller")
-
-Define the JetBotController class
-
+print("Start jetbot controller")
 class JetBotController:
-def init(self):
-# Initialize the ROS node
-rospy.init_node('jetbot_controller', anonymous=True)
+    def __init__(self):
+        # Initialize the ROS node
+        rospy.init_node('jetbot_controller', anonymous=True)
 
-ruby
-Copy code
-    # Create a Robot object
-    self.robot = Robot()
+        # Create a Robot object
+        self.robot = Robot()
 
-    # Subscribe to the '/cmd_vel' topic and define the callback function
-    rospy.Subscriber('/cmd_vel', Twist, self.cmd_vel_callback)
-    rospy.spin()
+        # Subscribe to the '/cmd_vel' topic and define the callback function
+        rospy.Subscriber('/cmd_vel', Twist, self.cmd_vel_callback)
+        rospy.spin()
 
-# Callback function for the '/cmd_vel' topic
-def cmd_vel_callback(self, msg):
-    # Extract linear and angular velocity from the message
-    linear_x = msg.linear.x
-    angular_z = msg.angular.z
+    # Callback function for the '/cmd_vel' topic
+    def cmd_vel_callback(self, msg):
+        # Extract linear and angular velocity from the message
+        linear_x = msg.linear.x
+        angular_z = msg.angular.z
 
-    # Calculate motor speeds based on linear and angular velocities
-    left_motor_speed = linear_x - angular_z
-    right_motor_speed = linear_x + angular_z
+        # Calculate motor speeds based on linear and angular velocities
+        left_motor_speed = linear_x - angular_z
+        right_motor_speed = linear_x + angular_z
 
-    # Set motor speeds
-    self.robot.set_motors(left_motor_speed, right_motor_speed)
-Main function
+        # Set motor speeds
+        self.robot.set_motors(left_motor_speed, right_motor_speed)
 
-if name == 'main':
-try:
-# Create a JetBotController object
-jetbot_controller = JetBotController()
-except rospy.ROSInterruptException:
-# Handle the ROSInterruptException gracefully
-pass
+if __name__ == '__main__':
+    try:
+        # Create a JetBotController object
+        jetbot_controller = JetBotController()
+    except rospy.ROSInterruptException:
+        # Handle the ROSInterruptException gracefully
+        pass
 
-###############################################################
+    ```
 
-This code is a Python script for controlling a JetBot robot using the ROS (Robot Operating System) framework. The script subscribes to the /cmd_vel topic, which provides linear and angular velocity commands, and then sets the robot's motor speeds accordingly.
+### let's break down ``jetbot_control_node.py`` 
 
-Here is an explanation of the main components of the code:
+a. Import the necessary modules:
 
-Import necessary libraries:
-rospy: A Python library for interacting with the ROS framework.
-geometry_msgs.msg: A package containing the Twist message type, which represents velocity in free space.
-jetbot: A library for controlling the JetBot robot.
-Print a message to indicate the script is running:
-print("jetbot controller")
+    ```python
+    #!/usr/bin/env python3
+
+    import rospy 
+    from geometry_msgs.msg import Twist 
+    from jetbot import Robot 
+    ```
+   - ``rospy``: A Python library for ROS
+   - ``geometry_msgs.msg``: A Python library for ROS messages
+   - ``jetbot``: A Python library for controlling the JetBot robot 
+
+b. Create a class named `JetBotController`:
+
+    ```python
+    class JetBotController:
+        def __init__(self):
+            # Initialize the ROS node
+            rospy.init_node('jetbot_controller', anonymous=True)
+
+            # Create a Robot object
+            self.robot = Robot()
+
+            # Subscribe to the '/cmd_vel' topic and define the callback function
+            rospy.Subscriber('/cmd_vel', Twist, self.cmd_vel_callback)
+            rospy.spin()
+    ```
+
 Define the JetBotController class:
-__init__: The constructor initializes the ROS node, creates a Robot object, subscribes to the /cmd_vel topic, and starts the rospy.spin() loop to keep the node alive and process incoming messages.
-cmd_vel_callback: A callback function that gets triggered when a new message is received on the /cmd_vel topic. The function extracts linear and angular velocities from the message, calculates the motor speeds, and then sets the motor speeds for the JetBot robot.
-The if __name__ == '__main__': block is the main entry point of the script. It creates a JetBotController object and handles any rospy.ROSInterruptException exceptions that may occur, allowing the script to exit gracefully if needed.
-When this script is executed, it will control the JetBot robot based on the velocity commands received from the /cmd_vel topic.
+
+- __init__ : The constructor initializes the ROS node, creates a Robot object, subscribes to the ``/cmd_vel`` topic, and starts the ``rospy.spin()`` loop to keep the node alive and process incoming messages. 
+
+c. Create a callback function for the `/cmd_vel` topic:
+
+    ```python
+    # Callback function for the '/cmd_vel' topic
+    def cmd_vel_callback(self, msg):
+        # Extract linear and angular velocity from the message
+        linear_x = msg.linear.x
+        angular_z = msg.angular.z
+
+        # Calculate motor speeds based on linear and angular velocities
+        left_motor_speed = linear_x - angular_z
+        right_motor_speed = linear_x + angular_z
+
+        # Set motor speeds
+        self.robot.set_motors(left_motor_speed, right_motor_speed)
+    ```
+
+- ``cmd_vel_callback`` : A callback function that gets triggered when a new message is received on the ``/cmd_vel`` topic. 
+The function extracts linear and angular velocities from the message, calculates the motor speeds, and then sets the motor speeds for the JetBot robot.
+
+d. Create a `main()` function that creates a `JetBotController` object:
+
+    ```python
+    if __name__ == '__main__':
+        try:
+            # Create a JetBotController object
+            jetbot_controller = JetBotController()
+        except rospy.ROSInterruptException:
+            # Handle the ROSInterruptException gracefully
+            pass
+    ```
+
+- ``main()`` : The main function creates a JetBotController object.
+
+- In this code snippet, the ``try`` block attempts to create an instance of the ``JetBotController`` class. This class is responsible for setting up the ROS node and initializing the JetBot robot. The ``try`` block ensures that the program will attempt to execute the code inside it without causing the entire program to crash if an exception occurs.
+
+- The ``except rospy.ROSInterruptException``: block catches any ``ROSInterruptException`` that might be raised during the execution of the code inside the ``try`` block. This specific ``exception`` is raised by ROS when there is an interruption to the normal execution of the node, such as a keyboard interrupt or a shutdown request from the ROS system. By using the except block, the program can handle this exception gracefully, allowing the script to exit without causing a crash or unexpected behavior.
+
+In this case, the handling of the exception is minimal, as it simply uses the ``pass`` statement to do nothing and exit the block. This means that if a ``ROSInterruptException`` is caught, the program will exit the ``try`` and ``except`` blocks and terminate gracefully without any additional actions.
 
 
-######################################################################################
 
-6. run demo 
+5. Modify the `CMakeLists.txt` file in your package directory to include the new node during the build process. For example, if you created a Python node, add the following lines:
 
-    1. roscore
-    2. rosrun jetbot_control_node jetbot_controller.py
-    3. rostopic pub /cmd_vel geometry_msgs/Twist "linear:
-    x: 0.5
-    y: 0.0
-    z: 0.0
+    ```bash
+    catkin_install_python(PROGRAMS
+      scripts/jetbot_control_node.py
+      DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+    )
+    ```
+6. Build the package:
+
+    ```bash
+    cd ~/morbot_ws
+    catkin_make
+    source devel/setup.bash
+    ```
+7. Try Running the node:
+
+    1. Launch a new terminal
+
+    ```bash
+    cd ~/morbot_ws/src/jetbot_control_node/scripts
+    roscore
+    ```
+
+    2. Launch a new terminal
+
+    ```bash
+    rosrun jetbot_control_node jetbot_control_node.py
+    ```
+
+8. Test the node by publishing a Twist message to the `/cmd_vel` topic:
+    > Caution!!!! JetBot will physically move , make sure it has enough space to move around.
+
+    ```bash
+    rostopic pub /cmd_vel geometry_msgs/Twist "linear:
+      x: 0.1
+      y: 0.0
+      z: 0.0
     angular:
-    x: 0.0
-    y: 0.0
-    z: 0.0" -r 10
+        x: 0.0
+        y: 0.0
+        z: 0.0"
+        ```
+9. To stop the node, press `Ctrl+C` in the terminal where the node is running.
 
-######################################################################################
+Your `jetbot_control_node` package is now set up with the `jetbot_controller`.py `script` in the scripts folder and all necessary `rospy` and ``geometry_msgs`` dependencies.
+
+In the future, you can extend this package by adding more scripts or nodes to control various aspects of the JetBot robot. Remember to modify the `package.xml` file in the `jetbot_control_node` folder if you need to add more dependencies.
+
+### Adding Launch File to `jetbot_control_node` 
+
+ROS launch files are XML files used to configure and start multiple nodes, parameters, and other settings required for a specific robot application. They provide a convenient way to start a complex system with a single command. Launch files typically have a ".launch" extension and use the roslaunch command-line tool to execute them. They simplify the process of starting and managing multiple nodes, allowing for greater flexibility and organization in robot software development.
+
+To add a new launch file to your package, follow these steps:
+
+1. Add a new directory named `launch` inside your package directory (`~/morbot_ws/src/jetbot_control_node`):
+
+```bash
+    cd ~/morbot_ws/src/jetbot_control_node
+    mkdir launch 
+```
+
+2. Create a new launch file inside the `launch` directory. For example, create a launch file named `jetbot_controller.launch`:
+
+```bash
+    cd launch
+    touch jetbot_controller.launch
+```
+
+3. Open the launch file and write the XML code to configure the nodes and parameters you want to launch. For example, to launch the my_node you created earlier:
+
+```bash
+   <launch>
+    <node name="jetbot_controller" pkg="jetbot_control_node" type="jetbot_controller.py" output="screen" />
+</launch>
+
+```
+
+4. Save the launch file and close the editor.
+
+5. Build your package again using the catkin_make command:
+
+```bash
+    cd ~/morbot_ws
+    catkin_make
+```
+
+6. Source the workspace's setup.bash file to make the new launch file available in your ROS environment:
+
+```bash
+    source devel/setup.bash
+```
+
+7. Run the launch file using the roslaunch command:
+
+```bash
+    roslaunch jetbot_control_node jetbot_controller.launch
+```
+
+8. To stop the launch file, press `Ctrl+C` in the terminal where the launch file is running.
+
+9. Test the node by publishing a Twist message to the `/cmd_vel` topic:
+    > Caution!!!! JetBot will physically move , make sure it has enough space to move around.
+
+    ```bash
+    rostopic pub /cmd_vel geometry_msgs/Twist "linear:
+      x: 0.1
+      y: 0.0
+      z: 0.0
+    angular:
+        x: 0.0
+        y: 0.0
+        z: 0.0"
+        ```
+* To stop the node, press `Ctrl+C` in the terminal where the node is running.
+
+Now, you have successfully added nodes and launch files to your ROS package. You can continue to develop your package by adding more nodes, launch files, or other resources as needed. Remember to build your package and source the setup.bash file after making changes.
 
 
-    Title: How To Create a New ROS Package: "jetbot_control_node" with jetbot_controller.py and rospy Dependencies
+### building the workshop scenario TODO !!! 
 
-Objective:
-In this workshop, you will learn how to create a new ROS package called "jetbot_control_node" that contains a Python script named "jetbot_controller.py" in the "scripts" folder. You'll also learn how to add rospy dependencies to your package.
-
-Prerequisites:
-
-Basic understanding of ROS (Robot Operating System)
-ROS installed on your computer
-Basic Python programming knowledge
-Step 1: Create the new ROS package
-
-Open a terminal window.
-Navigate to your ROS workspace's 'src' folder. Replace 'your_workspace' with the name of your workspace:
-bash
-Copy code
-cd ~/your_workspace/src
-Create a new package called "jetbot_control_node" with rospy as a dependency:
-Copy code
-catkin_create_pkg jetbot_control_node rospy
-Your new package should now be created within the 'src' folder.
-Step 2: Create the "scripts" folder and the "jetbot_controller.py" script
-
-Navigate to the newly created "jetbot_control_node" folder:
-bash
-Copy code
-cd jetbot_control_node
-Create a "scripts" folder:
-arduino
-Copy code
-mkdir scripts
-Navigate to the "scripts" folder:
-bash
-Copy code
-cd scripts
-Create a new Python script named "jetbot_controller.py":
-bash
-Copy code
-touch jetbot_controller.py
-Make the script executable:
-bash
-Copy code
-chmod +x jetbot_controller.py
-Open "jetbot_controller.py" in your preferred text editor and copy the provided JetBot controller code. Save and close the file.
-Step 3: Add rospy dependencies to the package
-
-In the "jetbot_control_node" folder, open the "package.xml" file in your preferred text editor..
-
-######################################################################################
- -->
+```bash
+cd ~/morbot_ws/src/scenarios
+```
