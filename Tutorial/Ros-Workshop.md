@@ -336,8 +336,75 @@ To add a new launch file to your package, follow these steps:
 Now, you have successfully added nodes and launch files to your ROS package. You can continue to develop your package by adding more nodes, launch files, or other resources as needed. Remember to build your package and source the setup.bash file after making changes.
 
 
-### building the workshop scenario TODO !!! 
+### building the workshop scenario 
+
+# TODO add docs 
 
 ```bash
-cd ~/morbot_ws/src/scenarios
+cd ~/morbot_ws/src/scenarios/workshop
 ```
+
+#### Adding Launch File to `workshop` 
+
+To add a new launch file to your package, follow these steps:
+
+1. Add a new directory named `launch` inside your package directory (`~/morbot_ws/src/scenarios/workshop`):
+
+```bash
+    cd ~/morbot_ws/src/scenarios/workshop
+    mkdir launch 
+```
+
+2. Create a new launch file inside the `launch` directory. For example, create a launch file named `workshop_jetbot_controller.launch`:
+
+```bash
+    cd launch
+    touch workshop_jetbot_controller.launch
+```
+
+3. Open the launch file and write the XML code to configure the nodes and parameters you want to launch:
+
+```bash
+   <launch>
+    <node name="workshop_jetbot_controller" pkg="jetbot_control_node" type="jetbot_controller.py" output="screen" />
+</launch>
+
+```
+
+4. Save the launch file and close the editor.
+
+5. Build your package again using the catkin_make command:
+
+```bash
+    cd ~/morbot_ws
+    catkin_make
+```
+
+6. Source the workspace's setup.bash file to make the new launch file available in your ROS environment:
+
+```bash
+    source devel/setup.bash
+```
+
+7. Run the launch file using the roslaunch command:
+
+```bash
+    roslaunch workshop workshop_jetbot_controller.launch
+```
+
+8. To stop the launch file, press `Ctrl+C` in the terminal where the launch file is running.
+
+9. Test the node by publishing a Twist message to the `/cmd_vel` topic:
+    > Caution!!!! JetBot will physically move , make sure it has enough space to move around.
+
+    ```bash
+    rostopic pub /cmd_vel geometry_msgs/Twist "linear:
+      x: 0.1
+      y: 0.0
+      z: 0.0
+    angular:
+        x: 0.0
+        y: 0.0
+        z: 0.0"
+        ```
+* To stop the node, press `Ctrl+C` in the terminal where the node is running.
