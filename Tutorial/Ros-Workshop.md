@@ -68,27 +68,27 @@ The jetbot_control_node package can be used in a lot of applications and there 
     mkdir scripts 
     ```
 
-3. Copy `jetbot_control_node.py` From the MorBot git repository (`/MorBot/resources/ROS/jetbot_control_node/scripts/jetbot_controller.py`) To the new `jetbot_control_node` package (`~/MorBot/morbot_ros/morbot_ws/src/jetbot_control_node/scripts`) 
+3. Copy `jetbot_controller.py` From the MorBot git repository (`/MorBot/resources/ROS/jetbot_control_node/scripts/jetbot_controller.py`) To the new `jetbot_control_node` package (`~/MorBot/morbot_ros/morbot_ws/src/jetbot_control_node/scripts`) 
 
     ```bash
     cd ~/resources/ROS/jetbot_control_node/scripts
-    cp -r jetbot_control_node.py ~/morbot_ws/src/jetbot_control_node/scripts
+    cp -r jetbot_controller.py ~/morbot_ws/src/jetbot_control_node/scripts
     ```
-* OR Create a new source file inside the `scripts` directory. For example, create a Python file named `jetbot_control_node.py`:
+* OR Create a new source file inside the `scripts` directory. For example, create a Python file named `jetbot_controller.py`:
 
     ```bash
     cd scripts
-    touch jetbot_control_node.py
+    touch jetbot_controller.py
     ```
 
 Make the script executable:
 
 ```bash
     cd ~/morbot_ws/src/jetbot_control_node/scripts
-    chmod +x jetbot_control_node.py
+    chmod +x jetbot_controller.py
 ```
 
-4. understand the ``jetbot_control_node.py`` 
+4. understand the ``jetbot_controller.py`` 
 
 This Python script for controlling a JetBot robot using the ROS framework. 
 The script subscribes to the ``/cmd_vel`` topic, which provides linear and angular velocity commands, and then sets the robot's motor speeds accordingly.
@@ -139,7 +139,7 @@ if __name__ == '__main__':
 
 ```
 
-### let's break down ``jetbot_control_node.py`` 
+### let's break down ``jetbot_controller.py`` 
 
 a. Import the necessary modules:
 
@@ -220,7 +220,7 @@ In this case, the handling of the exception is minimal, as it simply uses the ``
 
 ```bash
     catkin_install_python(PROGRAMS
-      scripts/jetbot_control_node.py
+      scripts/jetbot_controller.py
       DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
     )
 ```
@@ -243,7 +243,7 @@ In this case, the handling of the exception is minimal, as it simply uses the ``
     2. Launch a new terminal
 
 ```bash
-    rosrun jetbot_control_node jetbot_control_node.py
+    rosrun jetbot_control_node jetbot_controller.py
 ```
 
 8. Test the node by publishing a Twist message to the `/cmd_vel` topic:
@@ -263,7 +263,7 @@ In this case, the handling of the exception is minimal, as it simply uses the ``
 ```
 9. To stop the node, press `Ctrl+C` in the terminal where the node is running.
 
-Your `jetbot_control_node` package is now set up with the `jetbot_controller`.py `script` in the scripts folder and all necessary `rospy` and ``geometry_msgs`` dependencies.
+Your `jetbot_control_node` package is now set up with the `jetbot_controller.py` script  in the scripts folder and all necessary `rospy` and ``geometry_msgs`` dependencies.
 
 In the future, you can extend this package by adding more scripts or nodes to control various aspects of the JetBot robot. Remember to modify the `package.xml` file in the `jetbot_control_node` folder if you need to add more dependencies.
 
