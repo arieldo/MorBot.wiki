@@ -407,5 +407,5 @@ To add a new launch file to your package, follow these steps:
         x: 0.0
         y: 0.0
         z: 0.0"
-        ```
+    ```
 * To stop the node, press `Ctrl+C` in the terminal where the node is running.
