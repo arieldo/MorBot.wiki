@@ -235,12 +235,15 @@ In this case, the handling of the exception is minimal, as it simply uses the ``
 
     1. Launch a new terminal
 
-```bash
+    ```bash
     cd ~/morbot_ws/src/jetbot_control_node/scripts
     roscore
-```
+    ```
 
     2. Launch a new terminal
+
+    - `rosrun` is a command-line tool in the ROS used to run individual nodes or packages within a ROS environment. 
+    It simplifies launching nodes without needing to create and configure launch files. 
 
 ```bash
     rosrun jetbot_control_node jetbot_controller.py
