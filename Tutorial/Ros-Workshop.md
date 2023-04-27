@@ -331,7 +331,7 @@ To add a new launch file to your package, follow these steps:
         x: 0.0
         y: 0.0
         z: 0.0"
-        ```
+    ```
 * To stop the node, press `Ctrl+C` in the terminal where the node is running.
 
 Now, you have successfully added nodes and launch files to your ROS package. You can continue to develop your package by adding more nodes, launch files, or other resources as needed. Remember to build your package and source the setup.bash file after making changes.
