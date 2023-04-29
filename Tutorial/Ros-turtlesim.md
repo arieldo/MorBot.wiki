@@ -1,89 +1,157 @@
-## Title: Getting Started with turtlesim in ROS
+Getting Started with turtlesim in ROS
 
-Introduction:
-In this beginner-level tutorial, you'll learn how to use turtlesim, a simple simulator for the Robot Operating System (ROS). Turtlesim provides an easy way to learn ROS basics, such as publishing, subscribing, and services, by controlling a turtle in a 2D simulation environment.
+## Table of Contents
+1. [Introduction](#introduction)
+2. [Prerequisites](#Prerequisites)
+3. [Start turtlesim](#start_turtlesim)
+4. [Control the turtle using the turtle_teleop_key node](#Control_turtlesim)
+5. [Explore ROS topics in turtlesim](#Explore_turtlesim)
+6. [Monitor the turtle's position](#Monitor_turtlesim_position)
+7. [Control the turtle programmatically](#Create_a_turtle_publisher)
 
+<a name="introduction"></a>
+### Introduction:
+Like any big engineering project, it is a good practice to test the system on a simulator before sending the real robot to the moon.
+
+In this tutorial, you'll learn how to use turtlesim, a simple simulator . 
+Turtlesim provides an easy way to learn ROS basics, such as publishing, subscribing, and services, by controlling a turtle in a 2D simulation environment.
+
+To get the turtlesim package, you don't need to install it separately since it's included as part of the standard ROS installation. If you have ROS Melodic or Noetic installed on your system, you already have the turtlesim package.
+
+<a name="Prerequisites"></a>
+### Prerequisites:
+- Familiarity with ROS concepts, such as nodes, topics, and messages , IF not Check out [ROS 101](Ros-101)
+- Basic understanding How To [Creating New Packages in ROS](Creating-New-Packages-in-ROS)
+- Learn Writing a Simple Publisher and Subscriber in Python for ROS [ROS PubSubPy](PubSubPy)
+- Basic understanding of Python
+
+<a name="start_turtlesim"></a>
+### Step 1: start turtlesim
+
+To start turtlesim, open a terminal window, and run the following command:
+```bash
+roscore
+```
+
+This command starts the ROS Master, which manages communication between nodes. Now, open a new terminal window and run the following command:
+```bash
+rosrun turtlesim turtlesim_node
+```
+
+You should see a new window with a blue background, gridlines, and a turtle in the center. This is the turtlesim environment.
+
+<a href="images/turtlesim.png"><img src="images/turtlesim.png" witdh="150" height="150"></a> 
+
+<a name="Control_turtlesim"></a>
+### Step 2: Control the turtle using the turtle_teleop_key node
+
+Open another terminal window and run the following command:
+```bash
+rosrun turtlesim turtle_teleop_key
+```
+
+Now, focus on the terminal window where you launched `turtle_teleop_key` and use the arrow keys to control the turtle. You'll see the turtle moving around the turtlesim environment.
+
+<a name="Explore_turtlesim"></a>
+### Step 3: Explore ROS topics in turtlesim
+
+While the turtlesim is running, open another terminal window and run the following command to list available topics:
+```bash
+rostopic list
+```
+
+You will see several topics related to the turtlesim, such as `/turtle1/cmd_vel`, `/turtle1/color_sensor`, and `/turtle1/pose`.
+
+<a name="Monitor_turtlesim_position"></a>
+### Step 4: Monitor the turtle's position
+
+To see the turtle's position in real-time, subscribe to the `/turtle1/pose` topic using the `rostopic echo` command:
+```bash
+rostopic echo /turtle1/pose
+```
+
+As you move the turtle around using the arrow keys, you'll see its position, orientation, and linear/angular velocities updated in the terminal window.
+
+<a name="Create_a_turtle_publisher"></a>
+### Step 5: Control the turtle programmatically
+
+1. Navigate to the `scripts` directory of your `simple_pub_sub package`, e.g., `~/morbot_ws/src/simple_pub_sub/scripts`
+Create a new source file  named `move_turtle.py`: inside the `scripts` directory.
+
+    ```bash
+    cd ~/morbot_ws/src/simple_pub_sub/scripts
+    touch move_turtle.py
+    chmod +x move_turtle.py
+    ```
+
+2. Open the `move_turtle.py` file in a text editor, and paste the following code:
+
+```python
+#!/usr/bin/env python
+
+# Import necessary modules
+import rospy
+from geometry_msgs.msg import Twist
+
+# Define the move_turtle function
+def move_turtle():
+    # Initialize the ROS node with a unique name
+    rospy.init_node('move_turtle', anonymous=True)
+    
+    # Create a publisher object to publish messages to the /turtle1/cmd_vel topic
+    pub = rospy.Publisher('/turtle1/cmd_vel', Twist, queue_size=10)
+    
+    # Create a rate object to control the loop rate (1 message per second)
+    rate = rospy.Rate(1)
+
+    # Continue publishing messages until the ROS node is shut down
+    while not rospy.is_shutdown():
+        # Create a Twist message object to store linear and angular velocities
+        vel = Twist()
+        
+        # Set linear and angular velocities for the turtle
+        vel.linear.x = 2.0
+        vel.angular.z = 1.0
+
+        # Log the velocities as an info-level log message
+        rospy.loginfo("Moving the turtle: linear_x = %s, angular_z = %s", vel.linear.x, vel.angular.z)
+        
+        # Publish the velocities to the /turtle1/cmd_vel topic
+        pub.publish(vel)
+        
+        # Sleep for the required time to maintain the desired message rate (1 message per second)
+        rate.sleep()
+
+# Check if the script is being run as the main program and not being imported as a module
+if __name__ == '__main__':
+    # Try to call the move_turtle function and start the publisher node
+    try:
+        move_turtle()
+    # Catch any ROSInterruptException that may occur (e.g., when the script is terminated using Ctrl+C)
+    except rospy.ROSInterruptException:
+        # Gracefully exit the script without displaying an error message
+        pass
+
+```
+
+4. Save the file and close the text editor.
+
+This script creates a node named `move_turtle` that publishes a `Twist` message to the `/turtle1/cmd_vel` topic. The `Twist` message contains two fields: `linear` and `angular`. Each field is a `Vector3` message that contains three fields: `x`, `y`, and `z`. In this example, we set the `x` and `z` fields of the `linear` and `angular` fields to 2.0 and 1.0, respectively. This means that the turtle will move forward at a linear velocity of 2.0 m/s and rotate at an angular velocity of 1.0 rad/s.
+
+5. run the script, make sure that the turtlesim is running, and then run the following command:
+```bash
+rosrun turtlesim move_turtle.py
+```
+
+You should see the turtle moving forward and rotating in the turtlesim environment.
+
+<b>Congratulations!</b> You've learned the basics of turtlesim and used it to explore ROS concepts such as topics, publishers, and subscribers. Turtlesim is a valuable tool for understanding how to work with real robots using ROS. Keep
 
 
 ## Next
 
 * Build your first MorBot Demo with [ROS-Workshop](Ros-Workshop)
 
-
-
-
-Steps:
-
-Launch turtlesim:
-To start turtlesim, open a terminal window, and run the following command:
-Copy code
-roscore
-This command starts the ROS Master, which manages communication between nodes. Now, open a new terminal window and run the following command:
-
-Copy code
-rosrun turtlesim turtlesim_node
-You should see a new window with a blue background, gridlines, and a turtle in the center. This is the turtlesim environment.
-
-Control the turtle using the turtle_teleop_key node:
-Open another terminal window and run the following command:
-Copy code
-rosrun turtlesim turtle_teleop_key
-Now, focus on the terminal window where you launched turtle_teleop_key and use the arrow keys to control the turtle. You'll see the turtle moving around the turtlesim environment.
-
-Explore ROS topics in turtlesim:
-While the turtlesim is running, open another terminal window and run the following command to list available topics:
-Copy code
-rostopic list
-You will see several topics related to the turtlesim, such as /turtle1/cmd_vel, /turtle1/color_sensor, and /turtle1/pose.
-
-Monitor the turtle's position:
-To see the turtle's position in real-time, subscribe to the /turtle1/pose topic using the rostopic echo command:
-bash
-Copy code
-rostopic echo /turtle1/pose
-As you move the turtle around using the arrow keys, you'll see its position, orientation, and linear/angular velocities updated in the terminal window.
-
-Control the turtle programmatically:
-To control the turtle programmatically, we'll create a simple Python script using rospy. Create a new directory named 'scripts' in your workspace (e.g., ~/catkin_ws/src/scripts). In this directory, create a Python file named 'move_turtle.py' and add the following code:
-python
-Copy code
-#!/usr/bin/env python
-
-import rospy
-from geometry_msgs.msg import Twist
-
-def move_turtle():
-    rospy.init_node('move_turtle', anonymous=True)
-    pub = rospy.Publisher('/turtle1/cmd_vel', Twist, queue_size=10)
-    rate = rospy.Rate(1)
-
-    while not rospy.is_shutdown():
-        vel = Twist()
-        vel.linear.x = 2.0
-        vel.angular.z = 1.0
-
-        rospy.loginfo("Moving the turtle: linear_x = %s, angular_z = %s", vel.linear.x, vel.angular.z)
-        pub.publish(vel)
-        rate.sleep()
-
-if __name__ == '__main__':
-    try:
-        move_turtle()
-    except rospy.ROSInterruptException:
-        pass
-Make the script executable:
-
-bash
-Copy code
-chmod +x move_turtle.py
-Run the script with the following command:
-
-Copy code
-rosrun scripts move_turtle.py
-You'll see the turtle moving in a circular pattern in the turtlesim environment.
-
-Conclusion:
-Congratulations! You've learned the basics of turtlesim and used it to explore ROS concepts such as topics, publishers, and subscribers. Turtlesim is a valuable tool for understanding how to work with real robots using ROS. Keep
 
 
 
