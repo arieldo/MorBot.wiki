@@ -33,10 +33,12 @@ You will also copy From the MorBot git repository or create a ``jetbot_controlle
 
 ### dependencies : 
 
-- rospy 
+- rospy:
+ 
     ``rospy`` is a Python library for the Robot Operating System (ROS) that enables Python programmers to easily interface with the ROS system. With rospy, you can create ROS nodes, subscribe and publish to topics, call and provide services, and interact with the ROS parameter server, among other things. It simplifies the process of developing Python-based ROS applications and helps to manage communication between various nodes in a distributed robot system.
 
-- geometry_msgs
+- geometry_msgs:
+
     ``geometry_msgs`` package contains messages for common geometric primitives such as points, vectors, and poses. These messages are used to interact with the ROS geometry library, which provides a variety of geometry-related functionality, including conversions between rotation matrices, quaternions, and Euler angles; a 2D transform library; and a 2D polygon library.
 
 <a name="scenarios"></a>
