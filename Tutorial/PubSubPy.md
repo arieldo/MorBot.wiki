@@ -117,20 +117,18 @@ if __name__ == '__main__':
 
 <b>let's break down talker.py</b>
 
-This line tells the system that this is a Python script, and that ROS should execute it using the Python interpreter.
-
 ```python
 #!/usr/bin/env python
 ```
+This line tells the system that this is a Python script, and that ROS should execute it using the Python interpreter.
 
-This line imports the rospy client library and `String` message type from the `std_msgs` package. 
 
 ```python
 import rospy
 from std_msgs.msg import String
 ```
+This line imports the rospy client library and `String` message type from the `std_msgs` package. 
 
-In the talker() function, the main function for the publisher node, the talker node is initialized with a unique name using `anonymous=True`. A Publisher object named `pub` is created to publish messages of type `String` to the `chatter` topic, with a `buffer` of up to 10 messages. A `Rate` object named rate is used to define a frequency for looping, set to 1 Hz or 1 message per second, allowing for consistent message publishing.
 
 ```python
 def talker():
@@ -138,8 +136,8 @@ def talker():
     pub = rospy.Publisher('chatter', String, queue_size=10)
     rate = rospy.Rate(1) # 1 message per second
 ```
+In the talker() function, the main function for the publisher node, the talker node is initialized with a unique name using `anonymous=True`. A Publisher object named `pub` is created to publish messages of type `String` to the `chatter` topic, with a `buffer` of up to 10 messages. A `Rate` object named rate is used to define a frequency for looping, set to 1 Hz or 1 message per second, allowing for consistent message publishing.
 
-This loop continues until the `rospy` shutdown signal is received, such as when you type `Ctrl+C` in the terminal window, publishing a string message containing the current ROS time to the `chatter` topic, logging the message to the `rosout` log file, and sleeping just long enough to maintain the desired `rate` through the loop.
 
 ```python
 while not rospy.is_shutdown():
@@ -148,8 +146,8 @@ while not rospy.is_shutdown():
     pub.publish(message)
     rate.sleep()
 ```
+This loop continues until the `rospy` shutdown signal is received, such as when you type `Ctrl+C` in the terminal window, publishing a string message containing the current ROS time to the `chatter` topic, logging the message to the `rosout` log file, and sleeping just long enough to maintain the desired `rate` through the loop.
 
-This line tells Python to execute the `talker()` function when the script is executed directly, but not when it is imported as a module.
 
 ```python
 if __name__ == '__main__':
@@ -158,6 +156,7 @@ if __name__ == '__main__':
     except rospy.ROSInterruptException:
         pass
 ```
+This line tells Python to execute the `talker()` function when the script is executed directly, but not when it is imported as a module.
 
 4. Save the file and close the text editor.
 
