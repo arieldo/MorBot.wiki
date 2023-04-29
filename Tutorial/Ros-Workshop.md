@@ -27,7 +27,8 @@ You will also copy From the MorBot git repository or create a ``jetbot_controlle
 - JetBot environment set up [Jetson Nano and Linux Setup](2.%20Jetson-Nano-Linux-Setup)
 - ROS environment set up on your jetson , IF not Check out [HowTo ROS](3.%20ros)
 - Basic knowledge of ROS concepts, such as nodes, topics, and messages ,IF not Check out [ROS 101](Ros-101)
-- Creating new [Packages in ROS](Creating-New-Packages-in-ROS)  
+- Basic knowledge of  Publisher and Subscriber in Python for ROS ,IF not Check out [ROS PubSubPy](PubSubPy)
+- Basic knowledge of Creating new [Packages in ROS](Creating-New-Packages-in-ROS)  
 - Basic knowledge of Python programming language 
 
 ### dependencies : 
