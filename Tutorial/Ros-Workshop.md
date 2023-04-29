@@ -1,7 +1,7 @@
 
 In this workshop, you will learn how to create a new ROS package named ``jetbot_control_node`` in the morbot_ws workspace.
 
-This package implements ros ``cmd_vel geometry_msgs/Twist``  topics and JetBot Motion liberis to drive the robot via Ros. 
+This package implements ros ``cmd_vel`` ``geometry_msgs/Twist``  topics and JetBot Motion liberis to drive the robot via Ros. 
 
 This package can be a good stepping stone to developing Ros and JetBot projects. 
 
