@@ -225,6 +225,6 @@ Now, you have successfully added nodes and launch files to your ROS package. You
 
 ## Go To - MorBot ROS Workshop
 
-* Learn Writing a Simple Publisher and Subscriber in Python for ROS [ROS PubSubPy](PubSubPy)
+* Learn Writing a Simple Publisher and Subscriber in Python for [ROS PubSubPy](PubSubPy)
 
 * Build your first MorBot Demo with [ROS-Workshop](Ros-Workshop)
