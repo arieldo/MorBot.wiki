@@ -1,15 +1,361 @@
-## Title: Writing a Simple Publisher and Subscriber in Python for ROS
+Writing a Simple Publisher and Subscriber communication system in Python for ROS
 
-Introduction:
-In this beginner-level tutorial, you'll learn how to create a simple publisher and subscriber using Python in the Robot Operating System (ROS). The publisher will send messages, and the subscriber will receive and process them.
+## Table of Contents
+1. [Introduction](#introduction)
+2. [Prerequisites](#Prerequisites)
+3. [Create a new package](#Create_a_new_package)
+4. [Create a new publisher](#Create_a_new_publisher)
+5. [Create a new subscriber](#Create_a_new_subscriber)
+6. [Run the publisher and subscriber](#Run_the_publisher_and_subscriber)
+7. [View the publisher and subscriber nodes](#View_pubsub_nodes)
+8. [View the publisher and subscriber topics](#View_pubsub_topics)
 
-Prerequisites:
 
-Basic understanding of Python
-ROS (Melodic or Noetic) installed on your computer
-Familiarity with ROS concepts, such as nodes, topics, and messages
+<a name="introduction"></a>
+### Introduction:
+Robotic system relies on communication between all components . 
+Learn how to create a simple publisher and subscriber using Python in the ROS. 
+The publisher will send messages, and the subscriber will receive and process them.
+
+<a name="Prerequisites"></a>
+### Prerequisites:
+- Familiarity with ROS concepts, such as nodes, topics, and messages , IF not Check out [ROS 101](Ros-101)
+- Basic understanding How To [Creating New Packages in ROS](Creating-New-Packages-in-ROS)
+- Basic understanding of Python
+
+<a name="Create_a_new_package"></a>
+### Step 1: Create a new ROS package
+
+1. Open a terminal window.
+2. Navigate to the `src` directory of your ROS workspace, e.g., `morbot_ws/src`:
+
+```bash
+    cd ~/morbot_ws/src
+```
+
+3. Use the `catkin_create_pkg` command to create a new package. 
+
+```bash
+    catkin_create_pkg simple_pub_sub rospy std_msgs
+```
+
+Create a new directory named `scripts` inside your package directory (`~/morbot_ws/src/simple_pub_sub`):
+
+    ```bash
+    cd ~/morbot_ws/src/simple_pub_sub
+    mkdir scripts 
+    ```
+
+<a name="Create_a_new_publisher"></a>
+### Step 2: Create a new publisher node 
+
+<!-- 3. Copy `talker.py` From the MorBot git repository (`/MorBot/resources/ROS/simple_pub_sub/scripts/talker.py`) To the new `simple_pub_sub` package (`~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts`) 
+
+    ```bash
+    cd ~/resources/ROS/simple_pub_sub/scripts
+    cp -r talker.py ~/morbot_ws/src/simple_pub_sub/scripts
+    ``` -->
+
+1. Create a new source file inside the `scripts` directory. For example, create a Python file named `talker.py`:
+
+    ```bash
+    cd scripts
+    touch talker.py
+    ```
+
+2. Make the script executable:
+
+```bash
+    cd ~/morbot_ws/src/simple_pub_sub/scripts
+    chmod +x talker.py
+```
+
+3. Open the `talker.py` file in a text editor, and paste the following code:
+
+```python
+#!/usr/bin/env python
+
+import rospy
+from std_msgs.msg import String
+
+def talker():
+    rospy.init_node('talker', anonymous=True)
+    pub = rospy.Publisher('chatter', String, queue_size=10)
+    rate = rospy.Rate(1)  # 1 message per second
+
+    while not rospy.is_shutdown():
+        message = "Hello, ROS! %s" % rospy.get_time()
+        rospy.loginfo(message)
+        pub.publish(message)
+        rate.sleep()
+
+if __name__ == '__main__':
+    try:
+        talker()
+    except rospy.ROSInterruptException:
+        pass
+
+```
+
+<b>let's break down talker.py</b>
+
+```python
+#!/usr/bin/env python
+```
+This line tells the system that this is a Python script, and that ROS should execute it using the Python interpreter.
+
+```python
+import rospy
+```
+This line imports the rospy client library, which provides the ROS Python API. 
+
+```python
+from std_msgs.msg import String
+```
+This line imports the `String` message type from the `std_msgs` package. 
+
+```python
+def talker():
+```
+This line defines the `talker()` function, which is the main function for the publisher node. 
+
+```python
+rospy.init_node('talker', anonymous=True)
+```
+This line initializes the `talker` node with the name `talker`. The `anonymous=True` flag tells `rospy` to generate a unique name for the node so that you can have multiple `talker` nodes run easily.
+
+```python
+pub = rospy.Publisher('chatter', String, queue_size=10)
+```
+This line creates a `Publisher` object named `pub`, which publishes messages of type `String` to the `chatter` topic. The `queue_size=10` argument tells `rospy` to buffer up to 10 messages before throwing any away.
+
+```python
+rate = rospy.Rate(1)  # 1 message per second
+```
+This line creates a `Rate` object named `rate`, which allows you to define a frequency at which you would like to loop. In this case, you set the frequency to 1 Hz, or 1 message per second.
+
+```python
+while not rospy.is_shutdown():
+```
+This line creates a loop that will keep going until the `rospy` shutdown signal is received, such as when you type `Ctrl+C` in the terminal window.
+
+```python
+message = "Hello, ROS! %s" % rospy.get_time()
+```
+This line creates a string message that contains the current ROS time.
+
+```python
+rospy.loginfo(message)
+```
+This line logs the message to the `rosout` log file.
+
+```python
+pub.publish(message)
+```
+This line publishes the message to the `chatter` topic.
+
+```python
+rate.sleep()
+```
+This line sleeps just long enough to maintain the desired rate through the loop.
+
+```python
+if __name__ == '__main__':
+    try:
+        talker()
+    except rospy.ROSInterruptException:
+        pass
+```
+This line tells Python to execute the `talker()` function when the script is executed directly, but not when it is imported as a module.
+
+4. Save the file and close the text editor.
+
+<a name="Create_a_new_subscriber"></a>
+### Step 3: Create a new subscriber node
+
+1. Create a new source file inside the `scripts` directory. For example, create a Python file named `listener.py`:
+
+    ```bash
+    cd ~/morbot_ws/src/simple_pub_sub/scripts
+    touch listener.py
+    ```
+
+2. Make the script executable:
+    
+    ```bash
+        cd ~/morbot_ws/src/simple_pub_sub/scripts
+        chmod +x listener.py
+    ```
+3. Open the `listener.py` file in a text editor, and paste the following code:
+    
+```python
+    #!/usr/bin/env python
+
+import rospy
+from std_msgs.msg import String
+
+def callback(msg):
+    rospy.loginfo("I heard: %s", msg.data)
+
+def listener():
+    rospy.init_node('listener', anonymous=True)
+    rospy.Subscriber('chatter', String, callback)
+    rospy.spin()
+
+if __name__ == '__main__':
+    listener()
+
+```
+
+<b>let's break down listener.py</b>
+
+```python
+#!/usr/bin/env python
+```
+This line tells the system that this is a Python script, and that ROS should execute it using the Python interpreter.
+
+```python
+import rospy
+```
+This line imports the rospy client library, which provides the ROS Python API. 
+
+```python
+from std_msgs.msg import String
+```
+This line imports the `String` message type from the `std_msgs` package. 
+
+```python
+def callback(msg):
+    rospy.loginfo("I heard: %s", msg.data)
+```
+This line defines the `callback()` function, which is the callback function for the subscriber node. The callback function is called whenever a message is received by the subscriber.
+
+```python
+rospy.init_node('listener', anonymous=True)
+```
+This line initializes the `listener` node with the name `listener`. The `anonymous=True` flag tells `rospy` to generate a unique name for the node so that you can have multiple `listener` nodes run easily.
+
+```python
+rospy.Subscriber('chatter', String, callback)
+```
+This line creates a `Subscriber` object named `sub`, which subscribes to messages of type `String` on the `chatter` topic. The `callback` function is called whenever a message is received by the subscriber.
+
+```python
+rospy.spin()
+```
+This line keeps your node from exiting until the node has been shutdown. Unlike `rospy.sleep()`, which will block, `spin()` allows `rospy` to continue checking for incoming messages.
+
+```python
+if __name__ == '__main__':
+    listener()
+```
+This line tells Python to execute the `listener()` function when the script is executed directly, but not when it is imported as a module.
+
+4. Save the file and close the text editor.
+
+### Step 4: Build the package
+
+1. Open a terminal window.
+2. Navigate to the root of your ROS workspace, `morbot_ws` ,Build the package and Source it :
+
+```bash
+    cd ~/morbot_ws
+    catkin_make
+    source ~/morbot_ws/devel/setup.bash
+```
+
+<a name="Run_the_publisher_and_subscriber"></a>
+### Step 5: Run the publisher and subscriber nodes
+
+<b>Open three new terminal windows. In each, source your ROS workspace</b>
+
+1. Open a terminal window.
+
+2. Run the master node: 
+
+```bash
+    roscore
+```
+
+3. Open a new terminal window.
+
+4. Source the `setup.bash` file in the `devel` directory of your ROS workspace:
+
+```bash
+    source ~/morbot_ws/devel/setup.bash
+```
+
+5. Run the publisher node:
+
+```bash
+    rosrun simple_pub_sub talker.py
+```
+
+6. Open a new terminal window.
+
+7. Source the `setup.bash` file in the `devel` directory of your ROS workspace:
+
+```bash
+    source ~/morbot_ws/devel/setup.bash
+```
+
+8. Run the subscriber node:
+
+```bash
+    rosrun simple_pub_sub listener.py
+```
+
+<a name="View_pubsub_nodes"></a>
+### Step 6: View the publisher and subscriber nodes
+
+1. Open a new terminal window.
+
+2. View the list of active nodes:
+
+```bash
+    rosnode list
+```
+
+3. View information about the `talker` node:
+
+```bash
+    rosnode info /talker
+```
+
+4. View information about the `listener` node:
+
+```bash
+    rosnode info /listener
+```
+
+<a name="View_pubsub_topics"></a>
+### Step 7: View the publisher and subscriber topics
+
+1. Open a new terminal window.
+
+2. View the list of active topics:
+
+```bash
+    rostopic list
+```
+
+3. View information about the `/chatter` topic:
+
+```bash
+    rostopic info /chatter
+```
+
+4. View the messages being published on the `/chatter` topic:
+
+```bash
+    rostopic echo /chatter
+```
 
 
-## Next 
+* Observe the messages being published by the 'talker' node and received by the 'listener' node in the terminal windows.
+
+<b>Congratulations!<b/> You have successfully created a simple publisher and subscriber using Python in ROS. This tutorial covered the basics, but there is much more to explore in the world of ROS. Keep learning and experimenting with different nodes, topics, and messages to expand your knowledge.
+
+## Next Robot Motion simulator :
 
 *  Build and run a simple Robot Motion simulator [Ros-turtlesim](Ros-turtlesim)
