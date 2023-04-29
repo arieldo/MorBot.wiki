@@ -181,59 +181,61 @@ This line tells Python to execute the `talker()` function when the script is exe
 ```python
 #!/usr/bin/env python
 
-import rospy
-from std_msgs.msg import String
+# Import the rospy and String message type from the std_msgs
+import rospy       
+from std_msgs.msg import String 
 
+# Define the callback function that will be executed when a message is received on the 'chatter' topic
 def callback(msg):
-    rospy.loginfo("I heard: %s", msg.data)
+    rospy.loginfo("I heard: %s", msg.data)  # Log the received message data
 
+# Define the main function for the subscriber node
 def listener():
-    rospy.init_node('listener', anonymous=True)
-    rospy.Subscriber('chatter', String, callback)
-    rospy.spin()
+    rospy.init_node('listener', anonymous=True)  # Initialize a ROS node named 'listener', with the anonymous flag set to True
+    rospy.Subscriber('chatter', String, callback)  # Create a subscriber that listens to the 'chatter' topic and calls the 'callback' function when a message is received
+    rospy.spin()  # Keep the node running and processing callbacks until it is shut down
 
+# Check if the script is being run as the main program and not imported as a module
 if __name__ == '__main__':
-    listener()
+    listener()  # Call the listener() function to start the subscriber node
 
 ```
 
 <b>let's break down listener.py</b>
 
+This code defines a simple ROS subscriber node that listens to the 'chatter' topic for String messages. When a message is received, the callback function is called, which logs the received message data using rospy.loginfo().
+
+
 ```python
 #!/usr/bin/env python
 ```
-This line tells the system that this is a Python script, and that ROS should execute it using the Python interpreter.
+This line tells the system that this is a Python interpreter.
+
 
 ```python
 import rospy
-```
-This line imports the rospy client library, which provides the ROS Python API. 
-
-```python
 from std_msgs.msg import String
 ```
-This line imports the `String` message type from the `std_msgs` package. 
+This line imports the `rospy` client library and `String` message type from the `std_msgs` package. 
+
 
 ```python
 def callback(msg):
     rospy.loginfo("I heard: %s", msg.data)
+    
 ```
 This line defines the `callback()` function, which is the callback function for the subscriber node. The callback function is called whenever a message is received by the subscriber.
 
 ```python
-rospy.init_node('listener', anonymous=True)
+def listener():
+    rospy.init_node('listener', anonymous=True) 
+    rospy.Subscriber('chatter', String, callback)  
+    rospy.spin()  
 ```
-This line initializes the `listener` node with the name `listener`. The `anonymous=True` flag tells `rospy` to generate a unique name for the node so that you can have multiple `listener` nodes run easily.
 
-```python
-rospy.Subscriber('chatter', String, callback)
-```
-This line creates a `Subscriber` object named `sub`, which subscribes to messages of type `String` on the `chatter` topic. The `callback` function is called whenever a message is received by the subscriber.
+In the listener node, initialize a ROS node named `listener` with the anonymous flag set to True. Then, create a subscriber that listens to the `chatter` topic and calls the `callback` function upon receiving a message. 
+The node continues running and processing callbacks until it is eventually shut down.
 
-```python
-rospy.spin()
-```
-This line keeps your node from exiting until the node has been shutdown. Unlike `rospy.sleep()`, which will block, `spin()` allows `rospy` to continue checking for incoming messages.
 
 ```python
 if __name__ == '__main__':
