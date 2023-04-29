@@ -189,7 +189,7 @@ This line tells Python to execute the `talker()` function when the script is exe
 3. Open the `listener.py` file in a text editor, and paste the following code:
     
 ```python
-    #!/usr/bin/env python
+#!/usr/bin/env python
 
 import rospy
 from std_msgs.msg import String
