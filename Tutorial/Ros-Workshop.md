@@ -1,13 +1,33 @@
 
-In this workshop, you will learn how to create a new ROS package named ``jetbot_control_node`` in the morbot_ws workspace. 
+In this workshop, you will learn how to create a new ROS package named ``jetbot_control_node`` in the morbot_ws workspace .
 
-This package implement ros ``cmd_vel geometry_msgs/Twist``  topics and JetBot Motion liberis . 
+This package implement ros ``cmd_vel geometry_msgs/Twist``  topics and JetBot Motion liberis to drive the robot via Ros . 
 
 This package can be a good stepping stone to developing Ros and JetBot projects . 
 
 You will also copy From the MorBot git repository or create a ``jetbot_controller.py`` script in the package's scripts folder and install the necessary ``rospy`` and ``geometry_msgs`` dependencies.
 
+
+## Table of Contents
+
+1. [Prerequisites](#Prerequisites)
+2. [scenarios](#scenarios)
+3. [workshop scenario](#workshop_scenario)
+4. [jetbot control package](#jetbot_control_package)
+5. [understand the jetbot_controller.py](#understand_jetbot_controller)
+6. [Running the jetbot_controller node](#Running_the_node_jetbot_controller)
+7. [Adding Launch File to jetbot_control_node](#Adding_Launch_File_to_jetbot_control_node)
+8. [building the workshop scenario](#building_the_workshop_scenario)
+
 ## Create a New ROS Package for JetBot Control Node
+
+<a name="Prerequisites"></a>
+### Prerequisites
+
+- JetBot environment set up [Jetson Nano and Linux Setup](2.%20Jetson-Nano-Linux-Setup)
+- ROS environment set up on your jetson and Basic knowledge of [ROS](3.%20ros)
+- Creating new [Packages in ROS](Creating-New-Packages-in-ROS)  
+- Basic knowledge of Python programming language 
 
 ### dependencies : 
 
@@ -17,13 +37,7 @@ You will also copy From the MorBot git repository or create a ``jetbot_controlle
 - geometry_msgs
     * ``geometry_msgs`` package contains messages for common geometric primitives such as points, vectors, and poses. These messages are used to interact with the ROS geometry library, which provides a variety of geometry-related functionality, including conversions between rotation matrices, quaternions, and Euler angles; a 2D transform library; and a 2D polygon library.
 
-### Prerequisites
-
-- JetBot environment set up [Jetson Nano and Linux Setup](2.%20Jetson-Nano-Linux-Setup)
-- ROS environment set up on your jetson and Basic knowledge of [ROS](3.%20ros)
-- Creating new [Packages in ROS](Creating-New-Packages-in-ROS)  
-- Basic knowledge of Python programming language 
-
+<a name="scenarios"></a>
 ### scenarios
 
 One ros workspace can have many projects that utilize the same package but with different purposes 
@@ -34,6 +48,7 @@ To better organize different projects we will Create the ``scenarios`` folder i
 cd ~/morbot_ws/src
 mkdir scenarios
 ``` 
+<a name="workshop_scenario"></a>
 ### workshop scenario
 
 The workshop scenario is a hands-on learning experience, The main goal of a workshop scenario is to provide practical experience and deepen the understanding of ROS concepts, ultimately enabling participants to apply the knowledge in real-world robotics applications.
@@ -45,6 +60,7 @@ cd ~/morbot_ws/src/scenarios
 catkin_create_pkg workshop rospy geometry_msgs
 ```
 
+<a name="jetbot_control_package "></a>
 ### jetbot control package 
 
 The jetbot_control_node package is a ROS package that implements the jetbot_control_node node. This node is responsible for controlling the JetBot robot. It subscribes to the `/cmd_vel` topic and publishes the appropriate motor speeds to the JetBot robot.
@@ -87,7 +103,7 @@ Make the script executable:
     cd ~/morbot_ws/src/jetbot_control_node/scripts
     chmod +x jetbot_controller.py
 ```
-
+<a name="understand_jetbot_controller"></a>
 4. understand the ``jetbot_controller.py`` 
 
 This Python script for controlling a JetBot robot using the ROS framework. 
@@ -231,6 +247,8 @@ d. Create a `main()` function that creates a `JetBotController` object:
     catkin_make
     source devel/setup.bash
 ```
+
+<a name="Running_the_node_jetbot_controller"></a>
 7. Try Running the node:
 
     1. Launch a new terminal
@@ -270,6 +288,7 @@ Your `jetbot_control_node` package is now set up with the `jetbot_controller.py`
 
 In the future, you can extend this package by adding more scripts or nodes to control various aspects of the JetBot robot. Remember to modify the `package.xml` file in the `jetbot_control_node` folder if you need to add more dependencies.
 
+<a name="Adding_Launch_File_to_jetbot_control_node"></a>
 ### Adding Launch File to `jetbot_control_node` 
 
 ROS launch files are XML files used to configure and start multiple nodes, parameters, and other settings required for a specific robot application. They provide a convenient way to start a complex system with a single command. Launch files typically have a ".launch" extension and use the roslaunch command-line tool to execute them. They simplify the process of starting and managing multiple nodes, allowing for greater flexibility and organization in robot software development.
@@ -339,7 +358,7 @@ To add a new launch file to your package, follow these steps:
 
 Now, you have successfully added nodes and launch files to your ROS package. You can continue to develop your package by adding more nodes, launch files, or other resources as needed. Remember to build your package and source the setup.bash file after making changes.
 
-
+<a name="building_the_workshop_scenario"></a>
 ## building the workshop scenario 
 
 ### TODO add docs 
