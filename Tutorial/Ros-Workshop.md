@@ -11,13 +11,13 @@ You will also copy From the MorBot git repository or create a ``jetbot_controlle
 ## Table of Contents
 
 1. [Prerequisites](#Prerequisites)
-2. [scenarios](#scenarios)
-3. [workshop scenario](#workshop_scenario)
-4. [jetbot control package](#jetbot_control_package)
-5. [understand the jetbot_controller.py](#understand_jetbot_controller)
+2. [Scenarios](#scenarios)
+3. [Workshop scenario](#workshop_scenario)
+4. [JetBot control package](#jetbot_control_package)
+5. [Understand the jetbot_controller.py](#understand_jetbot_controller)
 6. [Running the jetbot_controller node](#Running_the_node_jetbot_controller)
 7. [Adding Launch File to jetbot_control_node](#Adding_Launch_File_to_jetbot_control_node)
-8. [building the workshop scenario](#building_the_workshop_scenario)
+8. [Building the workshop scenario](#building_the_workshop_scenario)
 
 ## Create a New ROS Package for JetBot Control Node
 
@@ -104,7 +104,7 @@ Make the script executable:
     chmod +x jetbot_controller.py
 ```
 <a name="understand_jetbot_controller"></a>
-4. understand the ``jetbot_controller.py`` 
+4. <b>understand the ``jetbot_controller.py``</b> 
 
 This Python script for controlling a JetBot robot using the ROS framework. 
 The script subscribes to the ``/cmd_vel`` topic, which provides linear and angular velocity commands, and then sets the robot's motor speeds accordingly.
