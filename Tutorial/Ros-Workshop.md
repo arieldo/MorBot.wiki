@@ -60,7 +60,7 @@ cd ~/morbot_ws/src/scenarios
 catkin_create_pkg workshop rospy geometry_msgs
 ```
 
-<a name="jetbot_control_package "></a>
+<a name="jetbot_control_package"></a>
 ### jetbot control package 
 
 The jetbot_control_node package is a ROS package that implements the jetbot_control_node node. This node is responsible for controlling the JetBot robot. It subscribes to the `/cmd_vel` topic and publishes the appropriate motor speeds to the JetBot robot.
