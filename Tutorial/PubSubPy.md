@@ -354,7 +354,7 @@ This line tells Python to execute the `listener()` function when the script is e
 
 * Observe the messages being published by the 'talker' node and received by the 'listener' node in the terminal windows.
 
-<b>Congratulations!<b/> You have successfully created a simple publisher and subscriber using Python in ROS. This tutorial covered the basics, but there is much more to explore in the world of ROS. Keep learning and experimenting with different nodes, topics, and messages to expand your knowledge.
+<b>Congratulations!</b> You have successfully created a simple publisher and subscriber using Python in ROS. This tutorial covered the basics, but there is much more to explore in the world of ROS. Keep learning and experimenting with different nodes, topics, and messages to expand your knowledge.
 
 ## Next Robot Motion simulator :
 
