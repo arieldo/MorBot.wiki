@@ -40,7 +40,7 @@ rosrun turtlesim turtlesim_node
 
 You should see a new window with a blue background, gridlines, and a turtle in the center. This is the turtlesim environment.
 
-<a href="images/turtlesim.png"><img src="images/turtlesim.png" witdh="150" height="150"></a> 
+<a href="images/turtlesim.png"><img src="images/turtlesim.png" witdh="350" height="350"></a> 
 
 <a name="Control_turtlesim"></a>
 ### Step 2: Control the turtle using the turtle_teleop_key node
