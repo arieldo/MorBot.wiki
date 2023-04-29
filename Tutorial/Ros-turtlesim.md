@@ -11,18 +11,18 @@ Getting Started with turtlesim in ROS
 
 <a name="introduction"></a>
 ### Introduction:
-Like any big engineering project, it is a good practice to test the system on a simulator before sending the real robot to the moon.
+Like any big engineering project, testing the system on a simulator before sending the real robot to the moon is a good practice.
 
-In this tutorial, you'll learn how to use turtlesim, a simple simulator . 
+In this tutorial, you'll learn how to use turtlesim, a simple Motion simulator. 
 Turtlesim provides an easy way to learn ROS basics, such as publishing, subscribing, and services, by controlling a turtle in a 2D simulation environment.
 
 To get the turtlesim package, you don't need to install it separately since it's included as part of the standard ROS installation. If you have ROS Melodic or Noetic installed on your system, you already have the turtlesim package.
 
 <a name="Prerequisites"></a>
 ### Prerequisites:
-- Familiarity with ROS concepts, such as nodes, topics, and messages , IF not Check out [ROS 101](Ros-101)
+- Familiarity with ROS concepts, such as nodes, topics, and messages, IF not Check out [ROS 101](Ros-101)
 - Basic understanding How To [Creating New Packages in ROS](Creating-New-Packages-in-ROS)
-- Learn Writing a Simple Publisher and Subscriber in Python for ROS [ROS PubSubPy](PubSubPy)
+- Learn to write a Simple Publisher and Subscriber in Python for ROS [ROS PubSubPy](PubSubPy)
 - Basic understanding of Python
 
 <a name="start_turtlesim"></a>
