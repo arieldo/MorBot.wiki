@@ -71,7 +71,7 @@ The jetbot_control_node package is a ROS package that implements the jetbot_cont
 
 `/cmd_vel` is a commonly used ROS topic name for sending velocity commands to a mobile robot. The topic is generally used with messages of the `geometry_msgs/Twist` type, which represents velocities in free space.
 
-The `jetbot_control_node` package can be used in a lot of applications and there it will sit in the src folder inside your workspace ?directory (`~/morbot_ws/src`)
+The `jetbot_control_node` package can be used in a lot of applications and there it will sit in the `src` folder inside your workspace directory (`~/morbot_ws/src`)
 (<b>And Not in a specific scenario</b>)
 
 1. Create a new package named `jetbot_control_node` inside your workspace directory (`~/morbot_ws/src`):
