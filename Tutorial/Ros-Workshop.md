@@ -212,7 +212,7 @@ d. Create a `main()` function that creates a `JetBotController` object:
 
 - The ``except rospy.ROSInterruptException``: block catches any ``ROSInterruptException`` that might be raised during the execution of the code inside the ``try`` block. This specific ``exception`` is raised by ROS when there is an interruption to the normal execution of the node, such as a keyboard interrupt or a shutdown request from the ROS system. By using the except block, the program can handle this exception gracefully, allowing the script to exit without causing a crash or unexpected behavior.
 
-In this case, the handling of the exception is minimal, as it simply uses the ``pass`` statement to do nothing and exit the block. This means that if a ``ROSInterruptException`` is caught, the program will exit the ``try`` and ``except`` blocks and terminate gracefully without any additional actions.
+    In this case, the handling of the exception is minimal, as it simply uses the ``pass`` statement to do nothing and exit the block. This means that if a ``ROSInterruptException`` is caught, the program will exit the ``try`` and ``except`` blocks and terminate gracefully without any additional actions.
 
 
 
