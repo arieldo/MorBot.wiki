@@ -63,14 +63,14 @@ catkin_create_pkg workshop rospy geometry_msgs
 ```
 
 <a name="jetbot_control_package"></a>
-### jetbot control package 
+### Jetbot control package 
 
 The jetbot_control_node package is a ROS package that implements the jetbot_control_node node. This node is responsible for controlling the JetBot robot. It subscribes to the `/cmd_vel` topic and publishes the appropriate motor speeds to the JetBot robot.
 
-`/cmd_vel` is a commonly used ROS topic name for sending velocity commands to a mobile robot. The topic is generally used with messages of the `geometry_msgs/Twist` type, which represent velocities in free space.
+`/cmd_vel` is a commonly used ROS topic name for sending velocity commands to a mobile robot. The topic is generally used with messages of the `geometry_msgs/Twist` type, which represents velocities in free space.
 
-The jetbot_control_node package can be used in a lot of applications and there for it will sit in src folder inside your workspace directory (`~/morbot_ws/src`)
-(And Not in a specific scenario)
+>The `jetbot_control_node` package can be used in a lot of applications and there it will sit in the src folder inside your workspace ?>directory (`~/morbot_ws/src`)
+>(<b>And Not in a specific scenario</b>)
 
 1. Create a new package named `jetbot_control_node` inside your workspace directory (`~/morbot_ws/src`):
 
