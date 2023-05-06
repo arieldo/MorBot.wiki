@@ -1,3 +1,4 @@
+Ros Workshop can be done <b>ONLY</b> on the ``jetbot``
 
 In this workshop, you will learn how to create a new ROS package named ``jetbot_control_node`` in the morbot_ws workspace.
 
