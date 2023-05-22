@@ -70,4 +70,7 @@ Decide how much RAM to allocate to your VM. The minimum requirement for Ubuntu 1
 
 After rebooting, you should now be able to use your Ubuntu 18.04 VM! From here, you can install software, customize your environment, and use it like you would use a regular Ubuntu machine.
 
+### Linux
+If you not familiar with Linux ubuntu please check [linux Tutorial wiki](Linux-Tutorial-for-Beginners).
+
 ### Go back to [ROS Installation wiki](3.%20ros#Installation)
