@@ -366,8 +366,6 @@ Now, you have successfully added nodes and launch files to your ROS package. You
 <a name="building_the_workshop_scenario"></a>
 ## building the workshop scenario 
 
-### TODO add docs 
-
 ```bash
 cd ~/morbot_ws/src/scenarios/workshop
 ```
