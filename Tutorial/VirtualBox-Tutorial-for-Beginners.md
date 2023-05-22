@@ -20,8 +20,7 @@ VirtualBox is a powerful, open-source software for creating and managing virtual
 <a name="Download"></a>
 ## 2. Download Required Software
 
-1. Download and install VirtualBox from the official website: https://www.virtualbox.org/wiki/Downloads
-    *  Download VirtualBox latest version by choosing your platform packages (windows , Mac)
+1. Download and install VirtualBox latest version by choosing your platform packages (windows , Mac) from the official website: https://www.virtualbox.org/wiki/Downloads
 
 2. Download the Ubuntu 18.04 ISO file from Ubuntu's official site: https://releases.ubuntu.com/18.04/
 
