@@ -9,8 +9,8 @@ This is a short VirtualBox tutorial for beginners, which will help you learn som
 3. [Create a New Virtual Machine](#Create)
 4. [Allocate RAM](#RAM)
 5. [Create a Virtual Hard Disk](#HDD)
-6. [Configure Settings](#Settings)
-7. [Install Ubuntu 18.04](#Install)
+6. [Install Ubuntu 18.04](#Install)
+7. [Configure Display Settings](#Display_Settings)
 
 <a name="introduction"></a>
 ## 1. Introduction to VirtualBox
@@ -29,32 +29,23 @@ VirtualBox is a powerful, open-source software for creating and managing virtual
 
 1. Open VirtualBox and click on the 'New' button to create a new virtual machine.
 2. Name your VM (e.g., "Ubuntu 18.04"), select "Linux" as the type, and choose "Ubuntu (64-bit)" as the version, then click "Next".
-
+3. Choose 'ISO image' to be the "Ubuntu 18.04" ISO file we Download earlier and click "Next".
+4. Make sure the "skip unattended guest installation" checkbox is checked . 
 
 <a name="RAM"></a>
 ## 4. Allocate RAM
 
-Decide how much RAM to allocate to your VM. The minimum requirement for Ubuntu 18.04 is 2 GB, but more is recommended. Click "Next" once done.
+Decide how much RAM and Processors to allocate to your VM. 
+The minimum requirement for Ubuntu 18.04 is 2 GB and at least 2 processors. but more is recommended. Click "Next" once done.
 
 <a name="HDD"></a>
 ## 5. Create a Virtual Hard Disk
 
-1. Choose "Create a virtual hard disk now" and click "Create".
-2. Choose "VDI (VirtualBox Disk Image)" and click "Next".
-3. Choose "Dynamically allocated" and click "Next".
-4. Set the size of the hard disk. The minimum requirement for Ubuntu 18.04 is 25 GB. Click "Create" once done.
-
-<a name="Settings"></a>
-## 6. Configure Settings
-
-1. Select your VM and click on the "Settings" button.
-2. Under the "System" > "Processor" tab, allocate CPU cores to your VM.
-3. Under the "Display" > "Screen" tab, allocate video memory to at least 128 MB.
-4. Under the "Storage" tab, click on "Empty" under the "Controller: IDE", then click on the CD icon and "Choose a disk file...".
-5. Locate and select the Ubuntu 18.04 ISO file you downloaded earlier and click "Open".
+1. Choose "Create a virtual hard disk now" 
+2. Set the size of the hard disk. The minimum requirement for Ubuntu 18.04 is 25 GB. Click "Create" once done.
 
 <a name="Install"></a>
-## 7. Install Ubuntu 18.04
+## 6. Install Ubuntu 18.04
 
 1. Start your VM by clicking on the "Start" button.
 2. Select "Install Ubuntu" and press "Enter".
@@ -67,6 +58,12 @@ Decide how much RAM to allocate to your VM. The minimum requirement for Ubuntu 1
 9. Create a new user and password, then click "Continue".
 10. Wait for the installation to finish, then click "Restart Now" to reboot your VM.
 11. Log in to your new Ubuntu 18.04 VM.
+
+<a name="Display_Settings"></a>
+## 7. Configure Display Settings
+
+1. Select your VM and click on the "Settings" button.
+2. Under the "Display" > "Screen" tab, allocate video memory to at least 128 MB.
 
 After rebooting, you should now be able to use your Ubuntu 18.04 VM! From here, you can install software, customize your environment, and use it like you would use a regular Ubuntu machine.
 
