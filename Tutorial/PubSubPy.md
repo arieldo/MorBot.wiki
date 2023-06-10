@@ -41,10 +41,10 @@ The publisher will send messages, and the subscriber will receive and process th
 
 Create a new directory named `scripts` inside your package directory (`~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub`):
 
-    ```bash
+```bash
     cd ~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub
     mkdir scripts 
-    ```
+```
 
 <a name="Create_a_new_publisher"></a>
 ### Step 2: Create a new publisher node 
