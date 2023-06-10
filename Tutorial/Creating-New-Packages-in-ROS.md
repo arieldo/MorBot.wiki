@@ -19,7 +19,7 @@ In ROS, a package is the primary unit for organizing software. It contains sourc
 To create a new ROS package, follow these steps:
 
 1. Open a terminal window.
-2. Navigate to the `src` directory of your ROS workspace, e.g., `morbot_ws/src`:
+2. Navigate to the `src` directory of your ROS workspace, e.g., `~/MorBot/morbot_ros/morbot_ws/src`:
 
 ```bash
     cd ~/MorBot/morbot_ros/morbot_ws/src
@@ -102,7 +102,20 @@ For example, the package named `morbot_control` that we created earlier :
     touch my_node.py
 ```
 
+3. Open the source file and write the code for your node,
+
+```python
+#!/usr/bin/env python
+import rospy
+print("My Cool ROS python Node!!")
+```
+
+<b>If you ONLY use python nodes pass the `Cpp nodes` to `Both Python and CPP` </b>
+
 ### Cpp nodes 
+
+<b>C++</b> nodes are written in C++ and are compiled into a shared library (.so) file.
+To add a new <b>C++</b> node to your package, follow these steps:
 
 1. Add a new directory named `src` inside your package directory (`~/morbot_ws/src/your_package_name`):
 
@@ -124,7 +137,6 @@ For example, the package named `morbot_control` that we created earlier :
     cd src
     touch my_node.cpp
 ```
-### Both Python and CPP
 
 3. Open the source file and write the code for your node, following the ROS programming guidelines and using the appropriate ROS libraries.
 
@@ -134,7 +146,7 @@ For example, the package named `morbot_control` that we created earlier :
     add_executable(my_node nodes/my_node.cpp)
 target_link_libraries(my_node ${catkin_LIBRARIES})
 ```
-
+### Both Python and CPP
 
 5. Build your package again using the catkin_make command:
 
@@ -180,7 +192,7 @@ For example, the package named `morbot_control` that we created earlier :
 
 ```bash
     <launch>
-    <node name="my_node" pkg="your_package_name" type="my_node"  output="screen" />
+    <node name="my_node" pkg="your_package_name" type="my_node.py"  output="screen" />
     </launch>
 ```
 
@@ -190,7 +202,7 @@ For example, the package named `morbot_control` that we created earlier :
 
 ```bash
     <launch>
-    <node name="my_node" pkg="morbot_control" type="my_node"  output="screen" />
+    <node name="my_node" pkg="morbot_control" type="my_node.py"  output="screen" />
     </launch>
 ```
 
