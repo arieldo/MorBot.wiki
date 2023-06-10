@@ -51,7 +51,7 @@ To build your newly created ROS package, follow these steps:
 1. Navigate to the root of your ROS workspace:
 
 ```bash
-    cd ~/morbot_ws/src
+    cd ~/morbot_ws
 ```
 
 2. Run the `catkin_make` command:
