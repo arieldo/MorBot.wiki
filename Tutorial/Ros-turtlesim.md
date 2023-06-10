@@ -140,7 +140,7 @@ This script creates a node named `move_turtle` that publishes a `Twist` message 
 
 5. run the script, make sure that the turtlesim is running, and then run the following command:
 ```bash
-rosrun turtlesim move_turtle.py
+rosrun simple_pub_sub move_turtle.py
 ```
 
 You should see the turtle moving forward and rotating in the turtlesim environment.

@@ -271,27 +271,15 @@ This line tells Python to execute the `listener()` function when the script is e
 
 3. Open a new terminal window.
 
-4. Source the `setup.bash` file in the `devel` directory of your ROS workspace:
-
-```bash
-    source ~/MorBot/morbot_ros/morbot_ws/devel/setup.bash
-```
-
-5. Run the publisher node:
+4. Run the publisher node:
 
 ```bash
     rosrun simple_pub_sub talker.py
 ```
 
-6. Open a new terminal window.
+5. Open a new terminal window.
 
-7. Source the `setup.bash` file in the `devel` directory of your ROS workspace:
-
-```bash
-    source ~/MorBot/morbot_ros/morbot_ws/devel/setup.bash
-```
-
-8. Run the subscriber node:
+6. Run the subscriber node:
 
 ```bash
     rosrun simple_pub_sub listener.py
