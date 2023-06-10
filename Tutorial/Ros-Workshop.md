@@ -47,10 +47,10 @@ You will also copy From the MorBot git repository or create a ``jetbot_controlle
 
 One ros workspace can have many projects that utilize the same package but with different purposes 
 
-To better organize different projects we will Create the ``scenarios`` folder inside your workspace directory (`~/morbot_ws/src`): 
+To better organize different projects we will Create the ``scenarios`` folder inside your workspace directory (`~/MorBot/morbot_ros/morbot_ws/src`): 
 
 ```bash
-cd ~/morbot_ws/src
+cd ~/MorBot/morbot_ros/morbot_ws/src
 mkdir scenarios
 ``` 
 <a name="workshop_scenario"></a>
@@ -61,7 +61,7 @@ The workshop scenario is a hands-on learning experience, The main goal of a work
 In this workshop, we will create a new package named `workshop` inside the `scenarios` folder.
 
 ```bash
-cd ~/morbot_ws/src/scenarios
+cd ~/MorBot/morbot_ros/morbot_ws/src/scenarios
 catkin_create_pkg workshop rospy geometry_msgs
 ```
 
@@ -72,28 +72,28 @@ The jetbot_control_node package is a ROS package that implements the jetbot_cont
 
 `/cmd_vel` is a commonly used ROS topic name for sending velocity commands to a mobile robot. The topic is generally used with messages of the `geometry_msgs/Twist` type, which represents velocities in free space.
 
-The `jetbot_control_node` package can be used in a lot of applications and there it will sit in the `src` folder inside your workspace directory (`~/morbot_ws/src`)
+The `jetbot_control_node` package can be used in a lot of applications and there it will sit in the `src` folder inside your workspace directory (`~/MorBot/morbot_ros/morbot_ws/src`)
 (<b>And Not in a specific scenario</b>)
 
-1. Create a new package named `jetbot_control_node` inside your workspace directory (`~/morbot_ws/src`):
+1. Create a new package named `jetbot_control_node` inside your workspace directory (`~/MorBot/morbot_ros/morbot_ws/src`):
 
 ```bash
-    cd ~/morbot_ws/src
+    cd ~/MorBot/morbot_ros/morbot_ws/src
     catkin_create_pkg jetbot_control_node rospy geometry_msgs
 ```
 
-2. Create a new directory named `scripts` inside your package directory (`~/morbot_ws/src/jetbot_control_node`):
+2. Create a new directory named `scripts` inside your package directory (`~/MorBot/morbot_ros/morbot_ws/src/jetbot_control_node`):
 
-    ```bash
-    cd ~/morbot_ws/src/jetbot_control_node
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/jetbot_control_node
     mkdir scripts 
-    ```
+```
 
 3. Copy `jetbot_controller.py` From the MorBot git repository (`/MorBot/resources/ROS/jetbot_control_node/scripts/jetbot_controller.py`) To the new `jetbot_control_node` package (`~/MorBot/morbot_ros/morbot_ws/src/jetbot_control_node/scripts`) 
 
     ```bash
     cd ~/resources/ROS/jetbot_control_node/scripts
-    cp -r jetbot_controller.py ~/morbot_ws/src/jetbot_control_node/scripts
+    cp -r jetbot_controller.py ~/MorBot/morbot_ros/morbot_ws/src/jetbot_control_node/scripts
     ```
 * OR Create a new source file inside the `scripts` directory. For example, create a Python file named `jetbot_controller.py`:
 
@@ -105,7 +105,7 @@ The `jetbot_control_node` package can be used in a lot of applications and ther
 Make the script executable:
 
 ```bash
-    cd ~/morbot_ws/src/jetbot_control_node/scripts
+    cd ~/MorBot/morbot_ros/morbot_ws/src/jetbot_control_node/scripts
     chmod +x jetbot_controller.py
 ```
 <a name="understand_jetbot_controller"></a>
@@ -248,7 +248,7 @@ d. Create a `main()` function that creates a `JetBotController` object:
 6. Build the package:
 
 ```bash
-    cd ~/morbot_ws
+    cd ~/MorBot/morbot_ros/morbot_ws
     catkin_make
     source devel/setup.bash
 ```
@@ -259,7 +259,7 @@ d. Create a `main()` function that creates a `JetBotController` object:
     1. Launch a new terminal
 
     ```bash
-    cd ~/morbot_ws/src/jetbot_control_node/scripts
+    cd ~/MorBot/morbot_ros/morbot_ws/src/jetbot_control_node/scripts
     roscore
     ```
 
@@ -300,10 +300,10 @@ ROS launch files are XML files used to configure and start multiple nodes, param
 
 To add a new launch file to your package, follow these steps:
 
-1. Add a new directory named `launch` inside your package directory (`~/morbot_ws/src/jetbot_control_node`):
+1. Add a new directory named `launch` inside your package directory (`~/MorBot/morbot_ros/morbot_ws/src/jetbot_control_node`):
 
 ```bash
-    cd ~/morbot_ws/src/jetbot_control_node
+    cd ~/MorBot/morbot_ros/morbot_ws/src/jetbot_control_node
     mkdir launch 
 ```
 
@@ -328,7 +328,7 @@ To add a new launch file to your package, follow these steps:
 5. Build your package again using the catkin_make command:
 
 ```bash
-    cd ~/morbot_ws
+    cd ~/MorBot/morbot_ros/morbot_ws
     catkin_make
 ```
 
@@ -367,17 +367,17 @@ Now, you have successfully added nodes and launch files to your ROS package. You
 ## building the workshop scenario 
 
 ```bash
-cd ~/morbot_ws/src/scenarios/workshop
+cd ~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop
 ```
 
 #### Adding Launch File to `workshop` 
 
 To add a new launch file to your package, follow these steps:
 
-1. Add a new directory named `launch` inside your package directory (`~/morbot_ws/src/scenarios/workshop`):
+1. Add a new directory named `launch` inside your package directory (`~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop`):
 
 ```bash
-    cd ~/morbot_ws/src/scenarios/workshop
+    cd ~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop
     mkdir launch 
 ```
 
@@ -402,7 +402,7 @@ To add a new launch file to your package, follow these steps:
 5. Build your package again using the catkin_make command:
 
 ```bash
-    cd ~/morbot_ws
+    cd ~/MorBot/morbot_ros/morbot_ws
     catkin_make
 ```
 

@@ -75,11 +75,11 @@ As you move the turtle around using the arrow keys, you'll see its position, ori
 <a name="Create_a_turtle_publisher"></a>
 ### Step 5: Control the turtle programmatically
 
-1. Navigate to the `scripts` directory of your `simple_pub_sub package`, `~/morbot_ws/src/simple_pub_sub/scripts`
+1. Navigate to the `scripts` directory of your `simple_pub_sub package`, `~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts`
 Create a new source file named `move_turtle.py` inside the `scripts` directory.
 
     ```bash
-    cd ~/morbot_ws/src/simple_pub_sub/scripts
+    cd ~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts
     touch move_turtle.py
     chmod +x move_turtle.py
     ```

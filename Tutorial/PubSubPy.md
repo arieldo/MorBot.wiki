@@ -27,10 +27,10 @@ The publisher will send messages, and the subscriber will receive and process th
 ### Step 1: Create a new ROS package
 
 1. Open a terminal window.
-2. Navigate to the `src` directory of your ROS workspace, e.g., `morbot_ws/src`:
+2. Navigate to the `src` directory of your ROS workspace, e.g., `~/MorBot/morbot_ros/morbot_ws/src`:
 
 ```bash
-    cd ~/morbot_ws/src
+    cd ~/MorBot/morbot_ros/morbot_ws/src
 ```
 
 3. Use the `catkin_create_pkg` command to create a new package. 
@@ -39,10 +39,10 @@ The publisher will send messages, and the subscriber will receive and process th
     catkin_create_pkg simple_pub_sub rospy std_msgs
 ```
 
-Create a new directory named `scripts` inside your package directory (`~/morbot_ws/src/simple_pub_sub`):
+Create a new directory named `scripts` inside your package directory (`~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub`):
 
     ```bash
-    cd ~/morbot_ws/src/simple_pub_sub
+    cd ~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub
     mkdir scripts 
     ```
 
@@ -53,20 +53,20 @@ Create a new directory named `scripts` inside your package directory (`~/morbot_
 
     ```bash
     cd ~/resources/ROS/simple_pub_sub/scripts
-    cp -r talker.py ~/morbot_ws/src/simple_pub_sub/scripts
+    cp -r talker.py ~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts
     ``` -->
 
 1. Create a new source file inside the `scripts` directory. For example, create a Python file named `talker.py`:
 
-    ```bash
+```bash
     cd scripts
     touch talker.py
-    ```
+```
 
 2. Make the script executable:
 
 ```bash
-    cd ~/morbot_ws/src/simple_pub_sub/scripts
+    cd ~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts
     chmod +x talker.py
 ```
 
@@ -166,14 +166,14 @@ This line tells Python to execute the `talker()` function when the script is exe
 1. Create a new source file inside the `scripts` directory. For example, create a Python file named `listener.py`:
 
     ```bash
-    cd ~/morbot_ws/src/simple_pub_sub/scripts
+    cd ~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts
     touch listener.py
     ```
 
 2. Make the script executable:
     
     ```bash
-        cd ~/morbot_ws/src/simple_pub_sub/scripts
+        cd ~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts
         chmod +x listener.py
     ```
 3. Open the `listener.py` file in a text editor, and paste the following code:
@@ -251,9 +251,9 @@ This line tells Python to execute the `listener()` function when the script is e
 2. Navigate to the root of your ROS workspace, `morbot_ws` ,Build the package and Source it :
 
 ```bash
-    cd ~/morbot_ws
+    cd ~/MorBot/morbot_ros/morbot_ws
     catkin_make
-    source ~/morbot_ws/devel/setup.bash
+    source ~/MorBot/morbot_ros/morbot_ws/devel/setup.bash
 ```
 
 <a name="Run_the_publisher_and_subscriber"></a>
@@ -274,7 +274,7 @@ This line tells Python to execute the `listener()` function when the script is e
 4. Source the `setup.bash` file in the `devel` directory of your ROS workspace:
 
 ```bash
-    source ~/morbot_ws/devel/setup.bash
+    source ~/MorBot/morbot_ros/morbot_ws/devel/setup.bash
 ```
 
 5. Run the publisher node:
@@ -288,7 +288,7 @@ This line tells Python to execute the `listener()` function when the script is e
 7. Source the `setup.bash` file in the `devel` directory of your ROS workspace:
 
 ```bash
-    source ~/morbot_ws/devel/setup.bash
+    source ~/MorBot/morbot_ros/morbot_ws/devel/setup.bash
 ```
 
 8. Run the subscriber node:

@@ -22,7 +22,7 @@ To create a new ROS package, follow these steps:
 2. Navigate to the `src` directory of your ROS workspace, e.g., `morbot_ws/src`:
 
 ```bash
-    cd ~/morbot_ws/src
+    cd ~/MorBot/morbot_ros/morbot_ws/src
 ```
 
 3. Use the `catkin_create_pkg` command to create a new package. Replace `your_package_name` with the desired name for your package, and `dependency_1`, `dependency_2`, ... with the required dependencies:
@@ -51,7 +51,7 @@ To build your newly created ROS package, follow these steps:
 1. Navigate to the root of your ROS workspace:
 
 ```bash
-    cd ~/morbot_ws
+    cd ~/MorBot/morbot_ros/morbot_ws
 ```
 
 2. Run the `catkin_make` command:
@@ -84,14 +84,14 @@ To add a new node to your package, follow these steps:
 1. Add a new directory named `scripts` inside your package directory (`~/morbot_ws/src/your_package_name`):
 
 ```bash
-    cd ~/morbot_ws/src/your_package_name
+    cd ~/MorBot/morbot_ros/morbot_ws/src/your_package_name
     mkdir scripts 
 ```
 
 For example, the package named `morbot_control` that we created earlier : 
 
 ```bash
-    cd ~/morbot_ws/src/morbot_control
+    cd ~/MorBot/morbot_ros/morbot_ws/src/morbot_control
     mkdir scripts 
 ```
 
@@ -107,14 +107,14 @@ For example, the package named `morbot_control` that we created earlier :
 1. Add a new directory named `src` inside your package directory (`~/morbot_ws/src/your_package_name`):
 
 ```bash
-    cd ~/morbot_ws/src/your_package_name
+    cd ~/MorBot/morbot_ros/morbot_ws/src/your_package_name
     mkdir src 
 ```
 
 For example, the package named `morbot_control` that we created earlier : 
 
 ```bash
-    cd ~/morbot_ws/src/morbot_control
+    cd ~/MorBot/morbot_ros/morbot_ws/src/morbot_control
     mkdir src 
 ```
 
@@ -139,7 +139,7 @@ target_link_libraries(my_node ${catkin_LIBRARIES})
 5. Build your package again using the catkin_make command:
 
 ```bash
-    cd ~/morbot_ws
+    cd ~/MorBot/morbot_ros/morbot_ws
     catkin_make
 ```
 
@@ -158,14 +158,14 @@ To add a new launch file to your package, follow these steps:
 1. Add a new directory named `launch` inside your package directory (`~/morbot_ws/src/your_package_name`):
 
 ```bash
-    cd ~/morbot_ws/src/your_package_name
+    cd ~/MorBot/morbot_ros/morbot_ws/src/your_package_name
     mkdir launch 
 ```
 
 For example, the package named `morbot_control` that we created earlier : 
 
 ```bash
-    cd ~/morbot_ws/src/morbot_control
+    cd ~/MorBot/morbot_ros/morbot_ws/src/morbot_control
     mkdir launch 
 ```
 
@@ -199,7 +199,7 @@ For example, the package named `morbot_control` that we created earlier :
 5. Build your package again using the catkin_make command:
 
 ```bash
-    cd ~/morbot_ws
+    cd ~/MorBot/morbot_ros/morbot_ws
     catkin_make
 ```
 
