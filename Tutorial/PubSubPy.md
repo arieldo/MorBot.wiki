@@ -67,7 +67,7 @@ Create a new directory named `scripts` inside your package directory (`~/MorBot/
 
 ```bash
     cd ~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts
-    chmod +x talker.py
+    sudo chmod +x talker.py
 ```
 
 3. Open the `talker.py` file in a text editor, and paste the following code:
