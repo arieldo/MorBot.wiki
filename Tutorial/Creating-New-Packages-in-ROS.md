@@ -100,6 +100,7 @@ For example, the package named `morbot_control` that we created earlier :
 ```bash
     cd scripts
     touch my_node.py
+    sudo chmod 777 my_node.py
 ```
 
 3. Open the source file and write the code for your node,
