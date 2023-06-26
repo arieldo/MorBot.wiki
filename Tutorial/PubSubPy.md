@@ -371,7 +371,7 @@ from std_msgs.msg import String, Int32
 # Define the main function for the publisher
 def talker():
     # Initialize the ROS node with a unique name
-    rospy.init_node('talker', anonymous=True)
+    rospy.init_node('multitopic_talker', anonymous=True)
     
     # Create a publisher object that will publish messages to the 'chatter' topic
     pub = rospy.Publisher('chatter', String, queue_size=10)
@@ -417,8 +417,61 @@ if __name__ == '__main__':
         # If an exception occurs, exit gracefully without displaying an error message
         pass
 
+```
+
+* let's break down this Python script:
+
+```python
+# Import the required modules
+import rospy
+from std_msgs.msg import String, Int32
 
 ```
+
+* Import the `rospy` module, which is the Python client library for ROS. Also, import the `String` and `Int32` message types from the `std_msgs` package, which contains common message types used in ROS.
+
+```python
+def talker():
+    rospy.init_node('multitopic_talker', anonymous=True)
+```
+
+* Define the `talker()` function, which will be executed when the node is run. Inside the function, initialize the ROS node with the name `multitopic_talker` and make it anonymous.
+
+```python  
+pub = rospy.Publisher('chatter', String, queue_size=10)
+pub2 = rospy.Publisher('numbers', Int32, queue_size=10)
+```
+
+These lines create two publisher objects. One publishes String messages to the 'chatter' topic, and the other publishes Int32 messages to the 'numbers' topic.
+
+```python
+rate = rospy.Rate(1)
+number = 0
+```
+This sets the publishing rate to 1 message per second and initializes a number that will be published.
+
+```python
+while not rospy.is_shutdown():
+```
+
+This line starts a while loop that will continue until the node is shut down.
+
+```python
+message = "Hello, ROS! %s"
+rospy.loginfo(message)
+rospy.loginfo(number)
+```
+
+This creates a message string, logs it, and then logs the current number.
+
+```python
+pub.publish(message)
+pub2.publish(number)
+number += 1
+```
+
+These lines publish the message and the number to their respective topics, and then increment the number as a Demo ! .
+
 #### Create a new multitopic_subscriber node
 
 1. Create a new source file inside the `scripts` directory. For example, create a Python file named `multitopic_listener.py`:
@@ -453,7 +506,7 @@ def numbers_callback(msg):
 
 # Define the main function for the subscriber node
 def listener():
-    rospy.init_node('listener', anonymous=True)  # Initialize a ROS node named 'listener', with the anonymous flag set to True
+    rospy.init_node('multitopic_listener', anonymous=True)  # Initialize a ROS node named 'listener', with the anonymous flag set to True
     rospy.Subscriber('chatter', String, chatter_callback)  # Create a subscriber that listens to the 'chatter' topic and calls the 'chatter_callback' function when a message is received
     rospy.Subscriber('numbers', Int32, numbers_callback)  # Create another subscriber that listens to the 'numbers' topic and calls the 'numbers_callback' function when a message is received
     rospy.spin()  # Keep the node running and processing callbacks until it is shut down
@@ -461,9 +514,40 @@ def listener():
 # Check if the script is being run as the main program and not imported as a module
 if __name__ == '__main__':
     listener()  # Call the listener() function to start the subscriber node
-
-
 ```
+
+* let's break down this Python script:
+
+```python
+import rospy       
+from std_msgs.msg import String, Int32 
+```
+These lines import the necessary ROS Python module (rospy) and the message types (String and Int32) that will be used in the node.
+
+```python
+def chatter_callback(msg):
+    rospy.loginfo("I heard on chatter: %s", msg.data)  # Log the received message data
+```
+
+This function is called when a message is received on the `chatter` topic. It logs the received message data to the console.
+
+```python
+def numbers_callback(msg):
+    rospy.loginfo("I heard on numbers: %d", msg.data)
+```
+
+This function is called when a message is received on the `numbers` topic. It logs the received message data to the console.
+
+```python
+def listener():
+    rospy.init_node('multitopic_listener', anonymous=True)  # Initialize a ROS node named 'listener', with the anonymous flag set to True
+    rospy.Subscriber('chatter', String, chatter_callback)  # Create a subscriber that listens to the 'chatter' topic and calls the 'chatter_callback' function when a message is received
+    rospy.Subscriber('numbers', Int32, numbers_callback)  # Create another subscriber that listens to the 'numbers' topic and calls the 'numbers_callback' function when a message is received
+    rospy.spin()  # Keep the node running and processing callbacks until it is shut down
+```
+
+This function initializes the subscriber node, creates two subscribers that listen to the `chatter` and `numbers` topics, and keeps the node running until it is shut down.
+
 #### Build the package
 
 1. Open a terminal window.
