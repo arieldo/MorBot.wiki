@@ -9,6 +9,7 @@ Writing a Simple Publisher and Subscriber communication system in Python for ROS
 6. [Run the publisher and subscriber](#Run_the_publisher_and_subscriber)
 7. [View the publisher and subscriber nodes](#View_pubsub_nodes)
 8. [View the publisher and subscriber topics](#View_pubsub_topics)
+9. [Multiple Publishers and Subscribers in ROS](#Multi_pub_sub)
 
 
 <a name="introduction"></a>
@@ -331,8 +332,176 @@ This line tells Python to execute the `listener()` function when the script is e
     rostopic echo /chatter
 ```
 
-
 * Observe the messages being published by the 'talker' node and received by the 'listener' node in the terminal windows.
+
+<a name="Multi_pub_sub"></a>
+### Multiple Publishers and Subscribers in ROS
+
+Extending the "Talker" and "Listener" Nodes in ROS with an Additional Integer Publisher and Subscriber - An Example of Multi-Topic Nodes. 
+
+In a typical ROS setup, you will often find scenarios where multiple publishers and subscribers are operating concurrently. This situation arises because different nodes can handle various aspects of a robotic system, such as sensor data acquisition, data processing, and actuator control. 
+Therefore, multiple publishers and subscribers are necessary to facilitate inter-node communication.
+
+
+#### Create a new multiple_publisher node 
+
+1. Create a new source file inside the `scripts` directory. For example, create a Python file named `multitopic_talker.py`:
+
+```bash
+    cd scripts
+    touch multitopic_talker.py
+```
+
+2. Make the script executable:
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts
+    sudo chmod +x multitopic_talker.py
+```
+
+3. Open the `multitopic_talker.py` file in a text editor, and paste the following code:
+
+```python
+#!/usr/bin/env python
+
+# Import the required modules
+import rospy
+from std_msgs.msg import String, Int32
+
+# Define the main function for the publisher
+def talker():
+    # Initialize the ROS node with a unique name
+    rospy.init_node('talker', anonymous=True)
+    
+    # Create a publisher object that will publish messages to the 'chatter' topic
+    pub = rospy.Publisher('chatter', String, queue_size=10)
+
+    # Create a second publisher that will publish messages to the 'numbers' topic
+    pub2 = rospy.Publisher('numbers', Int32, queue_size=10)
+    
+    # Set the publishing rate to 1 message per second
+    rate = rospy.Rate(1)
+
+    # Initialize an integer to publish
+    number = 0
+
+    # Keep publishing messages until the node is shut down
+    while not rospy.is_shutdown():
+        # Create the message with the current ROS time
+        message = "Hello, ROS! %s" 
+        
+        # Log the message to the console
+        rospy.loginfo(message)
+
+        # Log the integer to the console
+        rospy.loginfo(number)
+        
+        # Publish the message to the 'chatter' topic
+        pub.publish(message)
+        
+        # Publish the integer to the 'numbers' topic
+        pub2.publish(number)
+
+        # Increment the number
+        number += 1
+        
+        # Sleep for a while to maintain the publishing rate
+        rate.sleep()
+
+# Check if the script is being run as the main program
+if __name__ == '__main__':
+    try:
+        # Call the main function to start the publisher node
+        talker()
+    except rospy.ROSInterruptException:
+        # If an exception occurs, exit gracefully without displaying an error message
+        pass
+
+
+```
+#### Create a new multitopic_subscriber node
+
+1. Create a new source file inside the `scripts` directory. For example, create a Python file named `multitopic_listener.py`:
+
+    ```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts
+    touch multitopic_listener.py
+    ```
+
+2. Make the script executable:
+    
+    ```bash
+        cd ~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts
+        chmod +x multitopic_listener.py
+    ```
+3. Open the `multitopic_listener.py` file in a text editor, and paste the following code:
+    
+```python
+#!/usr/bin/env python
+
+# Import the rospy and String, Int32 message type from the std_msgs
+import rospy       
+from std_msgs.msg import String, Int32 
+
+# Define the callback function that will be executed when a message is received on the 'chatter' topic
+def chatter_callback(msg):
+    rospy.loginfo("I heard on chatter: %s", msg.data)  # Log the received message data
+
+# Define another callback for the 'numbers' topic
+def numbers_callback(msg):
+    rospy.loginfo("I heard on numbers: %d", msg.data)
+
+# Define the main function for the subscriber node
+def listener():
+    rospy.init_node('listener', anonymous=True)  # Initialize a ROS node named 'listener', with the anonymous flag set to True
+    rospy.Subscriber('chatter', String, chatter_callback)  # Create a subscriber that listens to the 'chatter' topic and calls the 'chatter_callback' function when a message is received
+    rospy.Subscriber('numbers', Int32, numbers_callback)  # Create another subscriber that listens to the 'numbers' topic and calls the 'numbers_callback' function when a message is received
+    rospy.spin()  # Keep the node running and processing callbacks until it is shut down
+
+# Check if the script is being run as the main program and not imported as a module
+if __name__ == '__main__':
+    listener()  # Call the listener() function to start the subscriber node
+
+
+```
+#### Build the package
+
+1. Open a terminal window.
+2. Navigate to the root of your ROS workspace, `morbot_ws` ,Build the package and Source it :
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws
+    catkin_make
+    source ~/MorBot/morbot_ros/morbot_ws/devel/setup.bash
+```
+
+#### Run the multitopic publisher and subscriber nodes
+
+<b>Open three new terminal windows. In each, source your ROS workspace</b>
+
+1. Open a terminal window.
+
+2. Run the master node: 
+
+```bash
+    roscore
+```
+
+3. Open a new terminal window.
+
+4. Run the publisher node:
+
+```bash
+    rosrun simple_pub_sub multitopic_talker.py
+```
+
+5. Open a new terminal window.
+
+6. Run the subscriber node:
+
+```bash
+    rosrun simple_pub_sub multitopic_listener.py
+```
 
 <b>Congratulations!</b> You have successfully created a simple publisher and subscriber using Python in ROS. This tutorial covered the basics, but there is much more to explore in the world of ROS. Keep learning and experimenting with different nodes, topics, and messages to expand your knowledge.
 
