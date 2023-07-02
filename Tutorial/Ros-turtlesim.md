@@ -10,8 +10,7 @@ Getting Started with turtlesim in ROS
 7. [Control the turtle programmatically](#Create_a_turtle_publisher)
 8. [Changing the Background Color of Turtlesim](#Changing_Background_Color)
 9. [Moving the Turtlesim Based on Background Color](#Color_Moving)
-
-10.[Spawning a multiple Turtle in Turtlesim Window](#Spawning_multiple)
+10. [Spawning a multiple Turtle in Turtlesim Window](#Spawning_multiple)
 
 <a name="introduction"></a>
 ### Introduction:
