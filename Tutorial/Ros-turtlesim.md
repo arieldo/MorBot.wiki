@@ -357,7 +357,7 @@ Key Points:
 
 3. **Service Commands in ROS**: Use `rosservice list` to list services, `rosservice info` to get details, and `rosservice call` to call a service.
 
-
+<b>Code:<\b>
 
 `rospy.init_node('spawn_turtle')` : Initializes a new ROS node called `spawn_turtle`.
 
