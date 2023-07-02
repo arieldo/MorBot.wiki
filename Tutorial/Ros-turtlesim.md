@@ -312,7 +312,7 @@ You should see the turtle move in a circle if the color beneath it is red.
 Now you can change the background color of the Turtlesim window  , and use it to demonstrate sensory input control !! 
 
 <a name="Spawning_multiple"></a>
-## Spawning a multiple Turtle in Turtlesim Window
+## Spawning multiple Turtles in Turtlesim Window
 
 1. Navigate to the `scripts` directory of your `simple_pub_sub package`, `~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts`
 Create a new source file named `spawn_turtle.py` inside the `scripts` directory.
