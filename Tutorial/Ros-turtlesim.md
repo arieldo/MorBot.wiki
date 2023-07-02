@@ -9,10 +9,7 @@ Getting Started with turtlesim in ROS
 6. [Monitor the turtle's position](#Monitor_turtlesim_position)
 7. [Control the turtle programmatically](#Create_a_turtle_publisher)
 8. [Changing the Background Color of Turtlesim](#Changing_Background_Color)
-7. [Control the turtle programmatically](#Create_a_turtle_publisher)
-
-
-
+9. [Moving the Turtlesim Based on Background Color](#Color_Moving)
 
 <a name="introduction"></a>
 ### Introduction:
@@ -152,7 +149,7 @@ You should see the turtle moving forward and rotating in the turtlesim environme
 
 <b>Congratulations!</b> You've learned the basics of turtlesim and used it to explore ROS concepts such as topics, publishers, and subscribers. Turtlesim is a valuable tool for understanding how to work with real robots using ROS. 
 
-<a name="Changing_Background_Color)"></a>
+<a name="Changing_Background_Color"></a>
 ## Changing the Background Color of Turtlesim
 
 
@@ -197,9 +194,10 @@ if __name__ == "__main__":
 
 This script creates a node named `change_background_color` that changes the background color of the turtlesim environment to red. The background color is set using the `/turtlesim/background_r`, `/turtlesim/background_g`, and `/turtlesim/background_b` parameters. The `clear` service is then called to clear the turtlesim environment and display the new background color.
 
-5. run the script, make sure that the turtlesim is running, and then run the following command:
+5. Open new terminal windows and run the script, make sure that the turtlesim is running, and then run the following command:
 
 <b>Make sure turtlesim is running </b>
+
 ```bash
 rosrun simple_pub_sub change_color.py
 ```
@@ -211,10 +209,106 @@ The function change_background_color takes three arguments, each one representin
 
 You should see the background color of the turtlesim environment change to red.
 
+<a name="Color_Moving"></a>
+## Moving the Turtlesim Based on Background Color
 
+Utilizes a color sensor to detect the background color and moves the Turtlesim if the color matches the specified RGB values (red in this case). 
 
+The color of the path that the turtle draws is specified by path_color, and this color is ignored by the color sensor.
 
+1. Navigate to the `scripts` directory of your `simple_pub_sub package`, `~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts`
+Create a new source file named `color_moving.py` inside the `scripts` directory.
 
+    ```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts
+    touch color_moving.py
+    chmod +x color_moving.py
+    ```
+
+2. Open the `color_moving.py` file in a text editor, and paste the following code:
+
+```python
+#!/usr/bin/env python
+
+import rospy
+from geometry_msgs.msg import Twist
+from turtlesim.msg import Color
+
+# Global variable to hold the color detected by the turtle
+color_detected = None
+
+# Color of the path drawn by the turtle
+path_color = Color(r=179, g=184, b=255)
+
+# Callback for color sensor
+def color_callback(color):
+    global color_detected
+
+    # Ignore if the color matches the path color
+    if color.r == path_color.r and color.g == path_color.g and color.b == path_color.b:
+        return
+
+    color_detected = color
+
+# Function to move the turtle in a circle
+def move_in_circle():
+    # global color_detected
+
+    # Create a publisher for the turtle velocity
+    publisher = rospy.Publisher('/turtle1/cmd_vel', Twist, queue_size=10)
+
+    # Initialize the node
+    rospy.init_node('move_in_circle', anonymous=True)
+
+    # Create a subscriber for the color sensor
+    rospy.Subscriber('/turtle1/color_sensor', Color, color_callback)
+
+    print(color_detected)
+
+    # Set the rate
+    rate = rospy.Rate(1)  # 1Hz
+
+    # Loop until shutdown
+    while not rospy.is_shutdown():
+        if color_detected is None:
+            continue
+
+        # Only move in circle if the color beneath the turtle is red
+        if color_detected.r == 255 and color_detected.g == 0 and color_detected.b == 0:
+            rospy.loginfo("MOVING")
+            # Create a Twist message and set linear.x and angular.z
+            twist = Twist()
+            twist.linear.x = 2.0  # Speed value
+            twist.angular.z = 2.0  # Turning rate
+
+            # Publish the Twist message
+            publisher.publish(twist)
+
+        rate.sleep()
+
+if __name__ == '__main__':
+    try:
+        move_in_circle()
+    except rospy.ROSInterruptException:
+        pass
+
+```
+
+4. Save the file and close the text editor.
+
+This script creates a node named `move_in_circle` that moves the turtle in a circle if the color beneath the turtle is red. The color sensor topic `/turtle1/color_sensor` is subscribed to, and the callback function `color_callback` is called whenever a message is received on the topic. The callback function stores the color detected by the turtle in the global variable `color_detected`. The `move_in_circle` function checks the value of `color_detected` and moves the turtle in a circle if the color is red(in this demo).
+
+5. Open new terminal windows and run the script, make sure that the turtlesim is running, and then run the following command:
+
+<b>Make sure turtlesim is running </b>
+
+```bash
+rosrun simple_pub_sub color_moving.py
+```
+
+You should see the turtle move in a circle if the color beneath it is red.
+
+Now you can change the background color of the Turtlesim window  , and use it to demonstrate sensory input control !! 
 
 
 
