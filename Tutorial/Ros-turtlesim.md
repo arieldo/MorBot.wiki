@@ -343,7 +343,7 @@ spawn_service(5, 5, 0, "turtle2")
 
 Here's a brief explanation of the code and ROS service :
 
-<b>ROS Services<\b>
+<b>ROS Services:</b>
 
 In the Robot Operating System (ROS), services are a form of communication that allow one node to request a task from another node and receive a response. 
 
