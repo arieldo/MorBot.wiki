@@ -348,7 +348,7 @@ Therefore, multiple publishers and subscribers are necessary to facilitate inter
 1. Create a new source file inside the `scripts` directory. For example, create a Python file named `multitopic_talker.py`:
 
 ```bash
-    cd scripts
+    cd ~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts
     touch multitopic_talker.py
 ```
 
@@ -388,7 +388,7 @@ def talker():
     # Keep publishing messages until the node is shut down
     while not rospy.is_shutdown():
         # Create the message with the current ROS time
-        message = "Hello, ROS! %s" 
+        message = "Hello, ROS!" 
         
         # Log the message to the console
         rospy.loginfo(message)
