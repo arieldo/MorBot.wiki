@@ -8,6 +8,11 @@ Getting Started with turtlesim in ROS
 5. [Explore ROS topics in turtlesim](#Explore_turtlesim)
 6. [Monitor the turtle's position](#Monitor_turtlesim_position)
 7. [Control the turtle programmatically](#Create_a_turtle_publisher)
+8. [Changing the Background Color of Turtlesim](#Changing_Background_Color)
+7. [Control the turtle programmatically](#Create_a_turtle_publisher)
+
+
+
 
 <a name="introduction"></a>
 ### Introduction:
@@ -145,7 +150,69 @@ rosrun simple_pub_sub move_turtle.py
 
 You should see the turtle moving forward and rotating in the turtlesim environment.
 
-<b>Congratulations!</b> You've learned the basics of turtlesim and used it to explore ROS concepts such as topics, publishers, and subscribers. Turtlesim is a valuable tool for understanding how to work with real robots using ROS. Keep
+<b>Congratulations!</b> You've learned the basics of turtlesim and used it to explore ROS concepts such as topics, publishers, and subscribers. Turtlesim is a valuable tool for understanding how to work with real robots using ROS. 
+
+<a name="Changing_Background_Color)"></a>
+### Changing the Background Color of Turtlesim
+
+1. Navigate to the `scripts` directory of your `simple_pub_sub package`, `~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts`
+Create a new source file named `change_color.py` inside the `scripts` directory.
+
+    ```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts
+    touch change_color.py
+    chmod +x change_color.py
+    ```
+
+2. Open the `change_color.py` file in a text editor, and paste the following code:
+
+```python
+#!/usr/bin/env python
+
+import rospy
+from std_srvs.srv import Empty
+
+def change_background_color(r, g, b):
+    rospy.init_node('change_background_color', anonymous=True)
+
+    # Set the background color parameters
+    rospy.set_param('/turtlesim/background_r', r)
+    rospy.set_param('/turtlesim/background_g', g)
+    rospy.set_param('/turtlesim/background_b', b)
+
+    # Wait for the clear service and call it
+    rospy.wait_for_service('clear')
+    try:
+        clear_background = rospy.ServiceProxy('clear', Empty)
+        clear_background()
+    except rospy.ServiceException as e:
+        print("Service call failed: %s"%e)
+
+if __name__ == "__main__":
+    # Change the background color to red
+    change_background_color(255, 0, 0)
+```
+4. Save the file and close the text editor.
+
+This script creates a node named `change_background_color` that changes the background color of the turtlesim environment to red. The background color is set using the `/turtlesim/background_r`, `/turtlesim/background_g`, and `/turtlesim/background_b` parameters. The `clear` service is then called to clear the turtlesim environment and display the new background color.
+
+5. run the script, make sure that the turtlesim is running, and then run the following command:
+```bash
+rosrun simple_pub_sub change_color.py
+```
+
+The function change_background_color takes three arguments, each one representing the intensity of the Red, Green, and Blue channels respectively. The values can range from 0 to 255, where:
+
+* 0 means the color is completely absent (no intensity),
+* 255 means the color is fully present (highest intensity).
+
+You should see the background color of the turtlesim environment change to red.
+
+
+
+
+
+
 
 
 ## Next
