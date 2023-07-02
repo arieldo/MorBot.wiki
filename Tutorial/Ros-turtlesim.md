@@ -197,7 +197,8 @@ if __name__ == "__main__":
 
 This script creates a node named `change_background_color` that changes the background color of the turtlesim environment to red. The background color is set using the `/turtlesim/background_r`, `/turtlesim/background_g`, and `/turtlesim/background_b` parameters. The `clear` service is then called to clear the turtlesim environment and display the new background color.
 
-5. run the script, make sure that the turtlesim is running, and then run the following command:ß
+5. run the script, make sure that the turtlesim is running, and then run the following command:
+
 <b>Make sure turtlesim is running </b>
 ```bash
 rosrun simple_pub_sub change_color.py
