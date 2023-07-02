@@ -153,7 +153,7 @@ You should see the turtle moving forward and rotating in the turtlesim environme
 <b>Congratulations!</b> You've learned the basics of turtlesim and used it to explore ROS concepts such as topics, publishers, and subscribers. Turtlesim is a valuable tool for understanding how to work with real robots using ROS. 
 
 <a name="Changing_Background_Color)"></a>
-### Changing the Background Color of Turtlesim
+## Changing the Background Color of Turtlesim
 
 1. Navigate to the `scripts` directory of your `simple_pub_sub package`, `~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts`
 Create a new source file named `change_color.py` inside the `scripts` directory.
