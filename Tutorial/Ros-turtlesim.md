@@ -155,6 +155,8 @@ You should see the turtle moving forward and rotating in the turtlesim environme
 <a name="Changing_Background_Color)"></a>
 ## Changing the Background Color of Turtlesim
 
+<b>Make sure turtlesim is running </b>
+
 1. Navigate to the `scripts` directory of your `simple_pub_sub package`, `~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts`
 Create a new source file named `change_color.py` inside the `scripts` directory.
 
