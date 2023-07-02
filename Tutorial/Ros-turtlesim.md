@@ -10,6 +10,7 @@ Getting Started with turtlesim in ROS
 7. [Control the turtle programmatically](#Create_a_turtle_publisher)
 8. [Changing the Background Color of Turtlesim](#Changing_Background_Color)
 9. [Moving the Turtlesim Based on Background Color](#Color_Moving)
+10.[Spawning a multiple Turtle in Turtlesim Window](#Spawning_multiple)
 
 <a name="introduction"></a>
 ### Introduction:
@@ -310,7 +311,59 @@ You should see the turtle move in a circle if the color beneath it is red.
 
 Now you can change the background color of the Turtlesim window  , and use it to demonstrate sensory input control !! 
 
+<a name="Spawning_multiple"></a>
+## Spawning a multiple Turtle in Turtlesim Window
 
+1. Navigate to the `scripts` directory of your `simple_pub_sub package`, `~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts`
+Create a new source file named `spawn_turtle.py` inside the `scripts` directory.
+
+    ```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts
+    touch spawn_turtle.py
+    chmod +x spawn_turtle.py
+    ```
+
+2. Open the `spawn_turtle.py` file in a text editor, and paste the following code:
+
+```python
+import rospy
+from turtlesim.srv import Spawn
+
+rospy.init_node('spawn_turtle')
+
+rospy.wait_for_service('spawn')
+spawn_service = rospy.ServiceProxy('spawn', Spawn)
+
+# Spawn a new turtle at x=5, y=5, theta=0
+spawn_service(5, 5, 0, "turtle2")
+
+```
+
+4. Save the file and close the text editor.
+
+Here's a brief explanation of the code:
+
+`rospy.init_node('spawn_turtle')` : Initializes a new ROS node called `spawn_turtle`.
+
+`rospy.wait_for_service('spawn')`: Waits for the `spawn` service to become available. This is a service provided by Turtlesim that allows us to spawn new turtles.
+
+`spawn_service = rospy.ServiceProxy('spawn', Spawn)`: Creates a service proxy for the `spawn` service. This allows us to call the service using normal function call syntax.
+
+`spawn_service(5, 5, 0, "turtle2")`: Calls the `spawn` service to spawn a new turtle at coordinates `(5,5)` with an orientation of 0 and the name `"turtle2"`.
+
+<b> NOW </b> You can interact with each turtle separately using their unique `topics` (e.g., `turtle2/cmd_vel` for velocity commands) 
+
+5. Open new terminal windows and run the script, make sure that the turtlesim is running, and then run the following command:
+
+<b>Make sure turtlesim is running </b>
+
+```bash
+rosrun simple_pub_sub spawn_turtle.py
+```
+
+* If everything works correctly, a second turtle named "turtle2" should appear in the Turtlesim window at the coordinates (5,5) ! 
+
+Enjoy exploring with multiple Turtlesims in ROS!
 
 ## Next
 
