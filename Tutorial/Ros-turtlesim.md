@@ -363,6 +363,14 @@ rosrun simple_pub_sub spawn_turtle.py
 
 * If everything works correctly, a second turtle named "turtle2" should appear in the Turtlesim window at the coordinates (5,5) ! 
 
+<b>Monitor the new turtle's position</b>
+
+To see the new turtle's position in real-time, subscribe to the `/turtle2/pose` topic using the `rostopic echo` command:
+```bash
+rostopic echo /turtle2/pose
+```
+You can interact with each turtle you spawn separately using their unique `topics` and `names` (e.g., `turtle1/cmd_vel` ,`turtle2/cmd_vel`  ,`turtle3/cmd_vel`) 
+
 Enjoy exploring with multiple Turtlesims in ROS!
 
 ## Next
