@@ -341,7 +341,23 @@ spawn_service(5, 5, 0, "turtle2")
 
 4. Save the file and close the text editor.
 
-Here's a brief explanation of the code:
+Here's a brief explanation of the code and ROS service :
+
+<b>ROS Services<\b>
+
+In the Robot Operating System (ROS), services are a form of communication that allow one node to request a task from another node and receive a response. 
+
+This request-response communication model is useful for tasks that require a response, or when a task might take an unknown amount of time to complete.
+
+Key Points:
+
+1. **Services are Synchronous**: The requesting node (client) waits for the responding node (server) to complete the task before continuing.
+
+2. **Defined by .srv Files**: Services in ROS are defined by .srv files that specify the structure of the request and response messages.
+
+3. **Service Commands in ROS**: Use `rosservice list` to list services, `rosservice info` to get details, and `rosservice call` to call a service.
+
+
 
 `rospy.init_node('spawn_turtle')` : Initializes a new ROS node called `spawn_turtle`.
 
