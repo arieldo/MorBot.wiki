@@ -326,6 +326,8 @@ Create a new source file named `spawn_turtle.py` inside the `scripts` directory.
 2. Open the `spawn_turtle.py` file in a text editor, and paste the following code:
 
 ```python
+#!/usr/bin/env python
+
 import rospy
 from turtlesim.srv import Spawn
 
