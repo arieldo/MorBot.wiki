@@ -312,7 +312,7 @@ You should see the turtle move in a circle if the color beneath it is red.
 Now you can change the background color of the Turtlesim window  , and use it to demonstrate sensory input control !! 
 
 <a name="Spawning_multiple"></a>
-## Spawning a multiple Turtle in Turtlesim Window
+## Spawning multiple Turtles in Turtlesim Window
 
 1. Navigate to the `scripts` directory of your `simple_pub_sub package`, `~/MorBot/morbot_ros/morbot_ws/src/simple_pub_sub/scripts`
 Create a new source file named `spawn_turtle.py` inside the `scripts` directory.
@@ -326,6 +326,8 @@ Create a new source file named `spawn_turtle.py` inside the `scripts` directory.
 2. Open the `spawn_turtle.py` file in a text editor, and paste the following code:
 
 ```python
+#!/usr/bin/env python
+
 import rospy
 from turtlesim.srv import Spawn
 
@@ -341,7 +343,23 @@ spawn_service(5, 5, 0, "turtle2")
 
 4. Save the file and close the text editor.
 
-Here's a brief explanation of the code:
+Here's a brief explanation of the code and ROS service :
+
+<b>ROS Services:</b>
+
+In the Robot Operating System (ROS), services are a form of communication that allow one node to request a task from another node and receive a response. 
+
+This request-response communication model is useful for tasks that require a response, or when a task might take an unknown amount of time to complete.
+
+Key Points:
+
+1. **Services are Synchronous**: The requesting node (client) waits for the responding node (server) to complete the task before continuing.
+
+2. **Defined by .srv Files**: Services in ROS are defined by .srv files that specify the structure of the request and response messages.
+
+3. **Service Commands in ROS**: Use `rosservice list` to list services, `rosservice info` to get details, and `rosservice call` to call a service.
+
+<b>Code:</b>
 
 `rospy.init_node('spawn_turtle')` : Initializes a new ROS node called `spawn_turtle`.
 
