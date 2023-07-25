@@ -447,17 +447,34 @@ To add a new launch file to your package, follow these steps:
 9. Test the node by publishing a Twist message to the `/cmd_vel` topic:
     > Caution!!!! JetBot will physically move , make sure it has enough space to move around.
 
-    ```bash
-    rostopic pub /cmd_vel geometry_msgs/Twist "linear:
-      x: 0.1
-      y: 0.0
-      z: 0.0
-    angular:
-        x: 0.0
-        y: 0.0
-        z: 0.0"
-    ```
-* To stop the node, press `Ctrl+C` in the terminal where the node is running.
+    * Launch a new terminal
+
+```bash
+   rostopic pub /cmd_vel geometry_msgs/Twist "linear:
+  x: 0.5
+  y: 0.0
+  z: 0.0
+angular:
+  x: 0.0
+  y: 0.0
+  z: 0.0"
+
+```
+9. To stop the node, press `Ctrl+C` in the terminal where the node is running. 
+#### Attention! The robot will not stop automatically after the node terminates!
+#### You must send a new message with zero speed to halt the robot:
+
+```bash
+   rostopic pub /cmd_vel geometry_msgs/Twist "linear:
+  x: 0.0
+  y: 0.0
+  z: 0.0
+angular:
+  x: 0.0
+  y: 0.0
+  z: 0.0"
+
+```
 
 Now, you have successfully added nodes and launch files to your ROS package. You can continue to develop your package by adding more nodes, launch files, or other resources as needed. Remember to build your package and source the setup.bash file after making changes.
 
@@ -466,6 +483,68 @@ Now, you have successfully added nodes and launch files to your ROS package. You
 
 ```bash
 cd ~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop
+```
+#### Add scripts to your workshop scenario
+
+1. Create a new directory named `scripts` inside your package directory (`~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop`):
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop
+    mkdir scripts 
+```
+
+2. Create a new source file inside the `scripts` directory. For example, create a Python file named `jetbot_motion_control.py`:
+
+```bash
+    cd scripts
+    touch jetbot_motion_control.py
+```
+
+Make the script executable:
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop/scripts
+    chmod +x jetbot_motion_control.py
+
+```
+
+3. <b>understand the ``jetbot_motion_control.py``</b> 
+
+```python
+#!/usr/bin/env python
+import rospy
+from geometry_msgs.msg import Twist
+
+def talker():
+    # Initialize the Publisher Node with name 'jetbot_motion_control'
+    rospy.init_node('jetbot_motion_control', anonymous=True)
+    
+    # Create a Publisher object, publishing to the '/cmd_vel' topic
+    pub = rospy.Publisher('/cmd_vel', Twist, queue_size=10)
+    
+    # Set the publishing rate (Hz)
+    rate = rospy.Rate(10) 
+
+    while not rospy.is_shutdown():
+        # Initialize a Twist message
+        twist_msg = Twist()
+        
+        # Set the linear and angular velocities
+        twist_msg.linear.x = 0.5
+        twist_msg.angular.z = 0.1
+
+        # Publish the message
+        pub.publish(twist_msg)
+
+        # Sleep for the remaining time of the rate
+        rate.sleep()
+
+if __name__ == '__main__':
+    try:
+        talker()
+    except rospy.ROSInterruptException:
+        pass
+
 ```
 
 #### Adding Launch File to `workshop` 
