@@ -236,6 +236,51 @@ d. Create a `main()` function that creates a `JetBotController` object:
     In this case, the handling of the exception is minimal, as it simply uses the ``pass`` statement to do nothing and exit the block. This means that if a ``ROSInterruptException`` is caught, the program will exit the ``try`` and ``except`` blocks and terminate gracefully without any additional actions.
 
 
+#### functional version of jetbot controller class-based code:
+
+```python
+#!/usr/bin/env python3
+
+import rospy
+from geometry_msgs.msg import Twist
+from jetbot import Robot
+
+def cmd_vel_callback(msg, robot):
+    # Extract linear and angular velocity from the message
+    linear_x = msg.linear.x
+    angular_z = msg.angular.z
+
+    # Calculate motor speeds based on linear and angular velocities
+    left_motor_speed = linear_x - angular_z
+    right_motor_speed = linear_x + angular_z
+
+    # Set motor speeds
+    robot.set_motors(left_motor_speed, right_motor_speed)
+
+def main():
+    print("Start jetbot controller")
+
+    # Initialize the ROS node
+    rospy.init_node('jetbot_controller', anonymous=True)
+
+    # Create a Robot object
+    robot = Robot()
+
+    # Subscribe to the '/cmd_vel' topic and define the callback function
+    rospy.Subscriber('/cmd_vel', Twist, cmd_vel_callback, callback_args=robot)
+    rospy.spin()
+
+if __name__ == '__main__':
+    try:
+        main()
+    except rospy.ROSInterruptException:
+        # Handle the ROSInterruptException gracefully
+        pass
+
+```
+
+
+
 
 <!-- 5. Modify the `CMakeLists.txt` file in your package directory to include the new node during the build process. For example, if you created a Python node, add the following lines:
 
