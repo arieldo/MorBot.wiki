@@ -237,14 +237,15 @@ d. Create a `main()` function that creates a `JetBotController` object:
 
 
 
-5. Modify the `CMakeLists.txt` file in your package directory to include the new node during the build process. For example, if you created a Python node, add the following lines:
+<!-- 5. Modify the `CMakeLists.txt` file in your package directory to include the new node during the build process. For example, if you created a Python node, add the following lines:
 
 ```bash
     catkin_install_python(PROGRAMS
       scripts/jetbot_controller.py
       DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
     )
-```
+``` -->
+
 6. Build the package:
 
 ```bash
@@ -256,19 +257,19 @@ d. Create a `main()` function that creates a `JetBotController` object:
 <a name="Running_the_node_jetbot_controller"></a>
 7. Try Running the node:
 
-    1. Launch a new terminal
+1. Launch a new terminal
 
     ```bash
-    cd ~/MorBot/morbot_ros/morbot_ws/src/jetbot_control_node/scripts
     roscore
     ```
 
-    2. Launch a new terminal
+2. Launch a new terminal
 
     - `rosrun` is a command-line tool in the ROS used to run individual nodes or packages within a ROS environment. 
     It simplifies launching nodes without needing to create and configure launch files. 
 
 ```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/jetbot_control_node/scripts
     rosrun jetbot_control_node jetbot_controller.py
 ```
 
@@ -278,14 +279,15 @@ d. Create a `main()` function that creates a `JetBotController` object:
 * Launch a new terminal
 
 ```bash
-    rostopic pub /cmd_vel geometry_msgs/Twist "linear:
-      x: 0.1
-      y: 0.0
-      z: 0.0
-    angular:
-        x: 0.0
-        y: 0.0
-        z: 0.0"
+   rostopic pub /cmd_vel geometry_msgs/Twist "linear:
+  x: 0.5
+  y: 0.0
+  z: 0.0
+angular:
+  x: 0.0
+  y: 0.0
+  z: 0.0"
+
 ```
 9. To stop the node, press `Ctrl+C` in the terminal where the node is running.
 
