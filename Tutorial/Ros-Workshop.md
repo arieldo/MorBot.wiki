@@ -89,18 +89,12 @@ The `jetbot_control_node` package can be used in a lot of applications and ther
     mkdir scripts 
 ```
 
-3. Copy `jetbot_controller.py` From the MorBot git repository (`/MorBot/resources/ROS/jetbot_control_node/scripts/jetbot_controller.py`) To the new `jetbot_control_node` package (`~/MorBot/morbot_ros/morbot_ws/src/jetbot_control_node/scripts`) 
+3. Create a new source file inside the `scripts` directory. For example, create a Python file named `jetbot_controller.py`:
 
-    ```bash
-    cd ~/resources/ROS/jetbot_control_node/scripts
-    cp -r jetbot_controller.py ~/MorBot/morbot_ros/morbot_ws/src/jetbot_control_node/scripts
-    ```
-* OR Create a new source file inside the `scripts` directory. For example, create a Python file named `jetbot_controller.py`:
-
-    ```bash
+```bash
     cd scripts
     touch jetbot_controller.py
-    ```
+```
 
 Make the script executable:
 
@@ -279,9 +273,6 @@ if __name__ == '__main__':
 
 ```
 
-
-
-
 <!-- 5. Modify the `CMakeLists.txt` file in your package directory to include the new node during the build process. For example, if you created a Python node, add the following lines:
 
 ```bash
@@ -353,6 +344,52 @@ angular:
 Your `jetbot_control_node` package is now set up with the `jetbot_controller.py` script  in the scripts folder and all necessary `rospy` and ``geometry_msgs`` dependencies.
 
 In the future, you can extend this package by adding more scripts or nodes to control various aspects of the JetBot robot. Remember to modify the `package.xml` file in the `jetbot_control_node` folder if you need to add more dependencies.
+
+### Adding teleoperate
+
+We using the package `teleop_twist_keyboard` that allows you to control your robot's movements by issuing commands from the keyboard. It publishes `geometry_msgs/Twist` messages to the 
+`/cmd_vel` topic. VERY COOL :) 
+
+1. Install the `teleop_twist_keyboard` package:
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src
+    git clone https://github.com/ros-teleop/teleop_twist_keyboard.git
+```
+
+2. Build the package:
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws
+    catkin_make
+    source devel/setup.bash
+```
+
+3. Run the `teleop_twist_keyboard` node:
+
+* Ensure that you have `roscore` actively running in one terminal, and `jetbot_controller.py` executing in a separate terminal.
+
+* Launch a new terminal
+
+```bash
+    rosrun teleop_twist_keyboard teleop_twist_keyboard.py
+```
+
+4. Test the node by pressing the keys to control the robot's movements:
+    > Caution!!!! JetBot will physically move , make sure it has enough space to move around.
+
+    - `i` - forward
+    - `k` - backward
+    - `j` - left
+    - `l` - right
+    - `u` - forward-left
+    - `o` - forward-right
+    - `m` - backward-left
+    - `.` - backward-right
+    - `,` - stop
+
+5. To stop the node, press `Ctrl+C` in the terminal where the node is running.
+
 
 <a name="Adding_Launch_File_to_jetbot_control_node"></a>
 ### Adding Launch File to `jetbot_control_node` 
