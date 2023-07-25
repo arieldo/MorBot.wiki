@@ -289,7 +289,21 @@ angular:
   z: 0.0"
 
 ```
-9. To stop the node, press `Ctrl+C` in the terminal where the node is running.
+9. To stop the node, press `Ctrl+C` in the terminal where the node is running. 
+#### Attention! The robot will not stop automatically after the node terminates!
+#### You must send a new message with zero speed to halt the robot:
+
+```bash
+   rostopic pub /cmd_vel geometry_msgs/Twist "linear:
+  x: 0.0
+  y: 0.0
+  z: 0.0
+angular:
+  x: 0.0
+  y: 0.0
+  z: 0.0"
+
+```
 
 Your `jetbot_control_node` package is now set up with the `jetbot_controller.py` script  in the scripts folder and all necessary `rospy` and ``geometry_msgs`` dependencies.
 
