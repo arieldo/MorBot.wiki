@@ -476,6 +476,14 @@ angular:
 
 ```
 
+#### OR use teleop :  
+
+* Launch a new terminal
+
+```bash
+    rosrun teleop_twist_keyboard teleop_twist_keyboard.py
+```
+
 Now, you have successfully added nodes and launch files to your ROS package. You can continue to develop your package by adding more nodes, launch files, or other resources as needed. Remember to build your package and source the setup.bash file after making changes.
 
 <a name="building_the_workshop_scenario"></a>
