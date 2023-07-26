@@ -580,9 +580,10 @@ To add a new launch file to your package, follow these steps:
 3. Open the launch file and write the XML code to configure the nodes and parameters you want to launch:
 
 ```bash
-   <launch>
-    <node name="workshop_jetbot_controller" pkg="jetbot_control_node" type="jetbot_controller.py" output="screen" />
-</launch>
+    <launch>
+    <node name="jetbot_controller" pkg="jetbot_control_node" type="jetbot_controller.py" output="screen" />
+    <node name="jetbot_motion_control" pkg="workshop" type="jetbot_motion_control.py" output="screen" />
+    </launch>
 
 ```
 
@@ -608,18 +609,7 @@ To add a new launch file to your package, follow these steps:
 ```
 
 8. To stop the launch file, press `Ctrl+C` in the terminal where the launch file is running.
-
-9. Test the node by publishing a Twist message to the `/cmd_vel` topic:
     > Caution!!!! JetBot will physically move , make sure it has enough space to move around.
 
-    ```bash
-    rostopic pub /cmd_vel geometry_msgs/Twist "linear:
-      x: 0.1
-      y: 0.0
-      z: 0.0
-    angular:
-        x: 0.0
-        y: 0.0
-        z: 0.0"
-    ```
 * To stop the node, press `Ctrl+C` in the terminal where the node is running.
+
