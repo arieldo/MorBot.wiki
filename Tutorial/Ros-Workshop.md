@@ -510,12 +510,16 @@ Make the script executable:
 
 3. <b>understand the ``jetbot_motion_control.py``</b> 
 
+The script starts by initializing the ROS node with `rospy.init_node()`. It then creates a Publisher object that publishes to the `/cmd_vel` topic. The `queue_size=10` parameter sets the outgoing message queue size.
+
+The script enters a loop that continues until the node is shut down. Inside the loop, it creates a `Twist` message and sets the linear and angular velocities. The linear velocity along the x-axis is set to 0.5 (usually meters/second), and the angular velocity around the z-axis is set to 0.1 (usually radians/second).
+
 ```python
 #!/usr/bin/env python
 import rospy
 from geometry_msgs.msg import Twist
 
-def talker():
+def driver():
     # Initialize the Publisher Node with name 'jetbot_motion_control'
     rospy.init_node('jetbot_motion_control', anonymous=True)
     
@@ -541,7 +545,7 @@ def talker():
 
 if __name__ == '__main__':
     try:
-        talker()
+        driver()
     except rospy.ROSInterruptException:
         pass
 
