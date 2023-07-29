@@ -19,6 +19,7 @@ You will also copy From the MorBot git repository or create a ``jetbot_controlle
 6. [Running the jetbot_controller node](#Running_the_node_jetbot_controller)
 7. [Adding Launch File to jetbot_control_node](#Adding_Launch_File_to_jetbot_control_node)
 8. [Building the workshop scenario](#building_the_workshop_scenario)
+9. [Master Synchronization and Discovery for multi-robot system](#multi_robot)
 
 ## Create a New ROS Package for JetBot Control Node
 
@@ -612,4 +613,42 @@ To add a new launch file to your package, follow these steps:
     > Caution!!!! JetBot will physically move , make sure it has enough space to move around.
 
 * To stop the node, press `Ctrl+C` in the terminal where the node is running.
+
+<a name="multi_robot"></a>
+
+### Master Synchronization and Discovery for multi-robot system
+
+Master synchronization and discovery are key aspects in multi-robot ROS systems, allowing multiple ROS Masters to communicate and exchange information.
+
+`Master Synchronization:` This process ensures data consistency across different ROS Masters. A popular package for this in ROS Melodic is `multimaster_fkie`.
+
+`Master Discovery:` This process allows a ROS Master to discover other Masters in the system. It's achieved through a discovery protocol and also facilitated by `multimaster_fkie`.
+
+To use `multimaster_fkie`:
+
+1. Install the package:
+
+```bash
+    sudo apt-get install ros-melodic-multimaster-fkie
+```
+
+2. Launch a new terminal for  `roscore`:
+
+```bash
+    roscore
+```
+
+3. Launch a new terminal for the `master_discovery_fkie` node:
+
+```bash
+    rosrun master_discovery_fkie master_discovery
+```
+
+4. Launch a new terminal for the `master_sync_fkie` node:
+
+```bash
+    rosrun master_sync_fkie master_sync
+```
+
+With `multimaster_fkie`, ROS systems can effectively behave as a single system even when distributed across multiple machines or robots.
 
