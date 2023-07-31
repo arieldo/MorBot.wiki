@@ -281,6 +281,7 @@ wget http://pjreddie.com/media/files/yolov3-tiny.weights
 ```
 roslaunch yolov3_pytorch_ros detector.launch image_topic:=/your/image/topic
 ```
+* in our case : /camera/image_raw
 
 You can also try out the `yolov3-tiny.weights` by simply passing in different arguments at launch. This is the recommended usage on a CPU for dramatically increased framerate with slightly reduced performance:
 
