@@ -250,7 +250,7 @@ use the python standard `requirements.txt` file to install the dependencies as w
 
 ```bash
 cd ~/MorBot/morbot_ros/morbot_ws/src/yolov3_pytorch_ros
-sudo python3.6 -n pip install -r requirements.txt
+python3.6 -m pip install -r requirements.txt
 ```
 
 ## Installation
