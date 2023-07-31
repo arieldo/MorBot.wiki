@@ -7,6 +7,7 @@ In this tutorial, we are going to create a ROS node that captures images from a 
 2. [Creating camera publish node](#camera_publish)
 3. [Installing the Web Video Server](#Web_Video_Server)
 4. [Create a New Launch File](#Launch)
+5. [Yolov3 with Pytorch and ROS](#yolov3_pytorch_ros)
 
 ## Create a New ROS Package for JetBot Control Node
 
@@ -227,7 +228,8 @@ This launch file launches the `camera_publisher.py` node and the `web_video_serv
     rostopic echo /camera/image_raw
 ```
 
-# yolov3_pytorch_ros
+<a name="yolov3_pytorch_ros"></a>
+# Yolov3 with Pytorch and ROS
 
 Implementing the `YOLO3` Object Detection
 
