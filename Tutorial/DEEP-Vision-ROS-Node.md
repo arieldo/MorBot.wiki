@@ -300,15 +300,15 @@ Alternatively you can modify the parameters in the [launch file](launch/detector
 
 * **`weights_name`** (string)
 
-    Weights to be used from the [models](models) folder.
+    Weights to be used from the `models`folder.
 
 * **`config_name`** (string)
 
-    The name of the configuration file in the [config](config) folder. Use `yolov3.cfg` for YOLOv3, `yolov3-tiny.cfg` for tiny YOLOv3, and `yolov3-voc.cfg` for YOLOv3-VOC.
+    The name of the configuration file in the `config` folder. Use `yolov3.cfg` for YOLOv3, `yolov3-tiny.cfg` for tiny YOLOv3, and `yolov3-voc.cfg` for YOLOv3-VOC.
 
 * **`classes_name`** (string)
 
-    The name of the file for the detected classes in the [classes](classes) folder. Use `coco.names` for COCO, and `voc.names` for VOC.
+    The name of the file for the detected classes in the `classes` folder. Use `coco.names` for COCO, and `voc.names` for VOC.
 
 * **`publish_image`** (bool)
 
