@@ -9,7 +9,7 @@ In this tutorial, we are going to create a ROS node that captures images from a 
 4. [Create a New Launch File](#Launch)
 5. [Yolov3 with Pytorch and ROS](#yolov3_pytorch_ros)
 
-## Create a New ROS Package for JetBot Control Node
+## Create a New ROS Package for Camera publishing Node
 
 <a name="Prerequisites"></a>
 ### Prerequisites
