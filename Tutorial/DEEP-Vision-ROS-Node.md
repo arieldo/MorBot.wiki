@@ -24,7 +24,7 @@ In this tutorial, we are going to create a ROS node that captures images from a 
 <a name="camera_publish"></a>
 ### Creating camera publish node
 
-1. Create a new package named `camera_publisher` inside your workspace directory (`~/MorBot/morbot_ros/morbot_ws/src`):
+1. Create a new package named `camera_publish` inside your workspace directory (`~/MorBot/morbot_ros/morbot_ws/src`):
 
 ```bash
     cd ~/MorBot/morbot_ros/morbot_ws/src
