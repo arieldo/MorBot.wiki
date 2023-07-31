@@ -259,6 +259,7 @@ Aftre making sure the required dependencies are installed following the instruct
 
 ```bash
 cd ~/MorBot/morbot_ros/morbot_ws
+find ~/MorBot/morbot_ros/morbot_ws/src/yolov3_pytorch_ros/msg -name '._*' -type f -delete
 catkin_make 
 source devel/setup.bash
 ```
