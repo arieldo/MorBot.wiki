@@ -213,15 +213,18 @@ rosrun web_video_server web_video_server
 
 3. <b> The ``camera_publisher.launch``</b>
 
-This launch file launches the `camera_publisher.py` node and the `web_video_server` node.
+This launch file launches the `camera_publisher.py` node and the `web_video_server` node and Set the camera based on the `camera_type` parameter .
+
+* `jetbot` OR `webcam`
 
 ```xml
 <launch>
-  <!-- Start the web_video_server -->
-  <node name="web_video_server" pkg="web_video_server" type="web_video_server" output="screen"  args="8080"/>
+  <node name="camera_publisher" pkg="camera_publish" type="camera_publisher.py" output="screen">
+    <param name="camera_type" value="jetbot" /> <!-- or "jetbot" -->
+  </node>
 
-  <!-- Start the camera publisher -->
-  <node name="camera_publisher" pkg="camera_publish" type="camera_publisher.py" output="screen" />
+  <!-- Start the web_video_server -->
+  <node name="web_video_server" pkg="web_video_server" type="web_video_server" output="screen" />
 </launch>
 
 ```
@@ -229,8 +232,6 @@ This launch file launches the `camera_publisher.py` node and the `web_video_serv
 4. Run the launch file:
 
 ```bash
-    cd ~/MorBot/morbot_ros/morbot_ws
-    source devel/setup.bash
     roslaunch camera_publish camera_publisher.launch
 ```
 
