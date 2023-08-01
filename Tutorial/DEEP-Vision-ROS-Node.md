@@ -293,7 +293,7 @@ source devel/setup.bash
 
 By default during the build the following pre-trained weights are downloaded:
 
-```
+```bash
 # download yolov3.weights
 wget http://pjreddie.com/media/files/yolov3.weights
 # dowload yolov3-tiny.weights
@@ -302,7 +302,15 @@ wget http://pjreddie.com/media/files/yolov3-tiny.weights
 
 2. The default settings (using `yolov3.weights`) in the `launch/detector.launch` file should work, all you should have to do is change the image topic you would like to subscribe to:
 
+<b> make sure camera_publisher is runing </b>
+IF not : 
+
+```bash
+roslaunch camera_publish camera_publisher.launch
 ```
+AND run : 
+
+```bash
 roslaunch yolov3_pytorch_ros detector.launch image_topic:=/your/image/topic
 ```
 * in our case : /camera/image_raw
@@ -311,7 +319,7 @@ roslaunch yolov3_pytorch_ros detector.launch image_topic:=/your/image/topic
 
 You can also try out the `yolov3-tiny.weights` by simply passing in different arguments at launch. This is the recommended usage on a CPU for dramatically increased framerate with slightly reduced performance:
 
-```
+```bash
 roslaunch yolov3_pytorch_ros detector.launch image_topic:=/your/image/topic config_name:=yolov3-tiny.cfg weights_name:=yolov3-tiny.weights confidence:=0.1
 ```
 
