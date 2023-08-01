@@ -99,11 +99,20 @@ def capture_and_publish():
     # Initialize the node
     rospy.init_node('camera_publisher', anonymous=True)
 
+    # Get the camera type from parameter server
+    camera_type = rospy.get_param('~camera_type', 'webcam')
+
     # Initialize CvBridge
     bridge = CvBridge()
 
-    # Open the camera
-    cap = cv2.VideoCapture(gstreamer_pipeline(flip_method=0), cv2.CAP_GSTREAMER)  # replace 0 with the index of the camera
+    # Open the camera based on the camera_type parameter
+    if camera_type == 'jetbot':
+        cap = cv2.VideoCapture(gstreamer_pipeline(flip_method=0), cv2.CAP_GSTREAMER)
+    elif camera_type == 'webcam':
+        cap = cv2.VideoCapture(1) # Change '1' as necessary to match your system's camera index
+    else:
+        rospy.logerr('Invalid camera_type. Please use either "jetbot" or "webcam".')
+        return
 
     rate = rospy.Rate(50)  # 50 Hz
     while not rospy.is_shutdown():
@@ -134,57 +143,21 @@ if __name__ == '__main__':
     except rospy.ROSInterruptException:
         pass
 
-
-
 ```
-
-<b>IF you use USB Webcam :</b> 
-
-```python
-#!/usr/bin/env python
-import rospy
-from sensor_msgs.msg import Image
-from cv_bridge import CvBridge
-import cv2
-
-def talker():
-    pub = rospy.Publisher('camera/image_raw', Image, queue_size=10)
-    rospy.init_node('usb_cam_publisher', anonymous=True)
-    rate = rospy.Rate(50) # 50Hz
-    cap = cv2.VideoCapture(1) # Change '0' as necessary to match your system's camera index
-    bridge = CvBridge()
-
-    while not rospy.is_shutdown():
-        ret, frame = cap.read()
-        if ret == True:
-            ros_img_msg = bridge.cv2_to_imgmsg(frame, "bgr8")
-            pub.publish(ros_img_msg)
-            rate.sleep()
-
-if __name__ == '__main__':
-    try:
-        talker()
-    except rospy.ROSInterruptException:
-        pass
-
-```
-
-
-
-
-
 5. Build the package:
 
 ```bash
     cd ~/MorBot/morbot_ros/morbot_ws
     catkin_make
+    source devel/setup.bash
 ```
 
-6. Run the node:
+6. Set the camera based on the camera_type parameter and Run the node:
+
+* `jetbot` OR `webcam`
 
 ```bash
-    cd ~/MorBot/morbot_ros/morbot_ws
-    source devel/setup.bash
+    rosparam set /camera_publisher/camera_type 'camera_type_value' 
     rosrun camera_publish camera_publisher.py
 ```
 
