@@ -279,7 +279,7 @@ python3.6 -m pip install -r requirements.txt
 Aftre making sure the required dependencies are installed following the instructions above, navigate to your catkin workspace and run:
 
 ```bash
-cd ~/MorBot/morbot_ros/morbot_ws/src/yolov3_pytorch_ros
+cd ~/MorBot/morbot_ros/morbot_ws/src/yolov3_pytorch_ros/src/yolov3_pytorch_ros
 sudo chmod 777 detector.py
 cd ~/MorBot/morbot_ros/morbot_ws
 find ~/MorBot/morbot_ros/morbot_ws/src/yolov3_pytorch_ros/msg -name '._*' -type f -delete
