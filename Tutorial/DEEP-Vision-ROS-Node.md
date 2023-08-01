@@ -132,6 +132,41 @@ if __name__ == '__main__':
 
 ```
 
+IF you use USB Webcam : 
+
+```python
+#!/usr/bin/env python
+import rospy
+from sensor_msgs.msg import Image
+from cv_bridge import CvBridge
+import cv2
+
+def talker():
+    pub = rospy.Publisher('camera/image_raw', Image, queue_size=10)
+    rospy.init_node('usb_cam_publisher', anonymous=True)
+    rate = rospy.Rate(50) # 50Hz
+    cap = cv2.VideoCapture(1) # Change '0' as necessary to match your system's camera index
+    bridge = CvBridge()
+
+    while not rospy.is_shutdown():
+        ret, frame = cap.read()
+        if ret == True:
+            ros_img_msg = bridge.cv2_to_imgmsg(frame, "bgr8")
+            pub.publish(ros_img_msg)
+            rate.sleep()
+
+if __name__ == '__main__':
+    try:
+        talker()
+    except rospy.ROSInterruptException:
+        pass
+
+```
+
+
+
+
+
 5. Build the package:
 
 ```bash
