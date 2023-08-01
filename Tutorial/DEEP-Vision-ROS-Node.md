@@ -25,6 +25,12 @@ In this tutorial, we are going to create a ROS node that captures images from a 
 <a name="camera_publish"></a>
 ### Creating camera publish node
 
+* install cv bridge :
+
+```bash
+sudo apt-get install ros-melodic-cv-bridge
+```
+
 1. Create a new package named `camera_publish` inside your workspace directory (`~/MorBot/morbot_ros/morbot_ws/src`):
 
 ```bash
@@ -232,7 +238,7 @@ This launch file launches the `camera_publisher.py` node and the `web_video_serv
 4. Run the launch file:
 
 ```bash
-    roslaunch camera_publish camera_publisher.launch
+    roslaunch camera_publish camera_web_pub.launch
 ```
 
 5. Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/camera/image_raw` to view the camera images.
