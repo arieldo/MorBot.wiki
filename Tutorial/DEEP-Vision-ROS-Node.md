@@ -239,7 +239,7 @@ This launch file launches the `camera_publisher.py` node and the `web_video_serv
 
 ```bash
     roslaunch camera_publish camera_publisher.launch
-    ```
+```
 
 5. Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/camera/image_raw` to view the camera images.
 
