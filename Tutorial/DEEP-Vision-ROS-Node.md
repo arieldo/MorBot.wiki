@@ -58,7 +58,7 @@ Make the script executable:
 This script captures images from a Jetbot camera using the `gstreamer_pipeline` function and publishes these `images` to the `/camera/image_raw` ROS topic.
 
 ```python
-#!/usr/bin/env python3
+#!/usr/bin/env python
 import rospy
 from sensor_msgs.msg import Image
 from cv_bridge import CvBridge, CvBridgeError
@@ -105,18 +105,22 @@ def capture_and_publish():
     # Open the camera
     cap = cv2.VideoCapture(gstreamer_pipeline(flip_method=0), cv2.CAP_GSTREAMER)  # replace 0 with the index of the camera
 
-    rate = rospy.Rate(10)  # 10 Hz
+    rate = rospy.Rate(50)  # 50 Hz
     while not rospy.is_shutdown():
         # Capture frame-by-frame
         ret, frame = cap.read()
 
-        # Convert the image to a ROS Image message
-        try:
-            msg = bridge.cv2_to_imgmsg(frame, "bgr8")
-        except CvBridgeError as e:
-            print(e)
+        # Check if a valid frame was returned
+        if ret:
+            # Convert the image to a ROS Image message
+            try:
+                msg = bridge.cv2_to_imgmsg(frame, "bgr8")
+            except CvBridgeError as e:
+                print(e)
+            else:
+                pub.publish(msg)
         else:
-            pub.publish(msg)
+            print("Failed to capture frame")
 
         rate.sleep()
 
@@ -130,9 +134,11 @@ if __name__ == '__main__':
     except rospy.ROSInterruptException:
         pass
 
+
+
 ```
 
-IF you use USB Webcam : 
+<b>IF you use USB Webcam :</b> 
 
 ```python
 #!/usr/bin/env python
@@ -318,6 +324,8 @@ wget http://pjreddie.com/media/files/yolov3-tiny.weights
 roslaunch yolov3_pytorch_ros detector.launch image_topic:=/your/image/topic
 ```
 * in our case : /camera/image_raw
+
+3. Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/detections_image_topic` to view the camera `detections`
 
 You can also try out the `yolov3-tiny.weights` by simply passing in different arguments at launch. This is the recommended usage on a CPU for dramatically increased framerate with slightly reduced performance:
 
