@@ -19,6 +19,7 @@ You will also copy From the MorBot git repository or create a ``jetbot_controlle
 6. [Running the jetbot_controller node](#Running_the_node_jetbot_controller)
 7. [Adding Launch File to jetbot_control_node](#Adding_Launch_File_to_jetbot_control_node)
 8. [Building the workshop scenario](#building_the_workshop_scenario)
+9. [AI driver for jetbot workshop scenario](#AI-driver)
 
 ## Create a New ROS Package for JetBot Control Node
 
@@ -613,3 +614,376 @@ To add a new launch file to your package, follow these steps:
 
 * To stop the node, press `Ctrl+C` in the terminal where the node is running.
 
+
+<a name="AI-driver"></a>
+## building AI driver scenarios for jetbot 
+
+Let's create an AI driver scenario for Jetbot using ROS, detectNet, and several additional scripts.
+
+### Overview 
+
+The basic idea is to use the camera feed from the `Jetbot`, perform `object detection` on the images using `detectNet`, and then move the `Jetbot` based on the `detected objects` positions.
+
+`AI_driver`: This is a new Python script that subscribes to the detection results and calculates the required movement commands for the Jetbot. It then publishes these commands on the cmd_vel topic. Here's a brief explanation of the code:
+
+`detections_callback(data):` This function is the callback for the object detection results topic. It processes each detection and calculates the required movement commands to make the Jetbot follow the detected object. It publishes these commands on the `cmd_vel` topic.
+
+`size_callback(data):` This function is the callback for the image size topic. It updates the global `image_width` and `image_height` variables each time a new message arrives.
+
+`listener():` This is the main function of the script. It initializes a ROS node, defines the publishers and subscribers, and starts the ROS event loop.
+
+### Prerequisites
+
+- DetectNet [ROS Node](Detectnet-ROS)
+- Jetbot Camera publishing [package](Jetbot-Camera-ROS)
+
+1. create a New workshop Python file named `ai_driver.py`:
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop/scripts
+    touch ai_driver.py
+```
+
+Make the script executable:
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop/scripts
+    chmod +x ai_driver.py
+```
+
+2. <b>The ``ai_driver.py``</b>
+
+```python
+
+#!/usr/bin/env python
+
+import rospy
+from vision_msgs.msg import Detection2DArray
+from std_msgs.msg import Int32MultiArray
+from geometry_msgs.msg import Twist
+
+def detections_callback(data):
+    global cmd_vel_pub, target_id, image_width, image_height
+
+    # Assume no detection at first
+    detection_found = False
+
+    for detection in data.detections:
+
+        # Ensure we only follow the specified target_id
+        if detection.results[0].id != target_id:
+            continue
+
+        # rospy.loginfo('       Cente_x: %s', detection.bbox.center.x)
+        # rospy.loginfo('       size_x: %s', detection.bbox.size_x)        
+        # rospy.loginfo('       size_y: %s', detection.bbox.size_y)
+        
+
+        twist = Twist()
+
+        # Calculate the error as the distance of the object's center from the image's center
+        error = detection.bbox.center.x - image_width / 2
+
+        # Control gain
+        Kp = 0.0005  # Lowered for slower movements
+
+        # Calculate the angular speed with a proportional control
+        twist.angular.z = -Kp * error
+
+        # Calculate the distance error as the difference of the size of the bounding box from a desired size
+        # Use the mean of the width and height of the bounding box
+        bbox_size = (detection.bbox.size_x + detection.bbox.size_y) / 2
+        desired_size = image_width * 0.4  # let's say we want the object to take up SOME% of the image width 
+        size_error = bbox_size - desired_size
+
+        # Proportional control for forward speed
+        Kp_distance = 0.0009  # Lowered for slower movements
+        twist.linear.x = -Kp_distance * size_error
+
+        # print(twist.linear.x , twist.angular.z)
+
+        cmd_vel_pub.publish(twist)
+
+        # Detection was found
+        detection_found = True
+
+    # If no detection was found, stop the robot
+    if not detection_found:
+        twist = Twist()
+        cmd_vel_pub.publish(twist)
+
+
+
+
+def size_callback(data):
+    global image_width, image_height
+
+    image_width, image_height = data.data
+
+    # rospy.loginfo('Image size: %s', data.data)
+
+def listener():
+    global cmd_vel_pub, image_width, image_height, target_id
+
+    rospy.init_node('detection_listener', anonymous=True)
+
+    image_width = 0
+    image_height = 0
+
+    # Fetch the target_id parameter, defaulting to 0 if it's not set
+    target_id = rospy.get_param("~target_id", 1) # from list ssd_coco_labels.txt
+
+    cmd_vel_pub = rospy.Publisher('cmd_vel', Twist, queue_size=1)
+
+    rospy.Subscriber('/detections/info', Detection2DArray, detections_callback)
+    rospy.Subscriber('/image_size', Int32MultiArray, size_callback)
+    rospy.spin()
+
+if __name__ == '__main__':
+    listener()
+
+
+##################### more controls ##################
+
+
+#  if detection.bbox.center.x < image_width / 2:
+#             # Move left
+#             twist.angular.z = 0.1
+#         elif detection.bbox.center.x > image_width / 2:
+#             # Move right
+#             twist.angular.z = -0.1
+
+#######################################################
+
+```
+
+* Make the script executable:
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop/scripts
+    chmod +x ai_driver.py
+```
+
+3. Build the package
+    
+    ```bash
+        cd ~/MorBot/morbot_ros/morbot_ws
+        catkin_make
+        source devel/setup.bash
+    ```
+
+* This AI driver scenario involves the coordination of multiple packages, so it is highly recommended to utilize a comprehensive launch file for a streamlined experience. Launch files in ROS allow you to start up multiple nodes at once and configure parameters, making it a valuable tool for complex systems.
+
+However, for tuning and development purposes, you can run the individual nodes separately.
+
+To Start it : 
+
+1. Launch a new terminal
+
+    ```bash
+    roscore
+    ```
+
+2. Launch a new terminal and Start the camera node:
+
+    ```bash
+    roslaunch camera_publisher camera_publisher.launch
+    ```
+
+3. Launch a new terminal and Start the detectNet node:
+
+    ```bash
+    roslaunch detectnet detectnet_ros.launch
+    ```
+
+4. Run the `ai_driver.py` node:
+
+Don't forget to set the target_id parameter before running the AI driver node if you want the robot to follow a specific object from the `ssd_coco_labels` list. 
+You can set the parameter using the command 
+
+```bash
+rosparam set /detection_listener/target_id <desired_id>
+```
+Run the `ai_driver.py`: 
+
+```bash
+    rosrun workshop ai_driver.py 
+```
+
+5. Test the node Twist message in the `/cmd_vel` topic 
+
+It's highly recommended to spend time fine-tuning the PID controller values. Manipulating these values will impact the responsiveness and stability of the robot's movements. By adjusting the proportional (P) gains, you can achieve the optimal balance for your specific scenario.
+
+To observe the effect of your changes, you can monitor the /cmd_vel topic using ROS's echo functionality. This will allow you to see the command velocity messages that are being published in real-time. Use the following command to do this:
+
+```bash
+    rostopic echo /cmd_vel
+```
+
+Also, adding logging of the linear and angular speeds can provide insight into the robot's planned movements. 
+Add a print statement to `ai_driver.py` script in `detections_callback(data)` as follows: 
+
+```python
+  print(twist.linear.x , twist.angular.z)
+```
+This will display the current linear and angular velocities being published, giving you an idea of how your PID adjustments are affecting the robot's planned movement.
+
+Please remember that it's always safer and often more practical to test and adjust these values in a simulation or a controlled environment before running the system on an actual robot. This way, you can avoid potential physical damages or unexpected behaviors. 
+
+It's highly recommended to spend time fine-tuning the PID controller values. Manipulating these values will impact the responsiveness and stability of the robot's movements. By adjusting the proportional (P) gains, you can achieve the optimal balance for your specific scenario.
+### Create a FTL FULL Demo Launch File
+
+The "Follow the Leader" (FTL) demo enables the Jetbot to track and follow a specific object (in this case, a person). To facilitate this demo, we'll create a launch file that incorporates all necessary ROS nodes.
+
+Start by creating a new launch file in the workshop scenario directory. This launch file will include the `camera_publisher`, `web_video_server`, `detectnet`, `AI_driver`, and `jetbot_controller` nodes.
+
+You'll need to set the `target_id` parameter to 1 for the AI_driver node within the launch file. This parameter corresponds to the ID for a `person` in the `ssd_coco_labels.txt` list.                                   
+
+1. Create a new launch file inside the `launch` directory. For example, create a launch file named `FTL_demo.launch`:
+
+```bash
+    cd launch
+    touch FTL_demo.launch
+```
+
+3. Open the launch file and write the XML code to configure the nodes and parameters you want to launch:
+
+```bash
+    <launch>
+    <!-- Start the camera_publisher node -->
+    <node name="camera_publisher" pkg="camera_publish" type="camera_publisher.py" output="screen">
+        <param name="camera_type" value="jetbot" /> <!-- "webcam" or "jetbot" -->
+    </node>
+
+    <!-- Start the web_video_server node -->
+    <node name="web_video_server" pkg="web_video_server" type="web_video_server" output="screen" />
+
+    <!-- Start the detectnet node -->
+    <node name="detectnet" pkg="detectnet" type="detectnet_ros_node.py" output="screen" />
+    
+    <!-- Start the AI_driver node -->
+    <node name="AI_driver" pkg="workshop" type="ai_driver.py" output="screen">
+        <!-- Set the desired ID (1 for a person) -->
+        <param name="target_id" value="1" />
+    </node>
+
+    <!-- Start the jetbot_controller node -->
+    <node name="jetbot_controller" pkg="jetbot_control_node" type="jetbot_controller.py" output="screen" />
+</launch>
+
+```
+
+4. Save the launch file and close the editor.
+
+5. Build your package again using the catkin_make command:
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws
+    catkin_make
+    source devel/setup.bash
+```
+
+6. Run the launch file using the roslaunch command:
+
+```bash
+    roslaunch workshop FTL_demo.launch
+```
+7. Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/detections/overlay` to view the camera `detections`
+
+8. To stop the launch file, press `Ctrl+C` in the terminal where the launch file is running.
+    > Caution!!!! JetBot will physically move , make sure it has enough space to move around.
+
+## Class ID List for ssd coco labels
+
+| Class ID | Class Name |
+| --- | --- |
+| 1 | person |
+| 2 | bicycle |
+| 3 | car |
+| 4 | motorcycle |
+| 5 | airplane |
+| 6 | bus |
+| 7 | train |
+| 8 | truck |
+| 9 | boat |
+| 10 | traffic light |
+| 11 | fire hydrant |
+| 12 | street sign |
+| 13 | stop sign |
+| 14 | parking meter |
+| 15 | bench |
+| 16 | bird |
+| 17 | cat |
+| 18 | dog |
+| 19 | horse |
+| 20 | sheep |
+| 21 | cow |
+| 22 | elephant |
+| 23 | bear |
+| 24 | zebra |
+| 25 | giraffe |
+| 26 | hat |
+| 27 | backpack |
+| 28 | umbrella |
+| 29 | shoe |
+| 30 | eye glasses |
+| 31 | handbag |
+| 32 | tie |
+| 33 | suitcase |
+| 34 | frisbee |
+| 35 | skis |
+| 36 | snowboard |
+| 37 | sports ball |
+| 38 | kite |
+| 39 | baseball bat |
+| 40 | baseball glove |
+| 41 | skateboard |
+| 42 | surfboard |
+| 43 | tennis racket |
+| 44 | bottle |
+| 45 | plate |
+| 46 | wine glass |
+| 47 | cup |
+| 48 | fork |
+| 49 | knife |
+| 50 | spoon |
+| 51 | bowl |
+| 52 | banana |
+| 53 | apple |
+| 54 | sandwich |
+| 55 | orange |
+| 56 | broccoli |
+| 57 | carrot |
+| 58 | hot dog |
+| 59 | pizza |
+| 60 | donut |
+| 61 | cake |
+| 62 | chair |
+| 63 | couch |
+| 64 | potted plant |
+| 65 | bed |
+| 66 | mirror |
+| 67 | dining table |
+| 68 | window |
+| 69 | desk |
+| 70 | toilet |
+| 71 | door |
+| 72 | tv |
+| 73 | laptop |
+| 74 | mouse |
+| 75 | remote |
+| 76 | keyboard |
+| 77 | cell phone |
+| 78 | microwave |
+| 79 | oven |
+| 80 | toaster |
+| 81 | sink |
+| 82 | refrigerator |
+| 83 | blender |
+| 84 | book |
+| 85 | clock |
+| 86 | vase |
+| 87 | scissors |
+| 88 | teddy bear |
+| 89 | hair drier |
+| 90 | toothbrush |
