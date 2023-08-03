@@ -778,25 +778,13 @@ However, for tuning and development purposes, you can run the individual nodes s
 
 To Start it : 
 
-1. Launch a new terminal
-
-    ```bash
-    roscore
-    ```
-
-2. Launch a new terminal and Start the camera node:
-
-    ```bash
-    roslaunch camera_publisher camera_publisher.launch
-    ```
-
-3. Launch a new terminal and Start the detectNet node:
+1. Launch a new terminal and Start the detectNet node:
 
     ```bash
     roslaunch detectnet detectnet_ros.launch
     ```
 
-4. Run the `ai_driver.py` node:
+2. Run the `ai_driver.py` node:
 
 Don't forget to set the target_id parameter before running the AI driver node if you want the robot to follow a specific object from the `ssd_coco_labels` list. 
 You can set the parameter using the command 
