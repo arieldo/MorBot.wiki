@@ -26,7 +26,7 @@ In this tutorial, we are going to create a ROS package for object detection usin
 
 These ROS nodes use the DNN objects from the jetson-inference project (aka Hello AI World).
 
-To build and install jetson-inference, see this page or run the commands below:
+To build and install jetson-inference, run the commands below:
 
 ```bash
 sudo apt-get install ros-melodic-image-transport ros-melodic-vision-msgs
