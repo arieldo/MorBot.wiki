@@ -92,19 +92,23 @@ This Python script for object detection using the SSD MobileNet V2 model.
 import sys
 import rospy
 import cv2
-import numpy as np
 import argparse
-
 from cv_bridge import CvBridge, CvBridgeError
 from sensor_msgs.msg import Image
 from vision_msgs.msg import Detection2DArray
 from std_msgs.msg import Int32MultiArray
-from vision_msgs.msg import Detection2DArray, Detection2D, BoundingBox2D, ObjectHypothesisWithPose
-from geometry_msgs.msg import Pose2D, Vector3
 
-import jetson.utils
 from jetson_inference import detectNet 
 from jetson_utils import videoSource, videoOutput, Log
+import jetson.utils
+
+from vision_msgs.msg import Detection2DArray, Detection2D, BoundingBox2D, ObjectHypothesisWithPose
+from geometry_msgs.msg import Pose2D, Vector3
+import std_msgs.msg
+from cv_bridge import CvBridge, CvBridgeError
+import cv2
+import numpy as np
+from geometry_msgs.msg import Vector3
 
 bridge = CvBridge()
 
@@ -204,6 +208,7 @@ def main(args):
 
 if __name__ == '__main__':
     main(sys.argv)
+
 
 ```
 
