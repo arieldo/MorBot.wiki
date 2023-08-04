@@ -19,7 +19,7 @@ You will also copy From the MorBot git repository or create a ``jetbot_controlle
 6. [Running the jetbot_controller node](#Running_the_node_jetbot_controller)
 7. [Adding Launch File to jetbot_control_node](#Adding_Launch_File_to_jetbot_control_node)
 8. [Building the workshop scenario](#building_the_workshop_scenario)
-9. [AI driver for jetbot workshop scenario](#AI-driver)
+9. [AI driver for jetbot workshop scenario](#AI_driver)
 
 ## Create a New ROS Package for JetBot Control Node
 
@@ -615,7 +615,7 @@ To add a new launch file to your package, follow these steps:
 * To stop the node, press `Ctrl+C` in the terminal where the node is running.
 
 
-<a name="AI-driver"></a>
+<a name="AI_driver"></a>
 ## building AI driver scenarios for jetbot 
 
 Let's create an AI driver scenario for Jetbot using ROS, detectNet, and several additional scripts.
@@ -654,7 +654,6 @@ Make the script executable:
 2. <b>The ``ai_driver.py``</b>
 
 ```python
-
 #!/usr/bin/env python
 
 import rospy
@@ -711,8 +710,6 @@ def detections_callback(data):
     if not detection_found:
         twist = Twist()
         cmd_vel_pub.publish(twist)
-
-
 
 
 def size_callback(data):
@@ -773,59 +770,13 @@ if __name__ == '__main__':
     ```
 
 * This AI driver scenario involves the coordination of multiple packages, so it is highly recommended to utilize a comprehensive launch file for a streamlined experience. Launch files in ROS allow you to start up multiple nodes at once and configure parameters, making it a valuable tool for complex systems.
-
-However, for tuning and development purposes, you can run the individual nodes separately.
-
-To Start it : 
-
-1. Launch a new terminal and Start the detectNet node:
-
-    ```bash
-    roslaunch detectnet detectnet_ros.launch
-    ```
-
-2. Run the `ai_driver.py` node:
-
-Don't forget to set the target_id parameter before running the AI driver node if you want the robot to follow a specific object from the `ssd_coco_labels` list. 
-You can set the parameter using the command 
-
-```bash
-rosparam set /detection_listener/target_id <desired_id>
-```
-Run the `ai_driver.py`: 
-
-```bash
-    rosrun workshop ai_driver.py 
-```
-
-5. Test the node Twist message in the `/cmd_vel` topic 
-
-It's highly recommended to spend time fine-tuning the PID controller values. Manipulating these values will impact the responsiveness and stability of the robot's movements. By adjusting the proportional (P) gains, you can achieve the optimal balance for your specific scenario.
-
-To observe the effect of your changes, you can monitor the /cmd_vel topic using ROS's echo functionality. This will allow you to see the command velocity messages that are being published in real-time. Use the following command to do this:
-
-```bash
-    rostopic echo /cmd_vel
-```
-
-Also, adding logging of the linear and angular speeds can provide insight into the robot's planned movements. 
-Add a print statement to `ai_driver.py` script in `detections_callback(data)` as follows: 
-
-```python
-  print(twist.linear.x , twist.angular.z)
-```
-This will display the current linear and angular velocities being published, giving you an idea of how your PID adjustments are affecting the robot's planned movement.
-
-Please remember that it's always safer and often more practical to test and adjust these values in a simulation or a controlled environment before running the system on an actual robot. This way, you can avoid potential physical damages or unexpected behaviors. 
-
-It's highly recommended to spend time fine-tuning the PID controller values. Manipulating these values will impact the responsiveness and stability of the robot's movements. By adjusting the proportional (P) gains, you can achieve the optimal balance for your specific scenario.
 ### Create a FTL FULL Demo Launch File
 
 The "Follow the Leader" (FTL) demo enables the Jetbot to track and follow a specific object (in this case, a person). To facilitate this demo, we'll create a launch file that incorporates all necessary ROS nodes.
 
 Start by creating a new launch file in the workshop scenario directory. This launch file will include the `camera_publisher`, `web_video_server`, `detectnet`, `AI_driver`, and `jetbot_controller` nodes.
 
-You'll need to set the `target_id` parameter to 1 for the AI_driver node within the launch file. This parameter corresponds to the ID for a `person` in the `ssd_coco_labels.txt` list.                                   
+You'll need to set the `target_id` parameter to `1` for the `AI_driver` node within the launch file. This parameter corresponds to the ID for a `person` in the `ssd_coco_labels.txt` list.                                   
 
 1. Create a new launch file inside the `launch` directory. For example, create a launch file named `FTL_demo.launch`:
 
@@ -838,6 +789,9 @@ You'll need to set the `target_id` parameter to 1 for the AI_driver node within 
 
 ```bash
     <launch>
+    <!-- Argument for whether to include the jetbot_controller -->
+    <arg name="with_controller" default="false"/>
+
     <!-- Start the camera_publisher node -->
     <node name="camera_publisher" pkg="camera_publish" type="camera_publisher.py" output="screen">
         <param name="camera_type" value="jetbot" /> <!-- "webcam" or "jetbot" -->
@@ -855,12 +809,13 @@ You'll need to set the `target_id` parameter to 1 for the AI_driver node within 
         <param name="target_id" value="1" />
     </node>
 
-    <!-- Start the jetbot_controller node -->
-    <node name="jetbot_controller" pkg="jetbot_control_node" type="jetbot_controller.py" output="screen" />
+    <!-- Start the jetbot_controller node if with_controller argument is true -->
+    <group if="$(arg with_controller)">
+        <node name="jetbot_controller" pkg="jetbot_control_node" type="jetbot_controller.py" output="screen" />
+    </group>
 </launch>
 
 ```
-
 4. Save the launch file and close the editor.
 
 5. Build your package again using the catkin_make command:
@@ -869,12 +824,24 @@ You'll need to set the `target_id` parameter to 1 for the AI_driver node within 
     cd ~/MorBot/morbot_ros/morbot_ws
     catkin_make
     source devel/setup.bash
+    
 ```
+* It's highly recommended to spend time fine-tuning the PID controller values. Manipulating these values will impact the responsiveness and stability of the robot's movements. By adjusting the proportional (P) gains, you can achieve the optimal balance for your specific scenario.
+
+<b>By default</b>, this launch file does not activate the JetBot controller node. This means the robot won't physically move, but the cmd_vel topic will be published. This feature is particularly useful for fine-tuning and testing the system before physically running the robot.
+
+* For fine-tuning and testing run : 
+
+```bash
+    roslaunch workshop FTL_demo.launch with_controller:=false
+```
+
+After thoroughly testing and ensuring the system is ready for operation, you can enable the JetBot controller node to initiate physical movement. To do this, launch the system with the with_controller argument set to true:
 
 6. Run the launch file using the roslaunch command:
 
 ```bash
-    roslaunch workshop FTL_demo.launch
+roslaunch your_package your_launch_file.launch with_controller:=true
 ```
 7. Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/detections/overlay` to view the camera `detections`
 
