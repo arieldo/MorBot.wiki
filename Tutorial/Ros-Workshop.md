@@ -628,7 +628,7 @@ The basic idea is to use the camera feed from the `Jetbot`, perform `object dete
 
 `detections_callback(data):` This function is the callback for the object detection results topic. It processes each detection and calculates the required movement commands to make the Jetbot follow the detected object. It publishes these commands on the `cmd_vel` topic.
 
-`size_callback(data):` This function is the callback for the `camera feed` image size topic. It updates the global `image_width` and `image_height` variables each time a new message arrives.
+`size_callback(data):` This function is the callback for the `camera feed` from `camera_publisher` image size topic. It updates the global `image_width` and `image_height` variables each time a new message arrives.
 
 `listener():` This is the main function of the script. It initializes a ROS node, defines the publishers and subscribers, and starts the ROS event loop.
 
@@ -776,8 +776,6 @@ The "Follow the Leader" (FTL) demo enables the Jetbot to track and follow a spec
 
 Start by creating a new launch file in the workshop scenario directory. This launch file will include the `camera_publisher`, `web_video_server`, `detectnet`, `AI_driver`, and `jetbot_controller` nodes.
 
-You'll need to set the `target_id` parameter to `1` for the `AI_driver` node within the launch file. This parameter corresponds to the ID for a `person` in the `ssd_coco_labels.txt` list.                                   
-
 1. Create a new launch file inside the `launch` directory. For example, create a launch file named `FTL_demo.launch`:
 
 ```bash
@@ -826,6 +824,9 @@ You'll need to set the `target_id` parameter to `1` for the `AI_driver` node wit
     source devel/setup.bash
     
 ```
+
+* For FTL on `person` class , You'll need to set the `target_id` parameter to `1` for the `AI_driver` node within the launch file. This parameter corresponds to the ID for a `person` in the `ssd_coco_labels list` list (see blow).  
+
 * It's highly recommended to spend time fine-tuning the PID controller values. Manipulating these values will impact the responsiveness and stability of the robot's movements. By adjusting the proportional (P) gains, you can achieve the optimal balance for your specific scenario.
 
 <b>By default</b>, this launch file does not activate the JetBot controller node. This means the robot won't physically move, but the cmd_vel topic will be published. This feature is particularly useful for fine-tuning and testing the system before physically running the robot.
