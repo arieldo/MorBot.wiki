@@ -841,7 +841,7 @@ After thoroughly testing and ensuring the system is ready for operation, you can
 6. Run the launch file using the roslaunch command:
 
 ```bash
-roslaunch your_package your_launch_file.launch with_controller:=true
+roslaunch workshop FTL_demo.launch with_controller:=true
 ```
 7. Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/detections/overlay` to view the camera `detections`
 
