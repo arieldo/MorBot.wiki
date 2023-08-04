@@ -628,7 +628,7 @@ The basic idea is to use the camera feed from the `Jetbot`, perform `object dete
 
 `detections_callback(data):` This function is the callback for the object detection results topic. It processes each detection and calculates the required movement commands to make the Jetbot follow the detected object. It publishes these commands on the `cmd_vel` topic.
 
-`size_callback(data):` This function is the callback for the image size topic. It updates the global `image_width` and `image_height` variables each time a new message arrives.
+`size_callback(data):` This function is the callback for the `camera feed` image size topic. It updates the global `image_width` and `image_height` variables each time a new message arrives.
 
 `listener():` This is the main function of the script. It initializes a ROS node, defines the publishers and subscribers, and starts the ROS event loop.
 
@@ -728,7 +728,7 @@ def listener():
     image_height = 0
 
     # Fetch the target_id parameter, defaulting to 0 if it's not set
-    target_id = rospy.get_param("~target_id", 1) # from list ssd_coco_labels.txt
+    target_id = rospy.get_param("~target_id", None) # from list ssd_coco_labels.txt
 
     cmd_vel_pub = rospy.Publisher('cmd_vel', Twist, queue_size=1)
 
