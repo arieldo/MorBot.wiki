@@ -211,27 +211,6 @@ if __name__ == '__main__':
     source devel/setup.bash
 ```
 
-6. Run the node:
-
-<b> make sure camera_publisher is runing </b>
-IF not : 
-
-```bash
-roslaunch camera_publish camera_publisher.launch
-```
-And : 
-
-```bash
-    rosrun detectnet detectnet_ros_node.py
-```
-3. Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/detections/overlay` to view the camera `detections`
-
-4. Check the published images:
-
-```bash
-    rostopic echo /detections/info
-```
-
 <a name="Launch"></a>
 
 ### Create a New Launch File
