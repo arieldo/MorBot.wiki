@@ -52,10 +52,6 @@ Make the script executable:
 
 4. <b> The ``posenet_ros_node.py``</b>
 
-This script uses the `poseNet` class from the jetson-inference library to perform object detection on images received from the `/camera/image_raw` ROS topic. The detected objects are published to the `/detections/info` `Detection2DArray` ROS topic and `/detections/overlay` `Image` ROS topic.
-
-This Python script for object detection using the SSD MobileNet V2 model.
-
 ```python
 #!/usr/bin/env python
 
@@ -141,8 +137,159 @@ geometry_msgs/Point[] keypoints  # Array of 2D keypoints
 string[] keypoint_names          # Names of the keypoints (like "elbow", "knee", etc.)
 ```
 
-7. Add the custom message type to the `CMakeLists.txt` file:
+7. Configuring `CMakeLists.txt` for Custom ROS Messages : 
 
+To properly integrate custom messages into your ROS package, certain configurations in the `CMakeLists.txt` file are essential. This ensures that your message files are recognized and correctly processed during the build process.
+
+Follow these streamlined steps to ensure your custom messages are seamlessly integrated into your ROS package:
+
+    1. Open the Configuration File:
+        * Open the `CMakeLists.txt` file in your package directory (`~/MorBot/morbot_ros/morbot_ws/src/posenet`):
+
+        Launch your preferred text editor and open the CMakeLists.txt file from your ROS package directory.
+    
+    2. Locate Message Declarations:
+
+        Scroll or search for the section that resembles:
+
+        ```cmake
+        ## Generate messages in the 'msg' folder
+        # add_message_files(
+        #   FILES
+        #   Message1.msg
+        #   Message2.msg
+        # )
+        ```
+
+        3. Declare Your Custom Message:
+
+        * Uncomment the `add_message_files()` function and add your custom message file to the list of messages to be generated. For example, if your custom message file is named `Pose2DArray.msg`, the section should resemble:
+
+        ```cmake
+        ## Generate messages in the 'msg' folder
+        add_message_files(
+        FILES
+        Pose2DArray.msg
+        )
+        ```
+        4. Find Message Dependencies Section:
+        
+        * Continue scrolling or search for a section similar to:
+
+        ```cmake
+        ## Generate added messages and services with any dependencies listed here
+        # generate_messages(
+        #   DEPENDENCIES
+        #   geometry_msgs#   sensor_msgs#   std_msgs#   vision_msgs
+        # )
+        ```
+
+        5. Specify Message Dependencies:
+
+        * Uncomment the `generate_messages()` function and add your message dependencies to the list. For example, if your custom message file depends on the `geometry_msgs`, `sensor_msgs`, `std_msgs`, and `vision_msgs` packages, the section should resemble:
+
+        ```cmake
+        generate_messages(
+        DEPENDENCIES
+        geometry_msgs sensor_msgs std_msgs vision_msgs
+        )
+        ```
+
+* By following these steps, you ensure that your custom message Pose2DArray.msg and its dependencies will be recognized and processed correctly during the ROS package build.
+
+8. Configuring `package.xml` for Custom ROS Messages : 
+
+    1. Open the Configuration File:
+        * Open the `package.xml` file in your package directory (`~/MorBot/morbot_ros/morbot_ws/src/posenet`):
+
+        Launch your preferred text editor and open the package.xml file from your ROS package directory.
+    
+    2. Locate Message Declarations:
+
+        Scroll or search for the section that resembles:
+
+          ```xml
+        <build_depend>message_generation</build_depend>
+        <exec_depend>message_runtime</exec_depend>
+          ```
+    3. Uncomment the above section and modify it to include your custom message, like so: 
+
+        ```xml
+<?xml version="1.0"?>
+<package format="2">
+  <name>detectnet</name>
+  <version>0.0.0</version>
+  <description>The detectnet package</description>
+
+  <!-- One maintainer tag required, multiple allowed, one person per tag -->
+  <!-- Example:  -->
+  <!-- <maintainer email="jane.doe@example.com">Jane Doe</maintainer> -->
+  <maintainer email="jetbot@todo.todo">jetbot</maintainer>
+
+
+  <!-- One license tag required, multiple allowed, one license per tag -->
+  <!-- Commonly used license strings: -->
+  <!--   BSD, MIT, Boost Software License, GPLv2, GPLv3, LGPLv2.1, LGPLv3 -->
+  <license>TODO</license>
+
+
+  <!-- Url tags are optional, but multiple are allowed, one per tag -->
+  <!-- Optional attribute type can be: website, bugtracker, or repository -->
+  <!-- Example: -->
+  <!-- <url type="website">http://wiki.ros.org/detectnet</url> -->
+
+
+  <!-- Author tags are optional, multiple are allowed, one per tag -->
+  <!-- Authors do not have to be maintainers, but could be -->
+  <!-- Example: -->
+  <!-- <author email="jane.doe@example.com">Jane Doe</author> -->
+
+
+  <!-- The *depend tags are used to specify dependencies -->
+  <!-- Dependencies can be catkin packages or system dependencies -->
+  <!-- Examples: -->
+  <!-- Use depend as a shortcut for packages that are both build and exec dependencies -->
+  <!--   <depend>roscpp</depend> -->
+  <!--   Note that this is equivalent to the following: -->
+  <!--   <build_depend>roscpp</build_depend> -->
+  <!--   <exec_depend>roscpp</exec_depend> -->
+  <!-- Use build_depend for packages you need at compile time: -->
+<build_depend>message_generation</build_depend>
+  <!-- Use build_export_depend for packages you need in order to build against this package: -->
+  <!--   <build_export_depend>message_generation</build_export_depend> -->
+  <!-- Use buildtool_depend for build tool packages: -->
+  <!--   <buildtool_depend>catkin</buildtool_depend> -->
+  <!-- Use exec_depend for packages you need at runtime: -->
+<exec_depend>message_runtime</exec_depend>
+  <!-- Use test_depend for packages you need only for testing: -->
+  <!--   <test_depend>gtest</test_depend> -->
+  <!-- Use doc_depend for packages you need only for building documentation: -->
+  <!--   <doc_depend>doxygen</doc_depend> -->
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>geometry_msgs</build_depend>
+  <build_depend>rospy</build_depend>
+  <build_depend>sensor_msgs</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <build_depend>vision_msgs</build_depend>
+  <build_export_depend>geometry_msgs</build_export_depend>
+  <build_export_depend>rospy</build_export_depend>
+  <build_export_depend>sensor_msgs</build_export_depend>
+  <build_export_depend>std_msgs</build_export_depend>
+  <build_export_depend>vision_msgs</build_export_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>vision_msgs</exec_depend>
+
+
+  <!-- The export tag contains other, unspecified, tags -->
+  <export>
+    <!-- Other tools can request additional information be placed here -->
+
+  </export>
+</package>
+```
 
 * Build the package:
 
