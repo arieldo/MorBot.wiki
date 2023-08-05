@@ -754,12 +754,6 @@ if __name__ == '__main__':
 
 ```
 
-* Make the script executable:
-
-```bash
-    cd ~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop/scripts
-    chmod +x ai_driver.py
-```
 
 3. Build the package
     
@@ -779,7 +773,7 @@ Start by creating a new launch file in the workshop scenario directory. This lau
 1. Create a new launch file inside the `launch` directory. For example, create a launch file named `FTL_demo.launch`:
 
 ```bash
-    cd launch
+    cd ~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop/launch
     touch FTL_demo.launch
 ```
 
