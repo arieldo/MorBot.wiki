@@ -162,6 +162,7 @@ finally:
 ```
 
 <a name="Launch"></a>
+### Create a New Launch File
 1. Create a new directory named `launch` inside your package directory (`~/MorBot/morbot_ros/morbot_ws/src/ir_sensor`):
 
 ```bash
