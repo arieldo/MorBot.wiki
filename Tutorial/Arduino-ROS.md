@@ -142,6 +142,14 @@ finally:
 
 6. Run the node:
 
+* Open new terminal windows and run :
+
+```bash
+    roscore
+```
+
+* Open new terminal windows and run :
+
 ```bash
     sudo chmod 777 /dev/ttyUSB0
     rosrun ir_sensor ir_sensor_publisher.py
