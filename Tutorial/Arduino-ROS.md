@@ -155,6 +155,12 @@ finally:
     rosrun ir_sensor ir_sensor_publisher.py
 ```
 
+* Open new terminal windows and run :
+
+```bash
+    rostopic echo /sharp_ir_range
+```
+
 <a name="Launch"></a>
 1. Create a new directory named `launch` inside your package directory (`~/MorBot/morbot_ros/morbot_ws/src/ir_sensor`):
 
