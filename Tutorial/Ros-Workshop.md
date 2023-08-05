@@ -20,6 +20,7 @@ You will also copy From the MorBot git repository or create a ``jetbot_controlle
 7. [Adding Launch File to jetbot_control_node](#Adding_Launch_File_to_jetbot_control_node)
 8. [Building the workshop scenario](#building_the_workshop_scenario)
 9. [AI driver for jetbot workshop scenario](#AI_driver)
+10. ["Look Me In The Eyes" Scenarios for Jetbot](#lmite)
 
 ## Create a New ROS Package for JetBot Control Node
 
