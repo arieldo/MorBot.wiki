@@ -71,8 +71,8 @@ from geometry_msgs.msg import Point
 
 bridge = CvBridge()
 rospy.init_node('pose_estimation_node', anonymous=True)
-pub_overlay = rospy.Publisher("/detections/overlay", Image, queue_size=1)
-pub_poses = rospy.Publisher("/pose_estimations", Pose2DArray, queue_size=1)  # Publish custom message
+pub_overlay = rospy.Publisher("/pose_estimations/overlay", Image, queue_size=1)
+pub_poses = rospy.Publisher("/pose_estimations/info", Pose2DArray, queue_size=1)  # Publish custom message
 
 net = poseNet("resnet18-body", threshold=0.40)
 
@@ -256,12 +256,12 @@ Follow these streamlined steps to ensure your custom messages are seamlessly int
     roslaunch posenet posenet_ros.launch
 ```
 
-5. Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/detections/overlay` to view the camera `detections`
+5. Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/pose_estimations/overlay` to view the camera `pose_estimations`
 
 6. Check the published images:
 
 ```bash
-    rostopic echo /pose_estimations
+    rostopic echo /pose_estimations/info
 ```
 
 That's it! You have created a ROS package for object detection using poseNet.
