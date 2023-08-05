@@ -937,3 +937,257 @@ roslaunch workshop FTL_demo.launch with_controller:=true
 | 88 | teddy bear |
 | 89 | hair drier |
 | 90 | toothbrush |
+
+
+<a name="lmite"></a>
+## Building "Look Me In The Eyes" Scenarios for Jetbot using PoseNet
+
+### Introduction: 
+
+"Look Me In The Eyes" is an interesting scenario where you get your Jetbot to maintain its orientation to face you directly, regardless of where you move. This is achieved by using PoseNet to identify facial keypoints, and adjusting the bot's direction based on these keypoints.
+
+### Prerequisites
+
+- PoseNet [ROS Node](Posenet-ROS)
+- Jetbot Camera publishing [package](Jetbot-Camera-ROS)
+
+1. create a New workshop Python file named `face_control.py`:
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop/scripts
+    touch face_control.py
+```
+
+Make the script executable:
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop/scripts
+    chmod +x face_control.py
+```
+
+2. <b>The ``face_control.py``</b>
+
+```python
+#!/usr/bin/env python
+import rospy
+import time
+from posenet.msg import Pose2DArray
+from geometry_msgs.msg import Twist
+
+class FaceControlJetbot:
+    def __init__(self):
+        rospy.init_node('face_control_jetbot', anonymous=True)
+        self.cmd_pub = rospy.Publisher('/cmd_vel', Twist, queue_size=10)
+        self.subscriber = rospy.Subscriber('/pose_estimations/info', Pose2DArray, self.callback)
+
+        self.reference_center = {"x": None, "y": None}
+        self.center_points_sum = {"x": 0, "y": 0}
+        self.sample_count = 0
+        self.record_time = rospy.Duration(5)  # Record for 5 seconds
+        self.start_time = rospy.Time.now()
+
+        # Initializing the PID controller with arbitrary gains
+        # PID Controller parameters
+        self.kp = 0.005
+        self.ki = 0.0
+        self.kd = 0.0
+        self.previous_error = 0.0
+        self.integral = 0.0
+        self.max_output = 0.5
+        self.min_output = -0.5
+
+        # Deadzone for movement. If movement is within this range, do not move
+        self.deadzone_threshold = 5.0  # You can adjust this value
+
+
+        print("Node initialized. Starting to record reference points for 5 seconds...")
+
+    def compute_pid(self, error):
+        self.integral += error
+        derivative = error - self.previous_error
+        output = self.kp * error + self.ki * self.integral + self.kd * derivative
+        self.previous_error = error
+
+        return min(max(output, self.min_output), self.max_output)
+    
+    def scale_twist_value(self, movement):
+        """ Scale the control value based on the magnitude of the movement """
+        scaled_value = (abs(movement) / 100.0) * 0.5  # Scales the value such that maximum is 0.5
+        return min(scaled_value, 0.5)  # Cap the scaled value to a maximum of 0.5
+
+
+
+    def callback(self, data):
+        keypoints = data.keypoints
+        keypoint_names = data.keypoint_names
+        
+        # Extract positions of required keypoints
+        current_positions = {}
+        for i, name in enumerate(keypoint_names):
+            if name in ["nose", "left_eye", "right_eye"]:
+                current_positions[name] = keypoints[i]
+
+        # If none of the keypoints are detected, stop the robot.
+        if not current_positions:
+            print("Required keypoints not detected. Stopping the robot.")
+            twist = Twist()  # Default is zero velocities.
+            self.cmd_pub.publish(twist)
+            return
+
+        if rospy.Time.now() - self.start_time < self.record_time:
+            # Still in recording phase
+            self.sample_count += 1
+            for name, pos in current_positions.items():
+                self.center_points_sum["x"] += pos.x
+                self.center_points_sum["y"] += pos.y
+
+            print("Recording... Sample count: {}".format(self.sample_count))
+        else:
+            # Control phase
+            if self.reference_center["x"] is None: 
+                self.reference_center = {
+                    "x": self.center_points_sum["x"] / (self.sample_count * 3),  # 3 keypoints
+                    "y": self.center_points_sum["y"] / (self.sample_count * 3)
+                }
+                print("Reference center set to: {}".format(self.reference_center))
+                
+            current_center = {
+                "x": sum(pos.x for pos in current_positions.values()) / 3,
+                "y": sum(pos.y for pos in current_positions.values()) / 3
+            }
+
+           
+            # movement = current_center["x"] - self.reference_center["x"]
+            movement = self.reference_center["x"] - current_center["x"]
+
+            print("Current X: {}, Reference X: {}, Movement: {}".format(current_center["x"], self.reference_center["x"], movement))  # Diagnostic print
+
+            # Check if movement is within the deadzone
+            if abs(movement) < self.deadzone_threshold:
+                print("Robot is centered. No movement applied.")
+                self.cmd_pub.publish(Twist())  # Send zero velocities
+                return
+
+            control_value = self.compute_pid(movement)
+            print("Control Value after PID: ", control_value)
+
+            twist = Twist()
+            # Multiply the PID control value by the scaled value based on movement magnitude
+            twist.angular.z = control_value * self.scale_twist_value(movement)
+
+            if control_value < 0:
+                print("Detected movement to the left. Sending command to move left.")
+            elif control_value > 0:
+                print("Detected movement to the right. Sending command to move right.")
+                
+            self.cmd_pub.publish(twist)
+
+if __name__ == '__main__':
+    try:
+        time.sleep(11)
+        controller = FaceControlJetbot()
+        rospy.spin()
+    except rospy.ROSInterruptException:
+        pass
+
+```
+3. Build the package
+    
+    ```bash
+        cd ~/MorBot/morbot_ros/morbot_ws
+        catkin_make
+        source devel/setup.bash
+    ```
+
+#### Explanation of the Node:
+
+* Initialization:
+    - Define PID controller parameters to calculate how much the robot should adjust its orientation.
+    - Define a deadzone threshold to prevent the robot from moving when it is already centered.
+    - Initialize variables to store reference face positions and collect samples for 5 seconds at the start.
+
+* Callback:
+    - Extract the keypoints of interest (nose, left eye, right eye) from the PoseNet output.
+    - If none of the keypoints are detected, stop the robot.
+    - If in the recording phase, gather samples to calculate the reference center point.
+    - If in the control phase, calculate the movement required to center the robot, and apply PID control to calculate the angular velocity to send to the robot.
+    - Calculate the distance between each sample and the current position of the nose.
+    - Command the Jetbot to move using the `/cmd_vel` topic.
+
+### Create a LMITE FULL Demo Launch File
+
+"Look Me In The Eyes" is a fun and interactive way to showcase the power of PoseNet and ROS in robot-human interaction. With this foundation, there are numerous directions for enhancements, including gesture-based controls, distance tracking, and multi-person interactions.
+
+To facilitate this demo, we'll create a launch file that incorporates all necessary ROS nodes.
+
+Start by creating a new launch file in the workshop scenario directory. This launch file will include the `camera_publisher`, `web_video_server`, `posenet`, `face_control`, and `jetbot_controller` nodes.
+
+1. Create a new launch file inside the `launch` directory. For example, create a launch file named `LMITE_demo.launch`:
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop/launch
+    touch LMITE_demo.launch
+```
+
+3. Open the launch file and write the XML code to configure the nodes and parameters you want to launch:
+
+```bash
+<launch>
+    <!-- Argument for whether to include the jetbot_controller -->
+    <arg name="with_controller" default="false"/>
+
+    <!-- Start the camera_publisher node -->
+    <node name="camera_publisher" pkg="camera_publish" type="camera_publisher.py" output="screen">
+        <param name="camera_type" value="jetbot" /> <!-- "webcam" or "jetbot" -->
+    </node>
+
+    <!-- Start the web_video_server node -->
+    <node name="web_video_server" pkg="web_video_server" type="web_video_server" output="screen" />
+
+    <!-- Start the posenet node -->
+    <node name="posenet_node" pkg="posenet" type="posenet_ros_node.py" output="screen" />
+    
+    <!-- Start the AI_driver node -->
+    <node name="face_control" pkg="workshop" type="face_control.py" output="screen" />
+     
+    <!-- Start the jetbot_controller node if with_controller argument is true -->
+    <group if="$(arg with_controller)">
+        <node name="jetbot_controller" pkg="jetbot_control_node" type="jetbot_controller.py" output="screen" />
+    </group>
+</launch>
+
+```
+4. Save the launch file and close the editor.
+
+5. Build your package again using the catkin_make command:
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws
+    catkin_make
+    source devel/setup.bash
+    
+```
+
+
+* It's highly recommended to spend time fine-tuning the PID controller values. Manipulating these values will impact the responsiveness and stability of the robot's movements. By adjusting the proportional (P) gains, you can achieve the optimal balance for your specific scenario.
+
+<b>By default</b>, this launch file does not activate the JetBot controller node. This means the robot won't physically move, but the cmd_vel topic will be published. This feature is particularly useful for fine-tuning and testing the system before physically running the robot.
+
+* For fine-tuning and testing run : 
+
+```bash
+    roslaunch workshop LMITE_demo.launch with_controller:=false
+```
+
+After thoroughly testing and ensuring the system is ready for operation, you can enable the JetBot controller node to initiate physical movement. To do this, launch the system with the with_controller argument set to true:
+
+6. Run the launch file using the roslaunch command:
+
+```bash
+roslaunch workshop LMITE_demo.launch with_controller:=true
+```
+7. Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/pose_estimations/overlay` to view the camera `pose_estimations`
+
+8. To stop the launch file, press `Ctrl+C` in the terminal where the launch file is running.
+    > Caution!!!! JetBot will physically move , make sure it has enough space to move around.
+
