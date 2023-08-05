@@ -238,21 +238,15 @@ Follow these streamlined steps to ensure your custom messages are seamlessly int
 ```
 
 3. <b> The ``posenet_ros.launch``</b>
-* This file will be used to run all nodes needed for detection and classification of objects in an
-image stream. It will also run the web_video_server node to stream the camera images to a web browser.
-
-* See class_id list at the bottom
 
 ```xml
 <launch>
   <!-- Start the camera publisher -->
   <include file="$(find camera_publish)/launch/camera_publisher.launch" />
 
-  <!-- Start the object detection node -->
-  <node name="object_detection_node" pkg="posenet" type="posenet_ros_node.py" output="screen">
-    <param name="class_id" value="" />
-  </node>
-
+  <!-- Start the posenet node node -->
+  <node name="posenet_node" pkg="posenet" type="posenet_ros_node.py" output="screen" />
+  
 </launch>
 
 ```
