@@ -61,6 +61,12 @@ void loop() {
 <a name="ROS"></a>
 ### Setting up ROS
 
+*  First Installe pyserial library:
+
+```bash
+    pip3 install pyserial
+```
+
 1. Create a new package named `ir_sensor` inside your workspace directory (`~/MorBot/morbot_ros/morbot_ws/src`):
 
 ```bash
