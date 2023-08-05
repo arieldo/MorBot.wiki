@@ -143,10 +143,10 @@ To properly integrate custom messages into your ROS package, certain configurati
 
 Follow these streamlined steps to ensure your custom messages are seamlessly integrated into your ROS package:
 
-1. Open the Configuration File:
+* Open the Configuration File:
         * Open the `CMakeLists.txt` file in your package directory (`~/MorBot/morbot_ros/morbot_ws/src/posenet`):
 
-        Launch your preferred text editor and open the CMakeLists.txt file from your ROS package directory.
+    1. Launch your preferred text editor and open the CMakeLists.txt file from your ROS package directory.
     
     2. Locate Message Declarations:
 
@@ -161,7 +161,7 @@ Follow these streamlined steps to ensure your custom messages are seamlessly int
         # )
         ```
 
-        3. Declare Your Custom Message:
+    3. Declare Your Custom Message:
 
         * Uncomment the `add_message_files()` function and add your custom message file to the list of messages to be generated. For example, if your custom message file is named `Pose2DArray.msg`, the section should resemble:
 
@@ -172,7 +172,7 @@ Follow these streamlined steps to ensure your custom messages are seamlessly int
         Pose2DArray.msg
         )
         ```
-        4. Find Message Dependencies Section:
+    4. Find Message Dependencies Section:
         
         * Continue scrolling or search for a section similar to:
 
@@ -184,7 +184,7 @@ Follow these streamlined steps to ensure your custom messages are seamlessly int
         # )
         ```
 
-        5. Specify Message Dependencies:
+    5. Specify Message Dependencies:
 
         * Uncomment the `generate_messages()` function and add your message dependencies to the list. For example, if your custom message file depends on the `geometry_msgs`, `sensor_msgs`, `std_msgs`, and `vision_msgs` packages, the section should resemble:
 
