@@ -143,7 +143,7 @@ To properly integrate custom messages into your ROS package, certain configurati
 
 Follow these streamlined steps to ensure your custom messages are seamlessly integrated into your ROS package:
 
-    1. Open the Configuration File:
+1. Open the Configuration File:
         * Open the `CMakeLists.txt` file in your package directory (`~/MorBot/morbot_ros/morbot_ws/src/posenet`):
 
         Launch your preferred text editor and open the CMakeLists.txt file from your ROS package directory.
