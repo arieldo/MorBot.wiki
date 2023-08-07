@@ -229,3 +229,10 @@ if __name__ == '__main__':
 ```
 
 That's it! You have created a ROS package for semantic segmentation using segNet.
+
+## SUN RGB-D : 
+The SUN RGB-D dataset provides segmentation ground-truth for many indoor objects and scenes commonly found in office spaces and homes.
+
+The dataset contains 10,335 RGB-D images, where each image is annotated with:
+
+<a href="segmentation-sun-legend.jpg"><img src="images/segmentation-sun-legend.jpg" width="25%" height="auto"></a>
