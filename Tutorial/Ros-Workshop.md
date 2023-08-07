@@ -1336,7 +1336,7 @@ rospy.spin()
 
 "The Floor Is NOT Lava" scenario demonstrates the capability of modern robotics combined with deep learning to adapt to game-like scenarios, showing potential for more complex navigational and decision-making tasks in dynamic environments. Whether in a fun setting or real-world applications, the fusion of semantic segmentation with robotics promises exciting possibilities for the future.
 
-Start by creating a new launch file in the workshop scenario directory. This launch file will include the `camera_publisher`, `web_video_server`, `segnet`, `face_control`, and `jetbot_controller` nodes.
+Start by creating a new launch file in the workshop scenario directory. This launch file will include the `camera_publisher`, `web_video_server`, `segnet`, `seg_floor_drive`, and `jetbot_controller` nodes.
 
 1. Create a new launch file inside the `launch` directory. For example, create a launch file named `TFINL_demo.launch`:
 
