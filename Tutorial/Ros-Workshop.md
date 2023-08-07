@@ -841,6 +841,13 @@ Start by creating a new launch file in the workshop scenario directory. This lau
     rostopic echo /detections/info
 ```
 
+* Check the `cmd_vel`
+
+```bash
+    rostopic echo /cmd_vel
+```
+
+
 After thoroughly testing and ensuring the system is ready for operation, you can enable the JetBot controller node to initiate physical movement. To do this, launch the system with the with_controller argument set to true:
 
 6. Run the launch file using the roslaunch command:
@@ -1178,7 +1185,6 @@ Start by creating a new launch file in the workshop scenario directory. This lau
     
 ```
 
-
 * It's highly recommended to spend time fine-tuning the PID controller values. Manipulating these values will impact the responsiveness and stability of the robot's movements. By adjusting the proportional (P) gains, you can achieve the optimal balance for your specific scenario.
 
 <b>By default</b>, this launch file does not activate the JetBot controller node. This means the robot won't physically move, but the cmd_vel topic will be published. This feature is particularly useful for fine-tuning and testing the system before physically running the robot.
@@ -1189,6 +1195,18 @@ Start by creating a new launch file in the workshop scenario directory. This lau
     roslaunch workshop LMITE_demo.launch with_controller:=false
 ```
 * Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/pose_estimations/overlay` to view the camera `pose_estimations`
+
+* Check the published images info:
+
+```bash
+    rostopic echo /pose_estimations/info
+```
+
+* Check the `cmd_vel`
+
+```bash
+    rostopic echo /cmd_vel
+```
 
 After thoroughly testing and ensuring the system is ready for operation, you can enable the JetBot controller node to initiate physical movement. To do this, launch the system with the with_controller argument set to true:
 
@@ -1402,6 +1420,12 @@ Start by creating a new launch file in the workshop scenario directory. This lau
 
 ```bash
     rostopic echo /segnet_estimations/positions
+```
+
+* Check the `cmd_vel`
+
+```bash
+    rostopic echo /cmd_vel
 ```
 
 After thoroughly testing and ensuring the system is ready for operation, you can enable the JetBot controller node to initiate physical movement. To do this, launch the system with the with_controller argument set to true:
