@@ -21,6 +21,7 @@ You will also copy From the MorBot git repository or create a ``jetbot_controlle
 8. [Building the workshop scenario](#building_the_workshop_scenario)
 9. [AI driver for jetbot workshop scenario](#AI_driver)
 10. ["Look Me In The Eyes" Scenarios for Jetbot](#lmite)
+11. ["The Floor Is NOT Lava" Scenarios for Jetbot](#tfinl)
 
 ## Create a New ROS Package for JetBot Control Node
 
@@ -1179,6 +1180,7 @@ Start by creating a new launch file in the workshop scenario directory. This lau
 ```bash
     roslaunch workshop LMITE_demo.launch with_controller:=false
 ```
+* Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/pose_estimations/overlay` to view the camera `pose_estimations`
 
 After thoroughly testing and ensuring the system is ready for operation, you can enable the JetBot controller node to initiate physical movement. To do this, launch the system with the with_controller argument set to true:
 
@@ -1187,8 +1189,219 @@ After thoroughly testing and ensuring the system is ready for operation, you can
 ```bash
 roslaunch workshop LMITE_demo.launch with_controller:=true
 ```
-7. Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/pose_estimations/overlay` to view the camera `pose_estimations`
+* Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/pose_estimations/overlay` to view the camera `pose_estimations`
 
-8. To stop the launch file, press `Ctrl+C` in the terminal where the launch file is running.
+- To stop the launch file, press `Ctrl+C` in the terminal where the launch file is running.
     > Caution!!!! JetBot will physically move , make sure it has enough space to move around.
+
+
+<a name="tfinl"></a>
+## Building "The Floor Is NOT Lava" Scenarios for Jetbot using PoseNet
+
+### Introduction: 
+
+The Floor Is NOT Lava" is an intriguing scenario in which a robot is required to navigate an environment by solely detecting and driving on the floor using semantic segmentation. In a twist from the popular children's game "The Floor Is Lava," instead of avoiding the floor, our robot must stay on it!
+
+Using the power of the SegNet deep learning architecture, the robot distinguishes the floor from other elements in its environment, ensuring it remains on safe ground.
+
+* Objective:
+
+Navigate an environment while ensuring the robot stays solely on the floor.
+
+* Operation:
+
+1. Floor Detection:
+
+    - The robot captures real-time visual data using its onboard camera.
+    - SegNet processes this data, classifying pixels into different categories.
+    - Pixels identified as "floor" are highlighted or masked, and a centroid of this floor area is calculated.
+
+2. Navigation:
+
+    - The robot aims to keep the floor's centroid at its center of vision, ensuring it remains on the floor.
+    - If the centroid deviates from the center (indicating a potential turn in the floor path), the robot adjusts its direction to keep aligned.
+    - Speed and steering decisions are made based on the floor's continuity and the distance to potential obstacles.
+
+3. Safety Protocols:
+
+    - If the floor disappears from view or is obstructed significantly, the robot stops to avoid potential pitfalls or "lava zones".
+    - Additional sensors can be used to ensure collision avoidance and safety. 
+
+### Prerequisites
+
+- SegNet [ROS Node](Segnet-ROS)
+- Jetbot Camera publishing [package](Jetbot-Camera-ROS)
+
+1. create a New workshop Python file named `seg_floor_drive.py`:
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop/scripts
+    touch seg_floor_drive.py
+```
+
+Make the script executable:
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop/scripts
+    chmod +x seg_floor_drive.py
+```
+
+2. <b>The ``seg_floor_drive.py``</b>
+
+```python
+#!/usr/bin/env python
+
+import rospy
+from sensor_msgs.msg import PointCloud
+from std_msgs.msg import Int32MultiArray
+from geometry_msgs.msg import Twist
+
+# Initialize node and publisher
+rospy.init_node('drive_based_on_floor')
+cmd_vel_pub = rospy.Publisher("/cmd_vel", Twist, queue_size=10)
+
+def size_callback(data):
+    global image_width, image_height
+
+    image_width, image_height = data.data
+
+def point_cloud_callback(msg):
+    # Image dimensions
+    width = image_width
+    height = image_height
+
+    # Middle point (bottom center) of the image
+    center_x = width / 2.0
+    bottom_y = height
+
+    # Extract the centroid's x and y coords
+    centroid_x = msg.points[0].x
+    centroid_y = msg.points[0].y
+    safety_param = 80 #(in pixseles)
+
+    # Calculate distance from the centroid to the bottom center of the image
+    distance = ((centroid_x - center_x) ** 2 + (centroid_y - bottom_y) ** 2) ** 0.5
+    print(distance)
+
+    # Safety check: If the distance is below the safety parameter, stop the robot
+    if distance < safety_param:
+        twist_msg = Twist()
+        cmd_vel_pub.publish(twist_msg)
+        return  # Exit the callback
+
+    # Determine speed proportional to the distance (you may want to add a scaling factor)
+    speed_factor = distance * 0.002  # This gives a value between 0 and 1, assuming diagonal is max distance
+
+    # Limit speed_factor between 0 and 1 (in case of any outliers)
+    speed_factor = min(max(speed_factor, 0), 1)
+
+    # Steering: Adjust the angular.z based on the difference between the centroid's x and the center_x
+    steering_error = center_x - centroid_x  # Positive if centroid is to the left, negative if to the right
+    steering_correction = steering_error / width  # Normalize by width
+    steering_angle = 0.9 * steering_correction  # This doubles the effect. Adjust the multiplier as necessary.
+
+    # Publish cmd_vel
+    twist_msg = Twist()
+    twist_msg.linear.x = speed_factor  # Modify this value with a multiplier if you want higher speeds
+    twist_msg.angular.z = steering_angle  # Set the turning direction and magnitude
+    cmd_vel_pub.publish(twist_msg)
+
+rospy.Subscriber('/image_size', Int32MultiArray, size_callback)
+rospy.Subscriber("/segnet_estimations/positions", PointCloud, point_cloud_callback)
+rospy.spin()
+
+
+```
+3. Build the package
+    
+    ```bash
+        cd ~/MorBot/morbot_ros/morbot_ws
+        catkin_make
+        source devel/setup.bash
+    ```
+
+#### Explanation of the Node:
+
+
+
+### Create a TFINL FULL Demo Launch File
+
+"The Floor Is NOT Lava" scenario demonstrates the capability of modern robotics combined with deep learning to adapt to game-like scenarios, showing potential for more complex navigational and decision-making tasks in dynamic environments. Whether in a fun setting or real-world applications, the fusion of semantic segmentation with robotics promises exciting possibilities for the future.
+
+Start by creating a new launch file in the workshop scenario directory. This launch file will include the `camera_publisher`, `web_video_server`, `segnet`, `face_control`, and `jetbot_controller` nodes.
+
+1. Create a new launch file inside the `launch` directory. For example, create a launch file named `TFINL_demo.launch`:
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws/src/scenarios/workshop/launch
+    touch TFINL_demo.launch
+```
+
+3. Open the launch file and write the XML code to configure the nodes and parameters you want to launch:
+
+```bash
+<launch>
+    <!-- Argument for whether to include the jetbot_controller -->
+    <arg name="with_controller" default="false"/>
+
+    <!-- Start the camera_publisher node -->
+    <node name="camera_publisher" pkg="camera_publish" type="camera_publisher.py" output="screen">
+        <param name="camera_type" value="jetbot" /> <!-- "webcam" or "jetbot" -->
+    </node>
+
+    <!-- Start the web_video_server node -->
+    <node name="web_video_server" pkg="web_video_server" type="web_video_server" output="screen" />
+
+    <!-- Start the segnet node -->
+    <node name="segnet_node" pkg="segnet" type="segnet_ros_node.py" output="screen" />
+    
+    <!-- Start the TFINL node -->
+    <node name="seg_drive" pkg="workshop" type="seg_floor_drive.py" output="screen" />
+     
+    <!-- Start the jetbot_controller node if with_controller argument is true -->
+    <group if="$(arg with_controller)">
+        <node name="jetbot_controller" pkg="jetbot_control_node" type="jetbot_controller.py" output="screen" />
+    </group>
+</launch>
+
+
+```
+4. Save the launch file and close the editor.
+
+5. Build your package again using the catkin_make command:
+
+```bash
+    cd ~/MorBot/morbot_ros/morbot_ws
+    catkin_make
+    source devel/setup.bash
+    
+```
+
+
+* It's highly recommended to spend time fine-tuning the PID controller values. Manipulating these values will impact the responsiveness and stability of the robot's movements. By adjusting the proportional (P) gains, you can achieve the optimal balance for your specific scenario.
+
+<b>By default</b>, this launch file does not activate the JetBot controller node. This means the robot won't physically move, but the cmd_vel topic will be published. This feature is particularly useful for fine-tuning and testing the system before physically running the robot.
+
+* For fine-tuning and testing run : 
+
+```bash
+    roslaunch workshop TFINL_demo.launch with_controller:=false
+```
+
+* Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/segnet_estimations/overlay` to view the camera `segnet_estimations`
+
+After thoroughly testing and ensuring the system is ready for operation, you can enable the JetBot controller node to initiate physical movement. To do this, launch the system with the with_controller argument set to true:
+
+6. Run the launch file using the roslaunch command:
+
+```bash
+roslaunch workshop TFINL_demo.launch with_controller:=true
+```
+* Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/segnet_estimations/overlay` to view the camera `segnet_estimations`
+
+- To stop the launch file, press `Ctrl+C` in the terminal where the launch file is running.
+    > Caution!!!! JetBot will physically move , make sure it has enough space to move around.
+
+
+
 
