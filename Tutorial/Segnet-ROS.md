@@ -137,7 +137,7 @@ def image_callback(msg):
     class_mask_np = jetson.utils.cudaToNumpy(class_mask_cuda)
 
     # Here we filter out everything but the desired class. 
-    # Let's say the class ID of the desired class is 2
+    # Let's say the class ID of the desired class is 2 (see below)
     desired_class_id = 2
     class_mask_np[class_mask_np != desired_class_id] = 0
     class_mask_np[class_mask_np == desired_class_id] = 255  # This sets the desired class pixels to white
