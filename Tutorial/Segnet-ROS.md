@@ -222,7 +222,7 @@ if __name__ == '__main__':
 
 5. Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/segnet_estimations/overlay` to view the camera `segnet_estimations`
 
-6. Check the published images:
+6. Check the published info:
 
 ```bash
     rostopic echo /segnet_estimations/positions

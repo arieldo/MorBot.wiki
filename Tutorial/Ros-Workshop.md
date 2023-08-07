@@ -832,6 +832,14 @@ Start by creating a new launch file in the workshop scenario directory. This lau
 ```bash
     roslaunch workshop FTL_demo.launch with_controller:=false
 ```
+* Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/detections/overlay` to view the camera `detections`
+
+
+* Check the published images:
+
+```bash
+    rostopic echo /detections/info
+```
 
 After thoroughly testing and ensuring the system is ready for operation, you can enable the JetBot controller node to initiate physical movement. To do this, launch the system with the with_controller argument set to true:
 
@@ -840,9 +848,9 @@ After thoroughly testing and ensuring the system is ready for operation, you can
 ```bash
 roslaunch workshop FTL_demo.launch with_controller:=true
 ```
-7. Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/detections/overlay` to view the camera `detections`
+* Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/detections/overlay` to view the camera `detections`
 
-8. To stop the launch file, press `Ctrl+C` in the terminal where the launch file is running.
+* To stop the launch file, press `Ctrl+C` in the terminal where the launch file is running.
     > Caution!!!! JetBot will physically move , make sure it has enough space to move around.
 
 ## Class ID List for ssd coco labels
@@ -1389,6 +1397,12 @@ Start by creating a new launch file in the workshop scenario directory. This lau
 ```
 
 * Open a web browser and navigate to `http://<jetbot_ip_address>:8080/stream?topic=/segnet_estimations/overlay` to view the camera `segnet_estimations`
+
+* Check the published info:
+
+```bash
+    rostopic echo /segnet_estimations/positions
+```
 
 After thoroughly testing and ensuring the system is ready for operation, you can enable the JetBot controller node to initiate physical movement. To do this, launch the system with the with_controller argument set to true:
 
