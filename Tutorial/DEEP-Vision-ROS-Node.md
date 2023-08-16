@@ -11,8 +11,6 @@ In this tutorial, we are going to use a ROS node for YOLO3 model to detect objec
 1. [Prerequisites](#Prerequisites)
 2. [Yolov3 with Pytorch and ROS](#yolov3_pytorch_ros)
 
-## Create a New ROS Package for Camera publishing Node
-
 <a name="Prerequisites"></a>
 ### Prerequisites
 
