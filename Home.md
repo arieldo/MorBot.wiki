@@ -34,7 +34,7 @@ package included in the MorBot offerings:
 
 Build engaging AI-inspired demo projects using NVIDIA Jetson and ROS. These demos are designed to showcase the integration of deep learning models and robotic control to create interactive and intelligent behaviors in small-scale robots. Below are some of the exciting projects we'll develop:
 
-* The **AI Driver** demo involves building AI driver scenarios for the JetBot. This project uses ROS, DetectNet for object detection, and motion control. program the JetBot to navigate autonomously, detect obstacles, make real-time driving decisions and `Follow the Leader (FTL)` demo enables the Jetbot to track and follow a specific object (like a person).
+The **AI Driver** demo involves building AI driver scenarios for the JetBot. This project uses ROS, DetectNet for object detection, and motion control. program the JetBot to navigate autonomously, detect obstacles, make real-time driving decisions and `Follow the Leader (FTL)` demo enables the Jetbot to track and follow a specific object (like a person).
 
 **Look Me In The Eyes** is a fascinating scenario where the goal is to have your JetBot maintain its orientation to face you directly, regardless of where you move. This is accomplished using PoseNet to identify facial keypoints. The JetBot adjusts its direction based on these keypoints to continuously face the user.
 
