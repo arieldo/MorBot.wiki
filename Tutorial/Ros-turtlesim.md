@@ -393,7 +393,7 @@ Enjoy exploring with multiple Turtlesims in ROS!
 
 ## Next
 
-* Set up the [Jetson Nano And Linux wiki](2.%20Jetson-Nano-Linux-Setup) to set up the Jetson Nano and Linux.
+* Set up the [Jetson Nano And Linux](2.%20Jetson-Nano-Linux-Setup).
 
 
 
