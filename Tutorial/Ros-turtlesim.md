@@ -393,7 +393,7 @@ Enjoy exploring with multiple Turtlesims in ROS!
 
 ## Next
 
-* Build your first MorBot Demo with [ROS-Workshop](Ros-Workshop)
+* Set up the [Jetson Nano And Linux wiki](2.%20Jetson-Nano-Linux-Setup) to set up the Jetson Nano and Linux.
 
 
 
