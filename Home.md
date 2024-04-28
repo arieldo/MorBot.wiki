@@ -30,9 +30,16 @@ package included in the MorBot offerings:
 **Install and run the MorBot package:** - Follow the instructions in the [MorBot packages](4.%20MorBot-Package) to install the MorBot package.
 
 
+## MorBot Cool Demos
 
+Build engaging AI-inspired demo projects using NVIDIA Jetson and ROS. These demos are designed to showcase the integration of deep learning models and robotic control to create interactive and intelligent behaviors in small-scale robots. Below are some of the exciting projects we'll develop:
 
+* The **AI Driver** demo involves building AI driver scenarios for the JetBot. This project uses ROS, DetectNet for object detection, and additional scripts for motion control. Participants will program the JetBot to navigate autonomously, detect obstacles, and make real-time driving decisions.
 
-## MorBot Cool Demo's
+* The **Follow the Leader**(FTL) demo enables the Jetbot to track and follow a specific object (like a person).
 
-5. **MorBot Cool Demo's:** - Follow the instructions in [Ros-Workshop](5.%20Ros-Workshop) to Build your first MorBot Demo.
+**Look Me In The Eyes** is a fascinating scenario where the goal is to have your JetBot maintain its orientation to face you directly, regardless of where you move. This is accomplished using PoseNet to identify facial keypoints. The JetBot adjusts its direction based on these keypoints to continuously face the user.
+
+**The Floor Is NOT Lava** is an innovative scenario where the JetBot is required to navigate an environment by detecting and driving on the floor, using the capabilities of the SegNet deep learning model. This scenario inverts the classic children's game "The Floor Is Lava" by compelling the robot to stay on the floor rather than avoid it.
+
+Follow the instructions in [Ros-Workshop](5.%20Ros-Workshop) to Build your first MorBot Demo.
