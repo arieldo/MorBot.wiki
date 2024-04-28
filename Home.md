@@ -12,8 +12,8 @@ Happy MorBotting :)
 
 Follow these steps and you should be up and running with MorBot in no time!
 
-1. **build the MorBot:** - Follow the instructions in the [Assemble MorBot wiki](1.%20hardware-setup) to build the robot.
-2. **set up the jetson nano:** - Follow the instructions in the [Jetson Nano And Linux wiki](2.%20Jetson-Nano-Linux-Setup) to set up the Jetson Nano and Linux.
-3. **install ROS:** - Follow the instructions in the [ROS repository](3.%20ros) to install ROS. 
-4. **install and run the MorBot package:** - Follow the instructions in the [MorBot repository](4.%20MorBot-Package) to install the MorBot package.
-5. **morBot cool demos:** - Follow the instructions in [Ros-Workshop](5.%20Ros-Workshop) to Build your first MorBot Demo.
+1. **Build the MorBot:** - Follow the instructions in the [Assemble MorBot wiki](1.%20hardware-setup) to build the robot.
+2. **Set up the Jetson Nano:** - Follow the instructions in the [Jetson Nano And Linux wiki](2.%20Jetson-Nano-Linux-Setup) to set up the Jetson Nano and Linux.
+3. **Install ROS:** - Follow the instructions in the [MorBot ROS wiki](3.%20ros) to install ROS. 
+4. **Install and run the MorBot package:** - Follow the instructions in the [MorBot packages](4.%20MorBot-Package) to install the MorBot package.
+5. **MorBot Cool Demo's:** - Follow the instructions in [Ros-Workshop](5.%20Ros-Workshop) to Build your first MorBot Demo.
