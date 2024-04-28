@@ -15,5 +15,24 @@ Follow these steps and you should be up and running with MorBot in no time!
 1. **Build the MorBot:** - Follow the instructions in the [Assemble MorBot wiki](1.%20hardware-setup) to build the robot.
 2. **Set up the Jetson Nano:** - Follow the instructions in the [Jetson Nano And Linux wiki](2.%20Jetson-Nano-Linux-Setup) to set up the Jetson Nano and Linux.
 3. **Install ROS:** - Follow the instructions in the [MorBot ROS wiki](3.%20ros) to install ROS. 
-4. **Install and run the MorBot package:** - Follow the instructions in the [MorBot packages](4.%20MorBot-Package) to install the MorBot package.
+
+
+## MorBot package
+
+A collection of customized ROS (Robot Operating System) packages designed to enhance robotics applications with advanced computer vision and deep learning capabilities. Each package within the MorBot suite leverages NVIDIA's powerful Jetson platform, 
+package included in the MorBot offerings:
+
+- [`Jetbot-Camera-ROS`](Jetbot-Camera-ROS): ROS node that interfaces with the camera on NVIDIA's JetBot.
+- [`Detectnet-ROS`](Detectnet-ROS): utilizes object detection algorithms with SSD MobileNet V2 . 
+- [`Posenet-ROS`](Posenet-ROS): integrates the capabilities of the PoseNet model, a body pose estimation algorithm .
+- [`Segnet-ROS`](Segnet-ROS): employs the SegNet deep learning model for pixel level semantic segmentation . 
+
+**Install and run the MorBot package:** - Follow the instructions in the [MorBot packages](4.%20MorBot-Package) to install the MorBot package.
+
+
+
+
+
+## MorBot Cool Demo's
+
 5. **MorBot Cool Demo's:** - Follow the instructions in [Ros-Workshop](5.%20Ros-Workshop) to Build your first MorBot Demo.
