@@ -31,9 +31,9 @@ package included in the MorBot offerings:
 
 ## MorBot Workshop
 
-The ROS Workshop is an exclusive, hands-on training session focused on JetBot Motion Libraries. create and implement a new ROS package named jetbot_control_node within the morbot_ws workspace. This package is crucial for controlling the JetBot as it integrates ROS commands .
+The ROS Workshop is a hands-on training session focused on JetBot Motion Libraries and `scenario folder` concept, building the cornerstone for MorBot Cool Demos part. 
 
-Follow the instructions in [Ros-Workshop](5.%20Ros-Workshop) to Build your first MorBot Demo.
+Follow the instructions in [Ros-Workshop](5.%20Ros-Workshop) to Build your first Moving MorBot robot.
 
 
 ## MorBot Cool Demos
