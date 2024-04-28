@@ -29,6 +29,10 @@ package included in the MorBot offerings:
 
 **Install and run the MorBot package:** - Follow the instructions in the [MorBot packages](4.%20MorBot-Package) to install the MorBot package.
 
+## MorBot Workshop
+
+Follow the instructions in [Ros-Workshop](5.%20Ros-Workshop) to Build your first MorBot Demo.
+
 
 ## MorBot Cool Demos
 
@@ -40,4 +44,5 @@ Build engaging AI-inspired demo projects using NVIDIA Jetson and ROS. These demo
 
 **The Floor Is NOT Lava** is an innovative scenario where the JetBot is required to navigate an environment by detecting and driving on the floor, using the capabilities of the SegNet deep learning model. This scenario inverts the classic children's game "The Floor Is Lava" by compelling the robot to stay on the floor rather than avoid it.
 
-Follow the instructions in [Ros-Workshop](5.%20Ros-Workshop) to Build your first MorBot Demo.
+Follow the instructions in [MorBot Cool Demos](6.%20MorBot-Cool-Demos) to Build your first MorBot Demo.
+
